@@ -208,9 +208,28 @@ html.theme-midnight .profile-card,html.theme-midnight .profile-row{background:#2
 html.theme-forest .profile-card,html.theme-forest .profile-row{background:#26342e;border-color:#56866c}
 html.theme-ocean .profile-card,html.theme-ocean .profile-row{background:#1e343b;border-color:#448995}
 html.theme-bronze .profile-card,html.theme-bronze .profile-row{background:#342d27;border-color:#967653}
+
+/* Changelog */
+.nav .changelog-nav{margin-top:auto;border:1px solid #615974;background:#302d40;display:flex;align-items:center;justify-content:space-between;gap:4px}
+.nav .version-label{margin-top:4px}
+.change-badge{background:#a35bea;color:#fff;border-radius:20px;padding:3px 6px;font-size:10px;font-weight:800;box-shadow:0 0 9px #a35bea88;animation:badgePulse 2s infinite}
+@keyframes badgePulse{50%{box-shadow:0 0 16px #a35beacc}}
+#changelog{flex:1;min-height:0;overflow-y:auto;padding:0 4px 10px 0;scrollbar-width:thin}
+.change-entry{background:#302d40;border:1px solid #615974;border-radius:9px;padding:12px;margin-bottom:9px}
+.change-entry.latest{border-color:#a77cda}
+.change-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
+.change-version{background:#61458a;border-radius:5px;padding:4px 8px;font-weight:800}
+.change-date{font-size:12px;color:#b5abc8}
+.change-entry h3{margin:5px 0;font-size:17px}.change-entry ul{margin:8px 0 0;padding-left:22px;line-height:1.6}
+.change-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+html.theme-crimson .change-entry{background:#292a30;border-color:#914b57}html.theme-crimson .change-version{background:#914b57}
+html.theme-midnight .change-entry{background:#202d40;border-color:#49749f}html.theme-midnight .change-version{background:#49749f}
+html.theme-forest .change-entry{background:#26342e;border-color:#56866c}html.theme-forest .change-version{background:#56866c}
+html.theme-ocean .change-entry{background:#1e343b;border-color:#448995}html.theme-ocean .change-version{background:#448995}
+html.theme-bronze .change-entry{background:#342d27;border-color:#967653}html.theme-bronze .change-version{background:#967653}
 </style></head><body>
 <div class="app" id="app"><header class="bar"><button type="button" class="logo" id="secretLogo" aria-label="Hold logo for secret mode" title="Attachment Manager">Λ</button><div class="title">Attachment Manager <span style="color:#b39aca">(Extended)</span></div><span class="tag" style="margin-right:auto">UI PROTOTYPE · DEMO</span><button type="button" class="iconbtn" id="refreshPage" aria-label="Refresh page" title="Refresh page">↻</button><button type="button" class="iconbtn" id="min" aria-label="Minimize (LSL control planned)" disabled>−</button></header>
-<div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button><div class="version-label" aria-label="HUD version">Extended HUD v0.43</div></nav>
+<div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button><button type="button" class="changelog-nav" data-tab="Changelog">▤ &nbsp; Changelog <span id="changeBadge" class="change-badge hidden">NEW</span></button><div class="version-label" aria-label="HUD version">Extended HUD v0.44</div></nav>
 <main class="main"><h1 class="heading" id="heading">Attachments</h1><p class="hint" id="hint">Toggle demo slots and configure their appearance. No RLV commands are sent.</p>
 <section id="attachments"><div class="slots" id="slots"></div><div class="panel"><h3 id="editTitle">Configure Button 1</h3><div class="grid"><div><div class="field"><label for="slotName">Button name</label><input id="slotName" maxlength="28"></div><div class="field" style="margin-top:10px"><label for="folder">RLV folder (display only)</label><input id="folder" maxlength="90" placeholder="#RLV/AM/Slot1"></div></div><div><div class="field"><label for="symbol">Icon</label><select id="symbol" class="icon-native-select" aria-label="Icon"><option value="♜">♜ Accessories</option><option value="aura">Aura</option><option value="body">Body</option><option value="cloud">Cloud</option><option value="⚔">⚔ Combat</option><option value="controls">Controls</option><option value="eyes">Eyes</option><option value="★">★ Favorite</option><option value="feet">Feet</option><option value="⚙">⚙ Gear</option><option value="gem">Gem</option><option value="hair">Hair / Crown</option><option value="hands">Hands</option><option value="head">Head</option><option value="hud">HUD / Interface</option><option value="light">Light</option><option value="medical">Medical</option><option value="menu">Menu</option><option value="➤">➤ Motion</option><option value="♫">♫ Music</option><option value="pet">Pet</option><option value="power">Power</option><option value="shield">Shield</option><option value="✦">✦ Star</option><option value="wearable">Wearable</option><option value="wings">Wings</option></select><div class="icon-picker"><button type="button" id="iconPickerButton" class="icon-picker-button" aria-haspopup="listbox" aria-expanded="false"></button><div id="iconPickerList" class="icon-picker-list hidden" role="listbox" aria-label="Choose icon"></div></div></div><div class="checks"><label><input type="checkbox" id="toggle" checked> Toggle on click (demo)</label></div></div></div><div class="actions"><button type="button" class="iconbtn" id="reset">Reset slot</button><button type="button" class="primary" id="apply">Apply</button></div></div></section><section id="customize" class="panel hidden"><h3>Customize</h3>
 <details class="custom-group" id="customSound"><summary>♫ &nbsp; Sound</summary><div class="custom-group-content">
@@ -228,7 +247,7 @@ html.theme-bronze .profile-card,html.theme-bronze .profile-row{background:#342d2
 <div class="profile-controls"><button type="button" class="primary" id="profileSave">Apply Changes</button><button type="button" class="iconbtn" id="profileDuplicate">Duplicate</button><button type="button" class="iconbtn" id="profileDelete">Delete</button></div></div>
 <div class="profile-card"><h3>YOUR PROFILES</h3><div id="profileList"></div><button type="button" class="primary" id="profileCreate">+ CREATE PROFILE</button></div>
 <div class="profile-card"><h3>PROFILE MANAGEMENT</h3><div class="profile-controls"><button type="button" class="iconbtn" id="profileImport">Import</button><button type="button" class="iconbtn" id="profileExport">Export Selected</button><button type="button" class="iconbtn" id="profileBackup">Backup All</button></div><input type="file" id="profileFile" accept=".json,application/json" class="hidden"><p class="profile-muted">Profile paths are saved locally. Attach/Detach through RLV will be added later.</p></div>
-</section><section id="placeholder" class="panel hidden"><h3 id="placeholderTitle"></h3><p class="hint">Reserved for the next development phase. The normal HUD is not connected or modified.</p></section><div class="info" id="message" aria-live="polite">Select a slot to configure it.</div></main></div></div>
+</section><section id="changelog" class="hidden"><div class="change-toolbar"><span class="profile-muted" id="changeStatus">Checking for updates...</span><button type="button" class="iconbtn" id="changeRefresh">Refresh Changelog</button></div><div id="changeEntries"></div></section><section id="placeholder" class="panel hidden"><h3 id="placeholderTitle"></h3><p class="hint">Reserved for the next development phase. The normal HUD is not connected or modified.</p></section><div class="info" id="message" aria-live="polite">Select a slot to configure it.</div></main></div></div>
 <script>
 document.getElementById("refreshPage").addEventListener("click", () => window.location.reload());
 (()=>{
@@ -365,12 +384,59 @@ $('apply').addEventListener('click',()=>{let s=slots[selected];s.name=$('slotNam
  $('attachments').classList.toggle('hidden',tab!=='Attachments');
  $('customize').classList.toggle('hidden',tab!=='Customize');
  $('profiles').classList.toggle('hidden',tab!=='Profiles');
+   $('changelog').classList.toggle('hidden',tab!=='Changelog');
+   if(tab==='Changelog'){markChangelogRead();loadChangelog();}
  if(tab==='Profiles')renderProfiles();
- $('placeholder').classList.toggle('hidden',tab==='Attachments'||tab==='Customize'||tab==='Profiles');
+ $('placeholder').classList.toggle('hidden',tab==='Attachments'||tab==='Customize'||tab==='Profiles'||tab==='Changelog');
  $('placeholderTitle').textContent=tab;
- $('hint').textContent=tab==='Attachments'?'Toggle demo slots and configure their appearance. No RLV commands are sent.':tab==='Customize'?'Personalize the interface feedback.':tab==='Profiles'?'Configure custom RLV attachment folders.':'This section is a placeholder for a future milestone.';
+ $('hint').textContent=tab==='Attachments'?'Toggle demo slots and configure their appearance. No RLV commands are sent.':tab==='Customize'?'Personalize the interface feedback.':tab==='Profiles'?'Configure custom RLV attachment folders.':tab==='Changelog'?'Latest changes and release history.':'This section is a placeholder for a future milestone.';
 });
 
+  // Changelog is hosted separately and can be published without changing index.html.
+  const CHANGE_READ_KEY='amExtendedChangelogReadV1';
+  let latestChangeId='', changeEntries=[];
+  const changeIdentity=e=>String(e.version||'')+'|'+String(e.date||'')+'|'+String(e.title||'');
+  function markChangelogRead(){
+   if(!latestChangeId)return;
+   try{localStorage.setItem(CHANGE_READ_KEY,latestChangeId);}catch(e){}
+   $('changeBadge').classList.add('hidden');
+  }
+  function updateChangeBadge(){
+   let seen='';try{seen=localStorage.getItem(CHANGE_READ_KEY)||'';}catch(e){}
+   const isOpen=!$('changelog').classList.contains('hidden');
+   if(isOpen){markChangelogRead();return;}
+   $('changeBadge').classList.toggle('hidden',!latestChangeId||latestChangeId===seen);
+  }
+  function renderChangelog(){
+   const host=$('changeEntries');host.replaceChildren();
+   if(!changeEntries.length){host.textContent='No changelog entries have been published yet.';return;}
+   changeEntries.forEach((entry,i)=>{
+    const card=document.createElement('article');card.className='change-entry'+(i===0?' latest':'');
+    const head=document.createElement('div');head.className='change-head';
+    const version=document.createElement('span');version.className='change-version';version.textContent='v'+String(entry.version||'').replace(/^v/i,'');
+    const date=document.createElement('span');date.className='change-date';date.textContent=String(entry.date||'');
+    head.append(version,date);
+    const title=document.createElement('h3');title.textContent=String(entry.title||'Update');card.append(head,title);
+    const list=document.createElement('ul');
+    (Array.isArray(entry.changes)?entry.changes:[]).forEach(text=>{const li=document.createElement('li');li.textContent=String(text);list.append(li);});
+    card.append(list);host.append(card);
+   });
+  }
+  async function loadChangelog(){
+   try{
+    const url=new URL('changelog.json',window.location.href);url.searchParams.set('_',String(Date.now()));
+    const response=await fetch(url.toString(),{cache:'no-store'});
+    if(!response.ok)throw Error('HTTP '+response.status);
+    const json=await response.json();
+    if(!json||!Array.isArray(json.entries))throw Error('Invalid changelog format');
+    changeEntries=json.entries.filter(e=>e&&typeof e==='object').slice(0,100);
+    changeEntries.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(b.version||'').localeCompare(String(a.version||''),undefined,{numeric:true}));
+    latestChangeId=changeEntries.length?changeIdentity(changeEntries[0]):'';
+    $('changeStatus').textContent='Changelog up to date';renderChangelog();updateChangeBadge();
+   }catch(err){$('changeStatus').textContent='Could not load changelog: '+err.message;}
+  }
+  $('changeRefresh').addEventListener('click',loadChangelog);
+  loadChangelog();setInterval(loadChangelog,300000);
 // Hidden Easter egg audio: place sound1.mp3 beside index.html.
 const hackerAudio=new Audio('sound1.mp3');
 hackerAudio.preload='auto';hackerAudio.volume=0.6;
