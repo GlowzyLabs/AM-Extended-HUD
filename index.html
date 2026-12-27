@@ -119,13 +119,16 @@ $('apply').addEventListener('click',()=>{let s=slots[selected];s.name=$('slotNam
 // Hidden Easter egg audio: place sound1.mp3 beside index.html.
 const hackerAudio=new Audio('sound1.mp3');
 hackerAudio.preload='auto';
+// Optional second track: supply your own 8-bit-style audio as sound2.mp3.
+const surpriseAudio=new Audio('sound2.mp3');surpriseAudio.preload='auto';
+let surpriseStarted=false;
 // Secret Easter egg: hold the logo for five seconds. All diagnostics are fictional.
 const secretLogo=$('secretLogo'), hackerLines=$('hackerLines');
 let holdTimer=null, hackerTimers=[], hackerOpen=false;
-function closeHacker(){hackerAudio.pause();hackerAudio.currentTime=0;hackerOpen=false;root.classList.remove('hacker-active');$('hackerOverlay').setAttribute('aria-hidden','true');hackerTimers.forEach(clearTimeout);hackerTimers=[];}
+function closeHacker(){surpriseAudio.pause();surpriseAudio.currentTime=0;surpriseStarted=false;hackerAudio.pause();hackerAudio.currentTime=0;hackerOpen=false;root.classList.remove('hacker-active');$('hackerOverlay').setAttribute('aria-hidden','true');hackerTimers.forEach(clearTimeout);hackerTimers=[];}
 function openHacker(){
  if(hackerOpen)return;
- hackerOpen=true;hackerAudio.pause();hackerAudio.currentTime=0;hackerAudio.play().catch(()=>{});root.classList.add('hacker-active');$('hackerOverlay').setAttribute('aria-hidden','false');hackerLines.textContent='';$('hackerProgress').style.width='0%';
+ hackerOpen=true;surpriseStarted=false;surpriseAudio.pause();hackerAudio.pause();hackerAudio.currentTime=0;hackerAudio.play().catch(()=>{});root.classList.add('hacker-active');$('hackerOverlay').setAttribute('aria-hidden','false');hackerLines.textContent='';$('hackerProgress').style.width='0%';
  const lines=[
  '> BOOTING AM SHADOW CONSOLE v9.9.9',
  '> INITIALIZING NEON DISPLAY ........ OK',
@@ -160,8 +163,29 @@ function openHacker(){
   $('hackerLog').scrollTop=$('hackerLog').scrollHeight;
   $('hackerProgress').style.width=Math.round((i+1)/lines.length*100)+'%';
  },i*interval)));
- hackerTimers.push(setTimeout(closeHacker,lines.length*interval+2000));
+ // Wait for the first audio to finish before revealing the second stage.
+ hackerTimers.push(setTimeout(()=>{if(hackerOpen&&!surpriseStarted)startSurprise();},13500));
 }
+// A hidden, playful terminal dance. Music is supplied separately by the HUD owner.
+function startSurprise(){
+ if(!hackerOpen||surpriseStarted)return;
+ surpriseStarted=true;hackerTimers.forEach(clearTimeout);hackerTimers=[];
+ hackerLines.textContent='';$('hackerProgress').style.width='0%';
+ const title=document.createElement('div');title.className='hacker-success';title.textContent='> SURPRISE.EXE EXECUTED';hackerLines.appendChild(title);
+ const notice=document.createElement('div');notice.className='hacker-line';notice.textContent='> YOU HAVE BEEN 8-BIT RICKROLLED!';hackerLines.appendChild(notice);
+ const dancer=document.createElement('pre');dancer.className='hacker-line';dancer.style.cssText='font-size:clamp(16px,3vw,27px);line-height:1.1;text-align:center;color:#9cff9d;text-shadow:0 0 10px #37ff72;';hackerLines.appendChild(dancer);
+ const caption=document.createElement('div');caption.className='hacker-line';caption.style.textAlign='center';caption.textContent='[ DANCE PROTOCOL: ACTIVATED ]';hackerLines.appendChild(caption);
+ const frames=['  o/   o/   o/\n /|   /|   /|\n / >  / >  / >','  _o_  _o_  _o_\n   |    |    |\n  < >  < >  < >','  o_   o_   o_\n /|   /|   /|\n < >  < >  < >','  _o   _o   _o\n   |/   |/   |/\n  < >  < >  < >'];
+ let frame=0;
+ const danceTimer=setInterval(()=>{if(!hackerOpen){clearInterval(danceTimer);return;}dancer.textContent=frames[frame++%frames.length];$('hackerProgress').style.width=((frame*7)%101)+'%';},260);
+ hackerTimers.push(danceTimer);
+ surpriseAudio.currentTime=0;
+ surpriseAudio.play().catch(()=>{caption.textContent='[ Add sound2.mp3 for the 8-bit soundtrack ]';});
+ // Failsafe if sound2 is absent or its duration cannot be read.
+ hackerTimers.push(setTimeout(closeHacker,16000));
+}
+hackerAudio.addEventListener('ended',()=>{if(hackerOpen)startSurprise();});
+surpriseAudio.addEventListener('ended',()=>{if(hackerOpen&&surpriseStarted)closeHacker();});
 function cancelLogoHold(){if(holdTimer!==null){clearTimeout(holdTimer);holdTimer=null;}}
 secretLogo.addEventListener('pointerdown',e=>{if(e.button!==0)return;cancelLogoHold();holdTimer=setTimeout(()=>{holdTimer=null;openHacker();},5000);});
 ['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(type=>secretLogo.addEventListener(type,cancelLogoHold));
