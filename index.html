@@ -14,8 +14,9 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 .iconbtn{background:#383349;color:#ddd;border:1px solid #6b607e;border-radius:7px;padding:6px 10px;cursor:pointer}
 .iconbtn:hover,.iconbtn:focus-visible{border-color:#bb8aff;background:#4d3b69}
 .body{display:grid;grid-template-columns:155px minmax(0,1fr);flex:1;min-height:0;overflow:hidden}
-.nav{padding:10px 8px;border-right:1px solid #494256}
-.nav button{display:block;width:100%;text-align:left;margin:2px 0;padding:9px;border:0;border-radius:8px;color:#cfc9dd;background:transparent;cursor:pointer;font-size:14px}
+.nav{padding:10px 8px;border-right:1px solid #494256;display:flex;flex-direction:column;min-height:0}
+.nav button{flex-shrink:0;display:block;width:100%;text-align:left;margin:2px 0;padding:9px;border:0;border-radius:8px;color:#cfc9dd;background:transparent;cursor:pointer;font-size:14px}
+.nav .version-label{margin-top:auto;padding:9px 5px 3px;color:#a99bbd;font-size:11px;letter-spacing:.3px;text-align:center;border-top:1px solid #494256;flex-shrink:0}
 .nav button.active,.nav button:hover{background:linear-gradient(90deg,#7e52b4,#5b407c);color:white}
 .main{padding:8px 14px;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
 .heading{font-size:20px;font-weight:700;margin:0 0 3px}.hint{font-size:13px;color:#a7a0b8;margin:0 0 9px}
@@ -85,7 +86,7 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 @media(prefers-reduced-motion:reduce){.app.glitch-active .bar,.app.glitch-active .body,.app.glitch-active .mini{filter:none!important}.app.glitch-active.glitch-burst .body,.app.glitch-active.glitch-burst .bar{transform:none!important;clip-path:none!important}.glitch-tear{display:none}}
 </style></head><body>
 <div class="app" id="app"><header class="bar"><button type="button" class="logo" id="secretLogo" aria-label="Hold logo for secret mode" title="Attachment Manager">Λ</button><div class="title">Attachment Manager <span style="color:#b39aca">(Extended)</span></div><span class="tag">UI PROTOTYPE · DEMO</span><button type="button" class="iconbtn" id="min" aria-label="Minimize">−</button></header>
-<div class="mini" id="mini"></div><div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button></nav>
+<div class="mini" id="mini"></div><div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button><div class="version-label" aria-label="HUD version">Extended HUD v0.33</div></nav>
 <main class="main"><h1 class="heading" id="heading">Attachments</h1><p class="hint" id="hint">Toggle demo slots and configure their appearance. No RLV commands are sent.</p>
 <section id="attachments"><div class="slots" id="slots"></div><div class="panel"><h3 id="editTitle">Configure Button 1</h3><div class="grid"><div><div class="field"><label for="slotName">Button name</label><input id="slotName" maxlength="28"></div><div class="field" style="margin-top:10px"><label for="folder">RLV folder (display only)</label><input id="folder" maxlength="90" placeholder="#RLV/AM/Slot1"></div></div><div><div class="field"><label for="symbol">Icon</label><select id="symbol" class="icon-native-select" aria-label="Icon"><option value="♜">♜ Accessories</option><option value="aura">Aura</option><option value="body">Body</option><option value="cloud">Cloud</option><option value="⚔">⚔ Combat</option><option value="controls">Controls</option><option value="eyes">Eyes</option><option value="★">★ Favorite</option><option value="feet">Feet</option><option value="⚙">⚙ Gear</option><option value="gem">Gem</option><option value="hair">Hair / Crown</option><option value="hands">Hands</option><option value="head">Head</option><option value="hud">HUD / Interface</option><option value="light">Light</option><option value="medical">Medical</option><option value="menu">Menu</option><option value="➤">➤ Motion</option><option value="♫">♫ Music</option><option value="pet">Pet</option><option value="power">Power</option><option value="shield">Shield</option><option value="✦">✦ Star</option><option value="wearable">Wearable</option><option value="wings">Wings</option></select><div class="icon-picker"><button type="button" id="iconPickerButton" class="icon-picker-button" aria-haspopup="listbox" aria-expanded="false"></button><div id="iconPickerList" class="icon-picker-list hidden" role="listbox" aria-label="Choose icon"></div></div></div><div class="checks"><label><input type="checkbox" id="toggle" checked> Toggle on click (demo)</label></div></div></div><div class="actions"><button type="button" class="iconbtn" id="reset">Reset slot</button><button type="button" class="primary" id="apply">Apply</button></div></div></section><section id="customize" class="panel hidden"><h3>Sound customization</h3><div class="field"><label for="clickSound">Click sound</label><select id="clickSound"><option value="soft">Default Click</option><option value="none">Off (silent)</option></select></div><p class="hint" style="margin-top:10px">Choose a sound, then use Preview to hear it.</p><button type="button" class="primary" id="previewSound">▶ Preview Sound</button></section><section id="placeholder" class="panel hidden"><h3 id="placeholderTitle"></h3><p class="hint">Reserved for the next development phase. The normal HUD is not connected or modified.</p></section><div class="info" id="message" aria-live="polite">Select a slot to configure it.</div></main></div></div>
 <script>
@@ -107,7 +108,7 @@ function playSoftClick(){
   oscillator.frequency.setValueAtTime(850,now);
   oscillator.frequency.exponentialRampToValueAtTime(380,now+0.035);
   gain.gain.setValueAtTime(0.0001,now);
-  gain.gain.exponentialRampToValueAtTime(0.035,now+0.004);
+  gain.gain.exponentialRampToValueAtTime(0.021,now+0.004);
   gain.gain.exponentialRampToValueAtTime(0.0001,now+0.05);
   oscillator.connect(gain);gain.connect(audioContext.destination);
   oscillator.start(now);oscillator.stop(now+0.055);
@@ -160,9 +161,9 @@ $('apply').addEventListener('click',()=>{let s=slots[selected];s.name=$('slotNam
 
 // Hidden Easter egg audio: place sound1.mp3 beside index.html.
 const hackerAudio=new Audio('sound1.mp3');
-hackerAudio.preload='auto';
+hackerAudio.preload='auto';hackerAudio.volume=0.6;
 // Optional second track: supply your own 8-bit-style audio as sound2.mp3.
-const surpriseAudio=new Audio('sound2.mp3');surpriseAudio.preload='auto';
+const surpriseAudio=new Audio('sound2.mp3');surpriseAudio.preload='auto';surpriseAudio.volume=0.6;
 let surpriseStarted=false;
 // Secret Easter egg: hold the logo for five seconds. All diagnostics are fictional.
 const secretLogo=$('secretLogo'), hackerLines=$('hackerLines');
@@ -238,7 +239,7 @@ $('hackerClose').addEventListener('click',e=>{e.stopPropagation();cancelLogoHold
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hackerOpen)closeHacker();});
 
 // Five quick logo clicks within three seconds activate the glitch surprise.
-const glitchAudio=new Audio('sound3.mp3');glitchAudio.preload='auto';
+const glitchAudio=new Audio('sound3.mp3');glitchAudio.preload='auto';glitchAudio.volume=0.6;
 let logoClickTimes=[],glitchRunning=false,glitchTimeout=null,glitchTicker=null;
 function stopGlitch(){
  if(!glitchRunning)return;
