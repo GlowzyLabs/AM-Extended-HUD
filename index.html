@@ -185,9 +185,32 @@ html.theme-midnight .slot.selected .slot-config,html.theme-midnight .slot-config
 html.theme-forest .slot.selected .slot-config,html.theme-forest .slot-config:hover,html.theme-forest .slot-config:focus-visible{background:#56866c;border-color:#7eae91;color:#fff}
 html.theme-ocean .slot.selected .slot-config,html.theme-ocean .slot-config:hover,html.theme-ocean .slot-config:focus-visible{background:#448995;border-color:#68abb6;color:#fff}
 html.theme-bronze .slot.selected .slot-config,html.theme-bronze .slot-config:hover,html.theme-bronze .slot-config:focus-visible{background:#967653;border-color:#bea078;color:#fff}
+
+/* Profiles v0.41 */
+#profiles{flex:1;min-height:0;overflow-y:auto;padding:0 3px 8px 0;scrollbar-width:thin}
+.profile-card{border:1px solid #615974;border-radius:9px;background:#302d40;padding:10px 12px;margin-bottom:9px}
+.profile-card h3{margin:0 0 7px;font-size:16px}
+.profile-row{display:flex;align-items:center;gap:9px;justify-content:space-between;border:1px solid #615974;border-radius:7px;padding:7px 9px;margin:5px 0;background:#242333}
+.profile-row.active{border-color:#6ed48a}
+.profile-identity{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden}
+.profile-identity strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-mark{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;border-radius:7px;border:1px solid currentColor;flex-shrink:0;font-size:17px}
+.profile-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.profile-controls button{font-size:12px;padding:5px 8px}
+.profile-fields{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.profile-fields .field{flex:1;min-width:120px}
+.profile-fields select,.profile-fields input{width:100%;height:30px;background:#1e1e2b;border:1px solid #625c7a;color:#eee;border-radius:6px;padding:4px 7px}
+.profile-muted{color:#b5abc8;font-size:12px}
+#profiles .primary{padding:5px 10px}
+@media(max-width:620px){.profile-card{padding:7px}.profile-row{padding:5px}.profile-controls button{font-size:11px;padding:4px}.profile-fields .field{min-width:90px}}
+html.theme-crimson .profile-card,html.theme-crimson .profile-row{background:#292a30;border-color:#914b57}
+html.theme-midnight .profile-card,html.theme-midnight .profile-row{background:#202d40;border-color:#49749f}
+html.theme-forest .profile-card,html.theme-forest .profile-row{background:#26342e;border-color:#56866c}
+html.theme-ocean .profile-card,html.theme-ocean .profile-row{background:#1e343b;border-color:#448995}
+html.theme-bronze .profile-card,html.theme-bronze .profile-row{background:#342d27;border-color:#967653}
 </style></head><body>
 <div class="app" id="app"><header class="bar"><button type="button" class="logo" id="secretLogo" aria-label="Hold logo for secret mode" title="Attachment Manager">Λ</button><div class="title">Attachment Manager <span style="color:#b39aca">(Extended)</span></div><span class="tag" style="margin-right:auto">UI PROTOTYPE · DEMO</span><button type="button" class="iconbtn" id="refreshPage" aria-label="Refresh page" title="Refresh page">↻</button><button type="button" class="iconbtn" id="min" aria-label="Minimize (LSL control planned)" disabled>−</button></header>
-<div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button><div class="version-label" aria-label="HUD version">Extended HUD v0.40</div></nav>
+<div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button><div class="version-label" aria-label="HUD version">Extended HUD v0.41</div></nav>
 <main class="main"><h1 class="heading" id="heading">Attachments</h1><p class="hint" id="hint">Toggle demo slots and configure their appearance. No RLV commands are sent.</p>
 <section id="attachments"><div class="slots" id="slots"></div><div class="panel"><h3 id="editTitle">Configure Button 1</h3><div class="grid"><div><div class="field"><label for="slotName">Button name</label><input id="slotName" maxlength="28"></div><div class="field" style="margin-top:10px"><label for="folder">RLV folder (display only)</label><input id="folder" maxlength="90" placeholder="#RLV/AM/Slot1"></div></div><div><div class="field"><label for="symbol">Icon</label><select id="symbol" class="icon-native-select" aria-label="Icon"><option value="♜">♜ Accessories</option><option value="aura">Aura</option><option value="body">Body</option><option value="cloud">Cloud</option><option value="⚔">⚔ Combat</option><option value="controls">Controls</option><option value="eyes">Eyes</option><option value="★">★ Favorite</option><option value="feet">Feet</option><option value="⚙">⚙ Gear</option><option value="gem">Gem</option><option value="hair">Hair / Crown</option><option value="hands">Hands</option><option value="head">Head</option><option value="hud">HUD / Interface</option><option value="light">Light</option><option value="medical">Medical</option><option value="menu">Menu</option><option value="➤">➤ Motion</option><option value="♫">♫ Music</option><option value="pet">Pet</option><option value="power">Power</option><option value="shield">Shield</option><option value="✦">✦ Star</option><option value="wearable">Wearable</option><option value="wings">Wings</option></select><div class="icon-picker"><button type="button" id="iconPickerButton" class="icon-picker-button" aria-haspopup="listbox" aria-expanded="false"></button><div id="iconPickerList" class="icon-picker-list hidden" role="listbox" aria-label="Choose icon"></div></div></div><div class="checks"><label><input type="checkbox" id="toggle" checked> Toggle on click (demo)</label></div></div></div><div class="actions"><button type="button" class="iconbtn" id="reset">Reset slot</button><button type="button" class="primary" id="apply">Apply</button></div></div></section><section id="customize" class="panel hidden"><h3>Customize</h3>
 <details class="custom-group" id="customSound"><summary>♫ &nbsp; Sound</summary><div class="custom-group-content">
@@ -195,6 +218,16 @@ html.theme-bronze .slot.selected .slot-config,html.theme-bronze .slot-config:hov
 <p class="hint" style="margin-top:10px">Choose a sound, then use Preview to hear it.</p><button type="button" class="primary" id="previewSound">▶ Preview Sound</button>
 </div></details>
 <details class="custom-group" id="customDesign"><summary>✧ &nbsp; Design</summary><div class="custom-group-content"><div class="field"><label for="hudTheme">Theme</label><select id="hudTheme"><option value="default">Default (Purple)</option><option value="crimson">Crimson (Dark Grey / Red)</option><option value="midnight">Midnight Blue</option><option value="forest">Forest Green</option><option value="ocean">Deep Teal</option><option value="bronze">Smoked Bronze</option></select></div><p class="hint" style="margin-top:10px">Choose a coordinated, fully opaque color palette.</p></div></details>
+</section><section id="profiles" class="hidden">
+<div class="profile-card"><h3>ACTIVE PROFILE</h3><div id="activeProfileCard"></div>
+<div class="profile-fields"><div class="field"><label for="profileName">Profile name</label><input id="profileName" maxlength="32"></div>
+<div class="field"><label for="profileIcon">Icon</label><select id="profileIcon"><option value="★">★ Star</option><option value="⚔">⚔ Combat</option><option value="◈">◈ Diamond</option><option value="✦">✦ Sparkle</option><option value="♫">♫ Music</option><option value="♜">♜ Accessories</option><option value="●">● Circle</option><option value="✿">✿ Flower</option></select></div>
+<div class="field"><label for="profileColor">Marker color</label><input id="profileColor" type="color" value="#a77cda" style="padding:2px;height:30px"></div></div>
+<div class="profile-controls"><button class="primary" id="profileSave" type="button">Save Details</button><button class="iconbtn" id="profileDuplicate" type="button">Duplicate</button><button class="iconbtn" id="profileDelete" type="button">Delete</button></div></div>
+<div class="profile-card"><h3>YOUR PROFILES</h3><div id="profileList"></div><button type="button" class="primary" id="profileCreate">+ CREATE PROFILE</button></div>
+<div class="profile-card"><h3>PROFILE MANAGEMENT</h3><label class="checks"><input id="profileConfirm" type="checkbox"> Confirm before switching profiles</label>
+<div class="profile-controls" style="margin-top:9px"><button class="iconbtn" id="profileImport" type="button">Import</button><button class="iconbtn" id="profileExport" type="button">Export Active</button><button class="iconbtn" id="profileBackup" type="button">Backup All</button></div>
+<input type="file" id="profileFile" accept=".json,application/json" class="hidden"><p class="profile-muted">Profiles save locally in this browser. Export a backup to protect your configurations.</p></div>
 </section><section id="placeholder" class="panel hidden"><h3 id="placeholderTitle"></h3><p class="hint">Reserved for the next development phase. The normal HUD is not connected or modified.</p></section><div class="info" id="message" aria-live="polite">Select a slot to configure it.</div></main></div></div>
 <script>
 document.getElementById("refreshPage").addEventListener("click", () => window.location.reload());
@@ -246,7 +279,7 @@ $('previewSound').addEventListener('click',()=>playSoftClick());
 const defaults=['Wings','Combat HUD','Pet HUD','Animation HUD','Dance HUD','Tools HUD','Accessories','Custom'];const icons=['✦','⚔','pet','➤','♫','⚙','♜','★'];let slots=defaults.map((name,i)=>({name,icon:icons[i],folder:'#RLV/AM/Slot'+(i+1),on:[0,2,5].includes(i),toggle:true}));let selected=0;
 // Keep the same storage key across future HTML versions.
 const SLOT_STORAGE_KEY='amExtendedSlots';
-function saveSlots(){try{localStorage.setItem(SLOT_STORAGE_KEY,JSON.stringify(slots));}catch(err){console.warn('HUD settings could not be saved',err);}}
+function saveSlots(){try{localStorage.setItem(SLOT_STORAGE_KEY,JSON.stringify(slots));if(typeof profiles!=='undefined'&&profiles.length){const active=profiles.find(p=>p.id===activeProfileId);if(active){active.slots=cloneSlots(slots);saveProfiles();}}}catch(err){console.warn('HUD settings could not be saved',err);}}
 try{
  const stored=JSON.parse(localStorage.getItem(SLOT_STORAGE_KEY)||'null');
  if(Array.isArray(stored))slots=slots.map((base,i)=>{
@@ -259,6 +292,65 @@ try{
    on:typeof old.on==='boolean'?old.on:base.on};
  });
 }catch(err){console.warn('HUD settings could not be loaded',err);}
+// Profile storage is independent from theme and sound preferences.
+const PROFILE_KEY='amExtendedProfilesV1';
+const cloneSlots=value=>JSON.parse(JSON.stringify(value));
+const profileId=()=>String(Date.now())+'-'+Math.random().toString(36).slice(2,9);
+const normalizeSlots=value=>slots.map((base,i)=>{const v=Array.isArray(value)?value[i]:null;return v&&typeof v==='object'?{
+ name:typeof v.name==='string'?v.name.slice(0,28):base.name,
+ folder:typeof v.folder==='string'?v.folder.slice(0,90):base.folder,
+ icon:typeof v.icon==='string'?v.icon:base.icon,
+ on:typeof v.on==='boolean'?v.on:base.on,
+ toggle:typeof v.toggle==='boolean'?v.toggle:base.toggle}:cloneSlots(base);});
+function normalizeProfile(p){if(!p||typeof p!=='object'||typeof p.name!=='string'||!Array.isArray(p.slots))return null;
+ return {id:typeof p.id==='string'?p.id:profileId(),name:p.name.slice(0,32)||'Profile',icon:typeof p.icon==='string'?p.icon.slice(0,4):'★',color:/^#[0-9a-fA-F]{6}$/.test(p.color)?p.color:'#a77cda',slots:normalizeSlots(p.slots)};}
+let profiles=[{id:'everyday',name:'Everyday',icon:'★',color:'#a77cda',slots:cloneSlots(slots)}];
+let activeProfileId='everyday',confirmProfileSwitch=false;
+try{const saved=JSON.parse(localStorage.getItem(PROFILE_KEY)||'null');if(saved&&Array.isArray(saved.profiles)){
+ const clean=saved.profiles.slice(0,100).map(normalizeProfile).filter(Boolean);
+ if(clean.length){profiles=clean;activeProfileId=profiles.some(p=>p.id===saved.activeId)?saved.activeId:profiles[0].id;slots=cloneSlots(profiles.find(p=>p.id===activeProfileId).slots);}
+ confirmProfileSwitch=!!saved.confirm;
+}}catch(err){console.warn('Profile data could not be loaded',err);}
+function saveProfiles(){try{localStorage.setItem(PROFILE_KEY,JSON.stringify({profiles,activeId:activeProfileId,confirm:confirmProfileSwitch}));}catch(err){console.warn('Profiles could not be saved',err);}}
+function profileMessage(text){$('message').textContent=text;}
+function profileCurrent(){return profiles.find(p=>p.id===activeProfileId);}
+function profileMarker(p){return '<span class="profile-mark" style="color:'+p.color+'">'+safe(p.icon)+'</span>';}
+function renderProfiles(){const current=profileCurrent();if(!current)return;
+ $('activeProfileCard').innerHTML='<div class="profile-row active"><div class="profile-identity">'+profileMarker(current)+'<strong>'+safe(current.name)+'</strong></div><span class="profile-muted">8 Attachment Slots · ACTIVE</span></div>';
+ $('profileName').value=current.name;$('profileIcon').value=current.icon;if(!$('profileIcon').value){$('profileIcon').value='★';}
+ $('profileColor').value=current.color;$('profileConfirm').checked=confirmProfileSwitch;
+ $('profileList').innerHTML=profiles.map(p=>'<div class="profile-row'+(p.id===activeProfileId?' active':'')+'"><div class="profile-identity">'+profileMarker(p)+'<strong>'+safe(p.name)+'</strong></div><div class="profile-controls">'+(p.id===activeProfileId?'<span class="profile-muted">ACTIVE</span>':'<button class="iconbtn" data-profile-switch="'+safe(p.id)+'" type="button">SWITCH</button>')+'</div></div>').join('');
+}
+function switchProfile(id){const target=profiles.find(p=>p.id===id);if(!target||id===activeProfileId)return;
+ if(confirmProfileSwitch&&!window.confirm('Switch to '+target.name+'?'))return;
+ const old=profileCurrent();if(old)old.slots=cloneSlots(slots);
+ activeProfileId=id;slots=cloneSlots(target.slots);saveProfiles();saveSlots();edit(0);renderProfiles();profileMessage('Active profile: '+target.name+'.');}
+$('profileList').addEventListener('click',e=>{const b=e.target.closest('[data-profile-switch]');if(b)switchProfile(b.dataset.profileSwitch);});
+$('profileCreate').addEventListener('click',()=>{const name=window.prompt('New profile name:','New Profile');if(name===null)return;
+ const p={id:profileId(),name:name.trim().slice(0,32)||'New Profile',icon:'✦',color:'#a77cda',slots:cloneSlots(slots)};
+ profiles.push(p);saveProfiles();switchProfile(p.id);});
+$('profileSave').addEventListener('click',()=>{const p=profileCurrent();p.name=$('profileName').value.trim().slice(0,32)||'Profile';p.icon=$('profileIcon').value||'★';p.color=$('profileColor').value;saveProfiles();renderProfiles();profileMessage('Profile details saved.');});
+$('profileDuplicate').addEventListener('click',()=>{const p=profileCurrent();const copy={...p,id:profileId(),name:(p.name+' Copy').slice(0,32),slots:cloneSlots(slots)};profiles.push(copy);saveProfiles();switchProfile(copy.id);});
+$('profileDelete').addEventListener('click',()=>{if(profiles.length===1){profileMessage('Keep at least one profile.');return;}
+ const p=profileCurrent();if(!window.confirm('Delete profile '+p.name+'? This cannot be undone.'))return;
+ profiles=profiles.filter(x=>x.id!==p.id);activeProfileId=profiles[0].id;slots=cloneSlots(profiles[0].slots);saveProfiles();saveSlots();edit(0);renderProfiles();profileMessage('Profile deleted.');});
+$('profileConfirm').addEventListener('change',e=>{confirmProfileSwitch=e.target.checked;saveProfiles();});
+function downloadProfiles(payload,name){const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('profileExport').addEventListener('click',()=>{const p=profileCurrent();downloadProfiles({format:'AM-Extended-Profile',version:1,profile:{...p,slots:cloneSlots(slots)}},'AM-Profile-'+p.name.replace(/[^a-z0-9_-]/gi,'_')+'.json');});
+$('profileBackup').addEventListener('click',()=>{const copy=profiles.map(p=>p.id===activeProfileId?{...p,slots:cloneSlots(slots)}:p);
+ downloadProfiles({format:'AM-Extended-Profiles',version:1,profiles:copy,activeId:activeProfileId},'AM-Profiles-Backup.json');});
+$('profileImport').addEventListener('click',()=>$('profileFile').click());
+$('profileFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;
+ try{if(file.size>1024*1024)throw Error('File is too large');const data=JSON.parse(await file.text());
+ if(!data||!['AM-Extended-Profile','AM-Extended-Profiles'].includes(data.format))throw Error('Unrecognized profile file');
+ const items=data.format==='AM-Extended-Profile'?[data.profile]:data.profiles;
+ if(!Array.isArray(items)||!items.length||items.length>100)throw Error('Invalid profile list');
+ const imported=items.map(normalizeProfile);if(imported.some(x=>!x))throw Error('Invalid profile data');
+ imported.forEach(p=>{p.id=profileId();profiles.push(p);});saveProfiles();renderProfiles();profileMessage(imported.length+' profile(s) imported.');
+ }catch(err){profileMessage('Import failed: '+err.message);}finally{e.target.value='';}
+});
+// Render once the icon helpers have initialized.
 const customIcons={"body":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 3h6l1 3 4 2 2 6-4 2-2-4v9H8v-9l-2 4-4-2 2-6 4-2z\"/></svg>","head":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"7\" r=\"4\"/><path d=\"M5 21v-3c0-4 3-6 7-6s7 2 7 6v3z\"/></svg>","hud":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"M2 9h20M8 9v11M11 13h7M11 17h4\"/></svg>","eyes":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>","hair":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 15V9a7 7 0 0 1 14 0v6M5 10l3-4 4 3 4-3 3 4M8 15v4h8v-4\"/></svg>","wings":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20V11M12 12C9 5 5 3 2 2c0 7 1 13 9 16M12 12c3-7 7-9 10-10 0 7-1 13-9 16\"/><path d=\"M3 7c3 1 5 3 7 7M21 7c-3 1-5 3-7 7M5 12l5 4M19 12l-5 4\"/></svg>","hands":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 21 3 16V9a2 2 0 0 1 4 0v3-8a2 2 0 0 1 4 0v7-6a2 2 0 0 1 4 0v6-4a2 2 0 0 1 4 0v8l-4 6z\"/></svg>","feet":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 3h7v9l5 3 5 1v5H3v-5l2-4zM3 17h18\"/></svg>","wearable":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"7\" width=\"10\" height=\"10\" rx=\"2\"/><path d=\"M9 7V2h6v5M9 17v5h6v-5M10 12h4\"/></svg>","shield":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2 21 6v6c0 6-4 9-9 11-5-2-9-5-9-11V6z\"/><path d=\"m8 12 3 3 5-6\"/></svg>","medical":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 3h6v6h6v6h-6v6H9v-6H3V9h6z\"/></svg>","aura":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10M4 4a11 11 0 0 0 0 16M20 4a11 11 0 0 1 0 16\"/></svg>","controls":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h16M4 12h16M4 17h16\"/><circle cx=\"9\" cy=\"7\" r=\"2\"/><circle cx=\"16\" cy=\"12\" r=\"2\"/><circle cx=\"7\" cy=\"17\" r=\"2\"/></svg>","menu":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16M4 12h16M4 18h16\"/></svg>","power":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m13 2-9 12h7l-1 8 10-13h-7z\"/></svg>","gem":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m7 3-5 7 10 12 10-12-5-7zM2 10h20M7 3l5 7 5-7M12 10v12\"/></svg>","cloud":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 19h12a4 4 0 0 0 0-8h-1a6 6 0 0 0-11-2 5 5 0 0 0 0 10z\"/></svg>","light":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M20 4l-3 3M7 17l-3 3\"/></svg>","pet":"<svg viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"7\" cy=\"7\" r=\"1.5\"/><circle cx=\"12\" cy=\"5\" r=\"1.5\"/><circle cx=\"17\" cy=\"7\" r=\"1.5\"/><circle cx=\"20\" cy=\"11\" r=\"1.5\"/><path d=\"M7 15c2-1 3-5 5-5s3 4 5 5c3 2 1 6-2 6-1 0-2-1-3-1s-2 1-3 1c-3 0-5-4-2-6z\"/></svg>"};const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function draw(){
  $('slots').innerHTML=slots.map((s,i)=>`<div class="slot ${s.on?'on':''} ${selected===i?'selected':''}"><button type="button" class="slot-action" data-toggle-slot="${i}" aria-label="Toggle ${safe(s.name)}"><span class="num">${i+1}</span><span class="glyph">${customIcons[s.icon]||safe(s.icon)}</span><span class="slottext"><span class="slotname">${safe(s.name)}</span><span class="status"><i class="dot"></i>${s.on?'Attached (demo)':'Detached (demo)'}</span></span></button><button type="button" class="slot-config" data-config-slot="${i}" aria-label="Configure ${safe(s.name)}" title="Configure slot ${i+1}">🔧</button></div>`).join('');
@@ -294,9 +386,11 @@ $('apply').addEventListener('click',()=>{let s=slots[selected];s.name=$('slotNam
  $('heading').textContent=tab;
  $('attachments').classList.toggle('hidden',tab!=='Attachments');
  $('customize').classList.toggle('hidden',tab!=='Customize');
- $('placeholder').classList.toggle('hidden',tab==='Attachments'||tab==='Customize');
+ $('profiles').classList.toggle('hidden',tab!=='Profiles');
+ if(tab==='Profiles')renderProfiles();
+ $('placeholder').classList.toggle('hidden',tab==='Attachments'||tab==='Customize'||tab==='Profiles');
  $('placeholderTitle').textContent=tab;
- $('hint').textContent=tab==='Attachments'?'Toggle demo slots and configure their appearance. No RLV commands are sent.':tab==='Customize'?'Personalize the interface feedback.':'This section is a placeholder for a future milestone.';
+ $('hint').textContent=tab==='Attachments'?'Toggle demo slots and configure their appearance. No RLV commands are sent.':tab==='Customize'?'Personalize the interface feedback.':tab==='Profiles'?'Manage independent attachment configurations.':'This section is a placeholder for a future milestone.';
 });
 
 // Hidden Easter egg audio: place sound1.mp3 beside index.html.
@@ -421,5 +515,5 @@ secretLogo.addEventListener('click',()=>{
 });
 glitchAudio.addEventListener('ended',stopGlitch);
 
-draw();edit(0);})();
+draw();edit(0);renderProfiles();})();
 </script></body></html>
