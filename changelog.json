@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "version": "0.46",
+      "date": "2026-12-27",
+      "title": "Whats New!",
+      "changes": [
+        "Added LSL Bridge for persistence reasons.",
+        "The HUD now saves Settings correctly."
+      ]
+    },
+    {
       "version": "0.45",
       "date": "2026-12-27",
       "title": "Added Settings",
