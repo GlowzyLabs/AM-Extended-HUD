@@ -1,3 +1,14 @@
 {
-  "entries": []
+  "entries": [
+    {
+      "version": "0.44",
+      "date": "2026-12-27",
+      "title": "Changelog System Released",
+      "changes": [
+        "Added a new Changelog section to the Extended HUD.",
+        "Added notifications for unread updates.",
+        "Added automatic changelog refreshing."
+      ]
+    }
+  ]
 }
