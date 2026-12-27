@@ -228,7 +228,7 @@ html.theme-forest .change-entry{background:#26342e;border-color:#56866c}html.the
 html.theme-ocean .change-entry{background:#1e343b;border-color:#448995}html.theme-ocean .change-version{background:#448995}
 html.theme-bronze .change-entry{background:#342d27;border-color:#967653}html.theme-bronze .change-version{background:#967653}
 
-/* Settings v0.45 */
+/* Settings v0.46 */
 .setting-savebar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border:1px solid #615974;border-radius:8px;background:#302d40;font-size:12px;color:#cfc4e3}
 .setting-savebar .primary{flex-shrink:0}
 
@@ -243,7 +243,7 @@ html.theme-crimson #settings .setting-state{color:#d9959f}html.theme-midnight #s
 html.performance-mode *,html.performance-mode *:before,html.performance-mode *:after{animation:none!important;transition:none!important}
 </style></head><body>
 <div class="app" id="app"><header class="bar"><button type="button" class="logo" id="secretLogo" aria-label="Hold logo for secret mode" title="Attachment Manager">Λ</button><div class="title">Attachment Manager <span style="color:#b39aca">(Extended)</span></div><span class="tag" style="margin-right:auto">UI PROTOTYPE · DEMO</span><button type="button" class="iconbtn" id="refreshPage" aria-label="Refresh page" title="Refresh page">↻</button><button type="button" class="iconbtn" id="min" aria-label="Minimize (LSL control planned)" disabled>−</button></header>
-<div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button><button type="button" class="changelog-nav" data-tab="Changelog">▤ &nbsp; Changelog <span id="changeBadge" class="change-badge hidden">NEW</span></button><div class="version-label" aria-label="HUD version">Extended HUD v0.45</div></nav>
+<div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button><button type="button" class="changelog-nav" data-tab="Changelog">▤ &nbsp; Changelog <span id="changeBadge" class="change-badge hidden">NEW</span></button><div id="amBridgeStatus" style="font-size:10px;padding:4px 10px;opacity:.8">Browser storage</div><div class="version-label" aria-label="HUD version">Extended HUD v0.46</div></nav>
 <main class="main"><h1 class="heading" id="heading">Attachments</h1><p class="hint" id="hint">Toggle demo slots and configure their appearance. No RLV commands are sent.</p>
 <section id="attachments"><div class="slots" id="slots"></div><div class="panel"><h3 id="editTitle">Configure Button 1</h3><div class="grid"><div><div class="field"><label for="slotName">Button name</label><input id="slotName" maxlength="28"></div><div class="field" style="margin-top:10px"><label for="folder">RLV folder (display only)</label><input id="folder" maxlength="90" placeholder="#RLV/AM/Slot1"></div></div><div><div class="field"><label for="symbol">Icon</label><select id="symbol" class="icon-native-select" aria-label="Icon"><option value="♜">♜ Accessories</option><option value="aura">Aura</option><option value="body">Body</option><option value="cloud">Cloud</option><option value="⚔">⚔ Combat</option><option value="controls">Controls</option><option value="eyes">Eyes</option><option value="★">★ Favorite</option><option value="feet">Feet</option><option value="⚙">⚙ Gear</option><option value="gem">Gem</option><option value="hair">Hair / Crown</option><option value="hands">Hands</option><option value="head">Head</option><option value="hud">HUD / Interface</option><option value="light">Light</option><option value="medical">Medical</option><option value="menu">Menu</option><option value="➤">➤ Motion</option><option value="♫">♫ Music</option><option value="pet">Pet</option><option value="power">Power</option><option value="shield">Shield</option><option value="✦">✦ Star</option><option value="wearable">Wearable</option><option value="wings">Wings</option></select><div class="icon-picker"><button type="button" id="iconPickerButton" class="icon-picker-button" aria-haspopup="listbox" aria-expanded="false"></button><div id="iconPickerList" class="icon-picker-list hidden" role="listbox" aria-label="Choose icon"></div></div></div><div class="checks"><label><input type="checkbox" id="toggle" checked> Toggle on click (demo)</label></div></div></div><div class="actions"><button type="button" class="iconbtn" id="reset">Reset slot</button><button type="button" class="primary" id="apply">Apply</button></div></div></section><section id="customize" class="panel hidden"><h3>Customize</h3>
 <details class="custom-group" id="customSound"><summary>♫ &nbsp; Sound</summary><div class="custom-group-content">
@@ -293,7 +293,7 @@ html.performance-mode *,html.performance-mode *:before,html.performance-mode *:a
 <p class="setting-note setting-warning">Reset actions affect this browser's saved HUD data only. Export a backup first. Factory Reset also clears the changelog read marker.</p>
 </div></details>
 <details class="custom-group"><summary>UPDATES &amp; INFORMATION</summary><div class="custom-group-content">
-<div class="setting-line"><span>Installed HUD version</span><strong>v0.45</strong></div>
+<div class="setting-line"><span>Installed HUD version</span><strong>v0.46</strong></div>
 <div class="setting-line"><span>Latest published changelog entry</span><strong id="stLatest">Checking...</strong></div>
 <div class="setting-line"><label for="stUpdateChecks">Automatic changelog checks</label><input type="checkbox" id="stUpdateChecks"></div>
 <div class="setting-buttons"><button class="iconbtn" id="stCheckUpdates">Check for Updates</button><button class="iconbtn" id="stAbout">About Attachment Manager</button></div>
@@ -308,6 +308,30 @@ html.performance-mode *,html.performance-mode *:before,html.performance-mode *:a
 <p class="setting-note">Debug log records only local UI diagnostics. LSL communication logging will become available when the bridge is implemented.</p>
 </div></details>
 </section><section id="changelog" class="hidden"><div class="change-toolbar"><span class="profile-muted" id="changeStatus">Checking for updates...</span><button type="button" class="iconbtn" id="changeRefresh">Refresh Changelog</button></div><div id="changeEntries"></div></section><section id="placeholder" class="panel hidden"><h3 id="placeholderTitle"></h3><p class="hint">Reserved for the next development phase. The normal HUD is not connected or modified.</p></section><div class="info" id="message" aria-live="polite">Select a slot to configure it.</div></main></div></div>
+<script>
+/* v0.46: linkset persistence bridge. The controller supplies ?am_bridge=URL. */
+(function(){
+ const params=new URLSearchParams(location.search), endpoint=params.get('am_bridge');
+ if(!endpoint)return;
+ const prefix='amExtended', keys=['amExtendedTheme','amExtendedClickSound','amExtendedSlotsV1','amExtendedProfilesV2','amExtendedSettingsV1','amExtendedLastTab','amExtendedChangelogRead'];
+ const relevant=k=>k&&k.startsWith(prefix);
+ let restoring=true,timer=null,ready=false;
+ const nativeSet=Storage.prototype.setItem, nativeRemove=Storage.prototype.removeItem;
+ function snapshot(){const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(relevant(k))data[k]=localStorage.getItem(k);}return data;}
+ function status(t){let el=document.getElementById('amBridgeStatus');if(el)el.textContent=t;}
+ async function send(){if(!ready)return;try{const body=JSON.stringify(snapshot());if(body.length>45000){status('Storage too large for bridge');return;}const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain'},body});if(!res.ok)throw Error('HTTP '+res.status);status('Saved to HUD');}catch(e){status('HUD save failed: '+e.message);}}
+ function schedule(){if(!ready)return;clearTimeout(timer);timer=setTimeout(send,1200);}
+ Storage.prototype.setItem=function(k,v){nativeSet.call(this,k,v);if(this===localStorage&&relevant(k))schedule();};
+ Storage.prototype.removeItem=function(k){nativeRemove.call(this,k);if(this===localStorage&&relevant(k))schedule();};
+ window.amHudSaveNow=()=>send();
+ fetch(endpoint,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(data=>{
+   if(data&&typeof data==='object'&&Object.keys(data).length){for(const [k,v] of Object.entries(data))if(relevant(k)&&typeof v==='string')nativeSet.call(localStorage,k,v);
+     if(sessionStorage.getItem('amBridgeRestored')!==endpoint){sessionStorage.setItem('amBridgeRestored',endpoint);location.reload();return;}}
+   restoring=false;ready=true;status('HUD storage connected');
+   if(!Object.keys(data||{}).length)send();
+ }).catch(e=>{restoring=false;status('HUD storage unavailable: '+e.message);});
+})();
+</script>
 <script>
 document.getElementById("refreshPage").addEventListener("click", () => window.location.reload());
 (()=>{
@@ -562,7 +586,7 @@ $('stFactory').addEventListener('click',()=>{if(window.confirm('Factory reset AL
 function showRlvUnavailable(){const text='NOT CONNECTED: Browser prototype has no LSL/RLV bridge. No viewer or folder test was performed.';$('stRlvState').textContent='NOT CONNECTED';$('stRlvDetail').textContent=text;logSettings(text);}
 $('stTestRlv').addEventListener('click',showRlvUnavailable);$('stRefreshRlv').addEventListener('click',showRlvUnavailable);
 $('stCheckUpdates').addEventListener('click',async()=>{await loadChangelog();$('stLatest').textContent=latestChangeId?String(changeEntries[0].version):'No published entries';logSettings('Checked changelog');});
-$('stAbout').addEventListener('click',()=>window.alert('Attachment Manager Extended HUD v0.45\nBrowser-based Second Life prototype.\nRLV connection is planned but not active.'));
+$('stAbout').addEventListener('click',()=>window.alert('Attachment Manager Extended HUD v0.46\nBrowser-based Second Life prototype.\nRLV connection is planned but not active.'));
 $('stUnread').addEventListener('click',()=>{clearStorage(['amExtendedChangelogReadV1']);updateChangeBadge();logSettings('Changelog marked unread');});
 $('stLogClear').addEventListener('click',()=>{connectionLog=[];$('stLog').textContent='No connection activity.';});
 $('stClearCache').addEventListener('click',async()=>{if(!window.confirm('Clear available browser caches and reload? Saved settings will be preserved.'))return;try{if('caches'in window){const names=await caches.keys();await Promise.all(names.map(name=>caches.delete(name)));}}catch(e){}window.location.reload();});
