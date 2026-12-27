@@ -13,13 +13,13 @@ html,body{width:100%;height:100%;margin:0;padding:0;background:#191a27;overflow:
 .tag{font-size:11px;color:#bcb2d2;border:1px solid #51476c;border-radius:20px;padding:5px 9px}
 .iconbtn{background:#383349;color:#ddd;border:1px solid #6b607e;border-radius:8px;padding:8px 12px;cursor:pointer}
 .iconbtn:hover,.iconbtn:focus-visible{border-color:#bb8aff;background:#4d3b69}
-.body{display:grid;grid-template-columns:170px minmax(0,1fr);min-height:360px}
+.body{display:grid;grid-template-columns:170px minmax(0,1fr);min-height:max(440px,calc(100% - 55px))}
 .nav{padding:14px 10px;border-right:1px solid #494256}
 .nav button{display:block;width:100%;text-align:left;margin:3px 0;padding:12px;border:0;border-radius:9px;color:#cfc9dd;background:transparent;cursor:pointer}
 .nav button.active,.nav button:hover{background:linear-gradient(90deg,#7e52b4,#5b407c);color:white}
-.main{padding:18px;min-width:0}.heading{font-size:19px;font-weight:700;margin:0 0 5px}
+.main{padding:18px;min-width:0;display:flex;flex-direction:column}.heading{font-size:19px;font-weight:700;margin:0 0 5px}
 .hint{font-size:12px;color:#a7a0b8;margin:0 0 15px}
-.slots{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.slots{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,minmax(57px,1fr));gap:9px;flex:1}
 .slot{display:flex;align-items:center;gap:10px;min-height:57px;padding:8px;border:1px solid #605c75;border-radius:10px;background:linear-gradient(135deg,#343244,#242634);color:#eee;cursor:pointer;text-align:left;transition:border-color .25s,box-shadow .25s,transform .18s;min-width:0}
 .slot:hover{transform:translateY(-2px);border-color:#ba9aff}
 .slot.on{border-color:#52df65;box-shadow:inset 0 0 13px #2de65418,0 0 9px #45e65930}
@@ -38,12 +38,12 @@ html,body{width:100%;height:100%;margin:0;padding:0;background:#191a27;overflow:
 .checks{font-size:12px;color:#d1cadd}.checks label{display:block;margin:7px 0}
 .actions{display:flex;justify-content:space-between;gap:10px;margin-top:13px}
 .primary{background:#7d50b5;color:white;border:1px solid #a17bcf;border-radius:8px;padding:9px 17px;cursor:pointer}
-.primary:hover{background:#9869d1}.info{font-size:12px;color:#b5abc8;margin-top:12px;min-height:17px}
-.compact .body{display:none}.compact .bar{padding:8px 12px}.compact .title{font-size:13px}.compact .tag{display:none}
+.primary:hover{background:#9869d1}.info{font-size:12px;color:#b5abc8;margin-top:12px;min-height:17px;margin-bottom:0}
+#attachments{display:flex;flex-direction:column;flex:1;min-height:0}.compact .body{display:none}.compact .bar{padding:8px 12px}.compact .title{font-size:13px}.compact .tag{display:none}
 .mini{display:none;padding:8px 12px;gap:6px;flex-wrap:wrap}.compact .mini{display:flex}
 .mini button{background:#353147;border:1px solid #625777;border-radius:7px;color:#eee;padding:8px;cursor:pointer;min-width:36px}
 .mini button.on{border-color:#50e66b;color:#76ff8b}.hidden{display:none!important}
-@media(max-width:620px){.body{grid-template-columns:1fr}.nav{display:flex;overflow:auto;border-right:0;border-bottom:1px solid #494256;padding:5px}.nav button{white-space:nowrap;width:auto;padding:9px}.main{padding:12px}.slots,.grid{grid-template-columns:1fr}.tag{display:none}}
+@media(max-width:620px){.body{grid-template-columns:1fr}.nav{display:flex;overflow:auto;border-right:0;border-bottom:1px solid #494256;padding:5px}.nav button{white-space:nowrap;width:auto;padding:9px}.main{padding:12px}.slots,.grid{grid-template-columns:1fr}.slots{grid-template-rows:repeat(8,minmax(57px,1fr))}.tag{display:none}}
 </style></head><body>
 <div class="app" id="app"><header class="bar"><div class="logo">Λ</div><div class="title">Attachment Manager <span style="color:#b39aca">(Extended)</span></div><span class="tag">UI PROTOTYPE · DEMO</span><button type="button" class="iconbtn" id="min" aria-label="Minimize">−</button></header>
 <div class="mini" id="mini"></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button></nav>
