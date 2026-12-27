@@ -6,7 +6,9 @@
       "title": "Whats New!",
       "changes": [
         "Added LSL Bridge for persistence reasons.",
-        "The HUD now saves Settings correctly."
+        "The HUD now saves Settings correctly.",
+        "Fixed Profile creation.",
+        "You are now able to create custom Profiles."
       ]
     },
     {
