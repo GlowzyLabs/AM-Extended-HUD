@@ -104,91 +104,15 @@ html.url-compact .url-compact-panel{display:flex;flex-direction:column;flex:1;mi
 .url-compact-slot svg{max-width:100%;max-height:24px}
 .url-compact-slot:focus-visible,.url-compact-expand:focus-visible{outline:2px solid #e4bbff}
 @media(max-width:650px){.url-compact-top{flex-basis:29%}.url-compact-panel{gap:3px!important;padding:3px!important}.url-compact-slots{gap:2px!important}.url-compact-slot .small-num{display:none}}
-
-/* v0.35 compact control strip: overrides compact styles only */
-html.url-compact .app{margin:2px;width:calc(100% - 4px);height:calc(100% - 4px);border-radius:9px;border-color:#78618f;background:linear-gradient(160deg,#30293f,#1e1c2d);box-shadow:inset 0 1px #a88cc72b}
-html.url-compact .url-compact-panel{padding:5px 8px 7px;gap:6px}
-html.url-compact .url-compact-top{flex:0 0 25%;gap:7px;min-height:0;border-bottom:1px solid #625476;padding-bottom:4px}
-html.url-compact .url-compact-brand{font-size:clamp(12px,1.65vw,18px);font-weight:700;letter-spacing:.1px;color:#e9defa;line-height:1.15}
-html.url-compact .url-compact-brand b{font-size:1.3em;margin-right:5px;color:#b58aff}
-html.url-compact .url-compact-brand small{font-size:.62em;color:#9d91b2;font-weight:500;margin-left:5px}
-html.url-compact .url-compact-expand{min-height:0;height:100%;padding:2px 13px;border-radius:6px;font-size:clamp(11px,1.35vw,15px);background:#604181;border-color:#9772bc;box-shadow:inset 0 1px #c8a5e344}
-html.url-compact .url-compact-slots{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;min-height:0;align-items:stretch}
-html.url-compact .url-compact-slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px 2px 3px;min-width:0;min-height:0;border-radius:7px;background:linear-gradient(165deg,#3d354e,#282537);border:1px solid #665a7c;box-shadow:inset 0 1px #ffffff10;transition:background .14s,border-color .14s,transform .1s}
-html.url-compact .url-compact-slot:hover{background:#514063;border-color:#b58aff}
-html.url-compact .url-compact-slot:active{transform:scale(.96)}
-html.url-compact .url-compact-slot.on{border-color:#48d66e;background:linear-gradient(165deg,#344a42,#292e39);box-shadow:inset 0 0 9px #48e6751c,0 0 6px #48e67522}
-html.url-compact .url-compact-slot .small-num{position:absolute;left:5px;top:3px;display:block;font-size:clamp(8px,.85vw,11px);font-weight:700;color:#a99bbd;line-height:1}
-html.url-compact .url-compact-slot .small-icon{font-size:clamp(20px,2.5vw,32px);height:100%;width:100%;display:flex;align-items:center;justify-content:center;line-height:1;color:#f2eafc}
-html.url-compact .url-compact-slot .small-icon svg{width:min(65%,30px);height:min(65%,30px);max-width:30px;max-height:30px}
-@media(max-width:650px){html.url-compact .url-compact-panel{padding:3px 5px 5px;gap:3px}html.url-compact .url-compact-top{padding-bottom:2px}html.url-compact .url-compact-slots{gap:3px}html.url-compact .url-compact-slot .small-num{left:3px;top:2px}}
-
-
-/* v0.36 compact layout for shorter 5.30:1 display */
-html.url-compact .app{border-radius:9px}
-html.url-compact .url-compact-panel{padding:5px 9px 6px;gap:5px}
-html.url-compact .url-compact-top{flex:0 0 30%;min-height:0;padding:0 2px 5px;border-bottom:1px solid #75628b;gap:10px}
-html.url-compact .url-compact-brand{font-size:clamp(19px,2.4vw,27px);line-height:1;font-weight:800;letter-spacing:.1px;white-space:nowrap}
-html.url-compact .url-compact-brand b{font-size:1.25em;margin-right:9px}
-html.url-compact .url-compact-brand small{font-size:.52em;margin-left:8px;color:#a99abc}
-html.url-compact .url-compact-expand{font-size:clamp(15px,1.65vw,19px);padding:4px 18px;height:100%;border-radius:7px;min-width:110px}
-html.url-compact .url-compact-slots{gap:7px;align-items:stretch;min-height:0}
-html.url-compact .url-compact-slot{padding:3px;border-radius:8px}
-html.url-compact .url-compact-slot .small-num{font-size:clamp(11px,1.05vw,14px);top:5px;left:6px}
-html.url-compact .url-compact-slot .small-icon{font-size:clamp(32px,4vw,48px);width:100%;height:100%;line-height:1}
-html.url-compact .url-compact-slot .small-icon svg{width:min(52%,46px);height:min(52%,46px);max-width:46px;max-height:46px}
-@media(max-width:650px){html.url-compact .url-compact-panel{padding:3px 5px 4px;gap:3px}html.url-compact .url-compact-top{padding-bottom:2px;gap:5px}html.url-compact .url-compact-brand{font-size:clamp(12px,2.5vw,18px)}html.url-compact .url-compact-expand{min-width:65px;font-size:12px;padding:2px 6px}html.url-compact .url-compact-slots{gap:3px}html.url-compact .url-compact-slot .small-num{font-size:9px;top:2px;left:3px}html.url-compact .url-compact-slot .small-icon{font-size:clamp(20px,4.8vw,31px)}}
-
-/* v0.37: stronger compact header typography */
-html.url-compact .url-compact-brand{font-size:clamp(27px,3.5vw,39px);font-weight:800;letter-spacing:0;line-height:1.1}
-html.url-compact .url-compact-brand b{font-size:1.12em;margin-right:9px}
-html.url-compact .url-compact-brand small{font-size:.42em;margin-left:8px}
-html.url-compact .url-compact-expand{font-size:clamp(21px,2.65vw,29px);font-weight:800;min-width:145px;padding:3px 14px;white-space:nowrap}
-@media(max-width:650px){html.url-compact .url-compact-brand{font-size:clamp(17px,3.6vw,25px)}html.url-compact .url-compact-expand{font-size:clamp(14px,2.6vw,19px);min-width:77px;padding:2px 7px}}
-
-/* v0.38: clearer compact icons */
-html.url-compact .url-compact-slot .small-icon{font-size:clamp(40px,5.4vw,62px)}
-html.url-compact .url-compact-slot .small-icon svg{width:min(70%,60px);height:min(70%,60px);max-width:60px;max-height:60px}
-@media(max-width:650px){html.url-compact .url-compact-slot .small-icon{font-size:clamp(25px,5.7vw,38px)}html.url-compact .url-compact-slot .small-icon svg{width:min(72%,38px);height:min(72%,38px)}}
-
-/* v0.40: fast, low-cost hover feedback for Firestorm media surfaces. */
-.iconbtn,.primary,.nav button,.slot,.slot-action,.slot-config,
-.icon-picker-button,.icon-picker-list button,.mini button,
-.url-compact-slot,.url-compact-expand{
- transition:background-color .07s linear,border-color .07s linear,color .07s linear!important;
-}
-.slot:hover,.slot-config:hover,.slot-config:active,
-.url-compact-slot:hover,.url-compact-slot:active{transform:none!important}
-.slot-action:hover,.slot-action:focus-visible{background:#76549b22}
-.slot-action:active{background:#aa7bf04a}
-.slot-config:hover,.slot-config:focus-visible{background:#644b86;border-color:#b58aff}
-.iconbtn:active,.primary:active,.url-compact-expand:active{filter:brightness(1.2)}
-.url-compact-slot:hover{filter:brightness(1.12)}
-.url-compact-slot:active{filter:brightness(1.28)}
 </style></head><body>
 <div class="app" id="app"><header class="bar"><button type="button" class="logo" id="secretLogo" aria-label="Hold logo for secret mode" title="Attachment Manager">Λ</button><div class="title">Attachment Manager <span style="color:#b39aca">(Extended)</span></div><span class="tag">UI PROTOTYPE · DEMO</span><button type="button" class="iconbtn" id="min" aria-label="Minimize">−</button></header>
-<section class="url-compact-panel" id="urlCompactPanel" aria-label="Compact attachment HUD"><div class="url-compact-top"><div class="url-compact-brand"><b>Λ</b> Attachment Manager · Compact <small>v0.40</small></div><button type="button" class="url-compact-expand" id="urlCompactExpand" aria-label="Expand HUD">EXPAND</button></div><div class="url-compact-slots" id="urlCompactSlots"></div></section><div class="mini" id="mini"></div><div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button><div class="version-label" aria-label="HUD version">Extended HUD v0.40</div></nav>
+<section class="url-compact-panel" id="urlCompactPanel" aria-label="Compact attachment HUD"><div class="url-compact-top"><div class="url-compact-brand"><b>Λ</b> Attachment Manager · Compact <small>v0.34</small></div><button type="button" class="url-compact-expand" id="urlCompactExpand" aria-label="Expand HUD">EXPAND □</button></div><div class="url-compact-slots" id="urlCompactSlots"></div></section><div class="mini" id="mini"></div><div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button><div class="version-label" aria-label="HUD version">Extended HUD v0.33</div></nav>
 <main class="main"><h1 class="heading" id="heading">Attachments</h1><p class="hint" id="hint">Toggle demo slots and configure their appearance. No RLV commands are sent.</p>
 <section id="attachments"><div class="slots" id="slots"></div><div class="panel"><h3 id="editTitle">Configure Button 1</h3><div class="grid"><div><div class="field"><label for="slotName">Button name</label><input id="slotName" maxlength="28"></div><div class="field" style="margin-top:10px"><label for="folder">RLV folder (display only)</label><input id="folder" maxlength="90" placeholder="#RLV/AM/Slot1"></div></div><div><div class="field"><label for="symbol">Icon</label><select id="symbol" class="icon-native-select" aria-label="Icon"><option value="♜">♜ Accessories</option><option value="aura">Aura</option><option value="body">Body</option><option value="cloud">Cloud</option><option value="⚔">⚔ Combat</option><option value="controls">Controls</option><option value="eyes">Eyes</option><option value="★">★ Favorite</option><option value="feet">Feet</option><option value="⚙">⚙ Gear</option><option value="gem">Gem</option><option value="hair">Hair / Crown</option><option value="hands">Hands</option><option value="head">Head</option><option value="hud">HUD / Interface</option><option value="light">Light</option><option value="medical">Medical</option><option value="menu">Menu</option><option value="➤">➤ Motion</option><option value="♫">♫ Music</option><option value="pet">Pet</option><option value="power">Power</option><option value="shield">Shield</option><option value="✦">✦ Star</option><option value="wearable">Wearable</option><option value="wings">Wings</option></select><div class="icon-picker"><button type="button" id="iconPickerButton" class="icon-picker-button" aria-haspopup="listbox" aria-expanded="false"></button><div id="iconPickerList" class="icon-picker-list hidden" role="listbox" aria-label="Choose icon"></div></div></div><div class="checks"><label><input type="checkbox" id="toggle" checked> Toggle on click (demo)</label></div></div></div><div class="actions"><button type="button" class="iconbtn" id="reset">Reset slot</button><button type="button" class="primary" id="apply">Apply</button></div></div></section><section id="customize" class="panel hidden"><h3>Sound customization</h3><div class="field"><label for="clickSound">Click sound</label><select id="clickSound"><option value="soft">Default Click</option><option value="none">Off (silent)</option></select></div><p class="hint" style="margin-top:10px">Choose a sound, then use Preview to hear it.</p><button type="button" class="primary" id="previewSound">▶ Preview Sound</button></section><section id="placeholder" class="panel hidden"><h3 id="placeholderTitle"></h3><p class="hint">Reserved for the next development phase. The normal HUD is not connected or modified.</p></section><div class="info" id="message" aria-live="polite">Select a slot to configure it.</div></main></div></div>
 <script>
-(()=>{const urlCompactMode=new URLSearchParams(location.search).get('mode')==='compact';
+(()=>{const urlCompactMode=false;
 if(urlCompactMode)document.documentElement.classList.add('url-compact');
 const root=document.getElementById('app'),$=id=>document.getElementById(id);
-// Browser -> owner HUD bridge. LSL injects a temporary HTTPS endpoint into both media URLs.
-const bridgeParams=new URLSearchParams(window.location.search);
-const bridgeURL=bridgeParams.get('bridge')||'';
-const bridgeToken=bridgeParams.get('token')||'';
-let bridgeRequests=[];
-function sendHUDState(action){
- if(!bridgeURL.startsWith('https://')||!bridgeToken)return false;
- const beacon=new Image();
- bridgeRequests.push(beacon);
- const remove=()=>{bridgeRequests=bridgeRequests.filter(x=>x!==beacon);};
- beacon.onload=remove;beacon.onerror=remove;
- setTimeout(remove,6000);
- beacon.src=bridgeURL+(bridgeURL.includes('?')?'&':'?')+'cmd='+encodeURIComponent(action)+'&token='+encodeURIComponent(bridgeToken)+'&nonce='+Date.now();
- return true;
-}
 let audioContext=null;
 let soundChoice='soft';
 try{soundChoice=localStorage.getItem('amExtendedClickSound')==='none'?'none':'soft';}catch(e){}
@@ -223,7 +147,7 @@ function renderUrlCompact(){
  holder.innerHTML=slots.map((s,i)=>'<button type="button" class="url-compact-slot '+(s.on?'on':'')+'" data-compact-toggle="'+i+'" title="'+safe(s.name)+'" aria-label="Toggle '+safe(s.name)+'"><span class="small-num">'+(i+1)+'</span><span class="small-icon">'+(customIcons[s.icon]||safe(s.icon))+'</span></button>').join('');
 }
 $('urlCompactSlots').addEventListener('click',e=>{const b=e.target.closest('[data-compact-toggle]');if(!b)return;const i=Number(b.dataset.compactToggle);if(slots[i].toggle){slots[i].on=!slots[i].on;draw();}});
-$('urlCompactExpand').addEventListener('click',()=>{if(!sendHUDState('expand'))alert('Compact HUD is not connected to the in-world LSL controller yet.');});
+$('urlCompactExpand').addEventListener('click',()=>{ /* Physical rotation will be connected via LSL in the next phase. */ });
 function draw(){
  $('slots').innerHTML=slots.map((s,i)=>`<div class="slot ${s.on?'on':''} ${selected===i?'selected':''}"><button type="button" class="slot-action" data-toggle-slot="${i}" aria-label="Toggle ${safe(s.name)}"><span class="num">${i+1}</span><span class="glyph">${customIcons[s.icon]||safe(s.icon)}</span><span class="slottext"><span class="slotname">${safe(s.name)}</span><span class="status"><i class="dot"></i>${s.on?'Attached (demo)':'Detached (demo)'}</span></span></button><button type="button" class="slot-config" data-config-slot="${i}" aria-label="Configure ${safe(s.name)}" title="Configure slot ${i+1}">🔧</button></div>`).join('');
  renderUrlCompact();
@@ -253,7 +177,7 @@ root.addEventListener('click',e=>{
  const toggle=e.target.closest('[data-toggle-slot]');
  if(toggle){const i=Number(toggle.dataset.toggleSlot);if(slots[i].toggle){slots[i].on=!slots[i].on;draw();$('message').textContent='Slot '+(i+1)+' toggled in demo mode. No attachment action performed.';}else{$('message').textContent='Toggle disabled for slot '+(i+1)+'.';}}
 });
-$('apply').addEventListener('click',()=>{let s=slots[selected];s.name=$('slotName').value.trim()||'Slot '+(selected+1);s.folder=$('folder').value.trim();s.icon=$('symbol').value;s.toggle=$('toggle').checked;draw();$('message').textContent='Slot '+(selected+1)+' updated in this session.';});$('reset').addEventListener('click',()=>{let i=selected;slots[i]={name:defaults[i],icon:icons[i],folder:'#RLV/AM/Slot'+(i+1),on:false,toggle:true};draw();edit(i);});$('min').addEventListener('click',()=>{if(sendHUDState('minimize'))return;root.classList.toggle('compact');$('min').textContent=root.classList.contains('compact')?'□':'−';$('min').setAttribute('aria-label',root.classList.contains('compact')?'Expand':'Minimize');});$('nav').addEventListener('click',e=>{
+$('apply').addEventListener('click',()=>{let s=slots[selected];s.name=$('slotName').value.trim()||'Slot '+(selected+1);s.folder=$('folder').value.trim();s.icon=$('symbol').value;s.toggle=$('toggle').checked;draw();$('message').textContent='Slot '+(selected+1)+' updated in this session.';});$('reset').addEventListener('click',()=>{let i=selected;slots[i]={name:defaults[i],icon:icons[i],folder:'#RLV/AM/Slot'+(i+1),on:false,toggle:true};draw();edit(i);});$('min').addEventListener('click',()=>{root.classList.toggle('compact');$('min').textContent=root.classList.contains('compact')?'□':'−';$('min').setAttribute('aria-label',root.classList.contains('compact')?'Expand':'Minimize');});$('nav').addEventListener('click',e=>{
  let b=e.target.closest('[data-tab]');if(!b)return;
  let tab=b.dataset.tab;
  root.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
