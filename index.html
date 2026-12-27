@@ -66,22 +66,26 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 .icon-picker-list button{width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:transparent;border:0;color:#eae8f5;border-radius:5px;padding:4px 7px;cursor:pointer;font:inherit}
 .icon-picker-list button:hover,.icon-picker-list button[aria-selected="true"]{background:#62458a}
 
-/* Hidden five-click glitch Easter egg, isolated from normal HUD behavior. */
-.app.glitch-active{position:relative;animation:amGlitchJolt .19s steps(2,end) infinite;filter:contrast(1.25) saturate(1.6)}
-.app.glitch-active:before,.app.glitch-active:after{content:'';position:absolute;inset:0;z-index:70;pointer-events:none;border-radius:inherit}
-.app.glitch-active:before{background:repeating-linear-gradient(0deg,transparent 0 5px,#58ffda26 6px 7px,transparent 8px 13px);animation:amGlitchScan .31s linear infinite;mix-blend-mode:screen}
-.app.glitch-active:after{background:linear-gradient(transparent 0 13%,#fa32ff88 14% 17%,transparent 18% 38%,#20eaff77 39% 41%,transparent 42% 74%,#ff3f7a66 75% 78%,transparent 79%);animation:amGlitchTear .43s steps(4,end) infinite;mix-blend-mode:screen}
-.app.glitch-active .bar{animation:amGlitchHue .29s steps(2,end) infinite}
-.app.glitch-active .slot{animation:amGlitchFlash .41s steps(2,end) infinite}
-@keyframes amGlitchJolt{0%,100%{transform:translate(0,0)}25%{transform:translate(3px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,2px)}}
-@keyframes amGlitchScan{from{transform:translateY(-12px)}to{transform:translateY(12px)}}
-@keyframes amGlitchTear{0%{transform:translateX(-8px);opacity:.8}40%{transform:translateX(9px);opacity:.3}80%{transform:translateX(-3px);opacity:.9}100%{transform:translateX(0);opacity:.2}}
-@keyframes amGlitchHue{0%{filter:hue-rotate(0)}50%{filter:hue-rotate(170deg)}100%{filter:hue-rotate(290deg)}}
-@keyframes amGlitchFlash{0%,100%{filter:none}50%{filter:brightness(1.8) hue-rotate(110deg)}}
-@media(prefers-reduced-motion:reduce){.app.glitch-active,.app.glitch-active:before,.app.glitch-active:after,.app.glitch-active .bar,.app.glitch-active .slot{animation:none!important}}
+/* Glitch: intermittent signal loss, RGB separation, displaced image slices. */
+.app.glitch-active{position:relative;isolation:isolate}
+.app.glitch-active .bar,.app.glitch-active .body,.app.glitch-active .mini{filter:drop-shadow(-2px 0 #ff3ac5) drop-shadow(2px 0 #00e5ff)}
+.app.glitch-active.glitch-burst .body{transform:translateX(var(--glitch-shift,0px));clip-path:inset(var(--glitch-crop,0%) 0 0 0)}
+.app.glitch-active.glitch-burst .bar{transform:translateX(calc(var(--glitch-shift,0px) * -.5))}
+.app.glitch-active .glitch-surface{display:block}
+.glitch-surface{display:none;position:absolute;inset:0;z-index:60;pointer-events:none;overflow:hidden;border-radius:inherit}
+.glitch-surface:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 3px,#0006 4px 5px);opacity:.35}
+.glitch-tear{position:absolute;left:0;right:0;height:var(--tear-height,14px);top:var(--tear-top,35%);background:linear-gradient(90deg,#ff00ad55,#00eaff77 48%,#0000 85%);transform:translateX(var(--tear-shift,0px));box-shadow:0 2px #00ffffaa,0 -2px #ff00bbaa;opacity:0;mix-blend-mode:screen}
+.glitch-active.glitch-burst .glitch-tear{opacity:.85}
+.glitch-tear:nth-child(2){filter:hue-rotate(140deg);opacity:0}
+.glitch-active.glitch-burst .glitch-tear:nth-child(2){opacity:.7}
+.glitch-code{position:absolute;left:18px;bottom:14px;font:700 13px Consolas,monospace;color:#60f9ff;text-shadow:2px 0 #f000a9;letter-spacing:2px;opacity:0}
+.glitch-active.glitch-burst .glitch-code{opacity:1}
+.glitch-active.glitch-burst .title{color:#fff;text-shadow:-3px 0 #ff00bd,3px 0 #00eaff}
+.glitch-active.glitch-burst .slot{box-shadow:inset 3px 0 #ff00c0,inset -3px 0 #00eaff}
+@media(prefers-reduced-motion:reduce){.app.glitch-active .bar,.app.glitch-active .body,.app.glitch-active .mini{filter:none!important}.app.glitch-active.glitch-burst .body,.app.glitch-active.glitch-burst .bar{transform:none!important;clip-path:none!important}.glitch-tear{display:none}}
 </style></head><body>
 <div class="app" id="app"><header class="bar"><button type="button" class="logo" id="secretLogo" aria-label="Hold logo for secret mode" title="Attachment Manager">Λ</button><div class="title">Attachment Manager <span style="color:#b39aca">(Extended)</span></div><span class="tag">UI PROTOTYPE · DEMO</span><button type="button" class="iconbtn" id="min" aria-label="Minimize">−</button></header>
-<div class="mini" id="mini"></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button></nav>
+<div class="mini" id="mini"></div><div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button></nav>
 <main class="main"><h1 class="heading" id="heading">Attachments</h1><p class="hint" id="hint">Toggle demo slots and configure their appearance. No RLV commands are sent.</p>
 <section id="attachments"><div class="slots" id="slots"></div><div class="panel"><h3 id="editTitle">Configure Button 1</h3><div class="grid"><div><div class="field"><label for="slotName">Button name</label><input id="slotName" maxlength="28"></div><div class="field" style="margin-top:10px"><label for="folder">RLV folder (display only)</label><input id="folder" maxlength="90" placeholder="#RLV/AM/Slot1"></div></div><div><div class="field"><label for="symbol">Icon</label><select id="symbol" class="icon-native-select" aria-label="Icon"><option value="♜">♜ Accessories</option><option value="aura">Aura</option><option value="body">Body</option><option value="cloud">Cloud</option><option value="⚔">⚔ Combat</option><option value="controls">Controls</option><option value="eyes">Eyes</option><option value="★">★ Favorite</option><option value="feet">Feet</option><option value="⚙">⚙ Gear</option><option value="gem">Gem</option><option value="hair">Hair / Crown</option><option value="hands">Hands</option><option value="head">Head</option><option value="hud">HUD / Interface</option><option value="light">Light</option><option value="medical">Medical</option><option value="menu">Menu</option><option value="➤">➤ Motion</option><option value="♫">♫ Music</option><option value="pet">Pet</option><option value="power">Power</option><option value="shield">Shield</option><option value="✦">✦ Star</option><option value="wearable">Wearable</option><option value="wings">Wings</option></select><div class="icon-picker"><button type="button" id="iconPickerButton" class="icon-picker-button" aria-haspopup="listbox" aria-expanded="false"></button><div id="iconPickerList" class="icon-picker-list hidden" role="listbox" aria-label="Choose icon"></div></div></div><div class="checks"><label><input type="checkbox" id="toggle" checked> Toggle on click (demo)</label></div></div></div><div class="actions"><button type="button" class="iconbtn" id="reset">Reset slot</button><button type="button" class="primary" id="apply">Apply</button></div></div></section><section id="customize" class="panel hidden"><h3>Sound customization</h3><div class="field"><label for="clickSound">Click sound</label><select id="clickSound"><option value="soft">Default Click</option><option value="none">Off (silent)</option></select></div><p class="hint" style="margin-top:10px">Choose a sound, then use Preview to hear it.</p><button type="button" class="primary" id="previewSound">▶ Preview Sound</button></section><section id="placeholder" class="panel hidden"><h3 id="placeholderTitle"></h3><p class="hint">Reserved for the next development phase. The normal HUD is not connected or modified.</p></section><div class="info" id="message" aria-live="polite">Select a slot to configure it.</div></main></div></div>
 <script>
@@ -235,12 +239,38 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hackerOpen)closeHac
 
 // Five quick logo clicks within three seconds activate the glitch surprise.
 const glitchAudio=new Audio('sound3.mp3');glitchAudio.preload='auto';
-let logoClickTimes=[],glitchRunning=false,glitchTimeout=null;
-function stopGlitch(){if(!glitchRunning)return;glitchRunning=false;root.classList.remove('glitch-active');glitchAudio.pause();glitchAudio.currentTime=0;clearTimeout(glitchTimeout);glitchTimeout=null;}
+let logoClickTimes=[],glitchRunning=false,glitchTimeout=null,glitchTicker=null;
+function stopGlitch(){
+ if(!glitchRunning)return;
+ glitchRunning=false;root.classList.remove('glitch-active','glitch-burst');
+ root.style.removeProperty('--glitch-shift');root.style.removeProperty('--glitch-crop');
+ glitchAudio.pause();glitchAudio.currentTime=0;
+ clearTimeout(glitchTimeout);clearInterval(glitchTicker);glitchTimeout=null;glitchTicker=null;
+}
+function glitchTick(){
+ if(!glitchRunning)return;
+ // Uneven bursts, rather than constant shaking, resemble a corrupted video signal.
+ const burst=Math.random()<.48;
+ root.classList.toggle('glitch-burst',burst);
+ if(!burst)return;
+ const shift=(Math.random()*22-11).toFixed(0)+'px';
+ root.style.setProperty('--glitch-shift',shift);
+ root.style.setProperty('--glitch-crop',(Math.random()*8).toFixed(0)+'%');
+ const tears=$('glitchSurface').querySelectorAll('.glitch-tear');
+ tears.forEach(t=>{
+  t.style.setProperty('--tear-top',(5+Math.random()*86).toFixed(0)+'%');
+  t.style.setProperty('--tear-height',(5+Math.random()*22).toFixed(0)+'px');
+  t.style.setProperty('--tear-shift',(Math.random()*42-21).toFixed(0)+'px');
+ });
+ const codes=['SIGNAL LOST // 0xFF','FRAME DESYNC','PACKET CORRUPTED','VIDEO BUFFER ERROR','SYNC RECOVERING...'];
+ $('glitchCode').textContent=codes[Math.floor(Math.random()*codes.length)];
+}
 function startGlitch(){
  if(glitchRunning||hackerOpen)return;
  glitchRunning=true;logoClickTimes=[];cancelLogoHold();root.classList.add('glitch-active');
  glitchAudio.pause();glitchAudio.currentTime=0;glitchAudio.play().catch(()=>{});
+ glitchTick();glitchTicker=setInterval(glitchTick,130);
+ // Sound3 is 12 seconds; ended event may stop it earlier if the actual file differs.
  glitchTimeout=setTimeout(stopGlitch,12000);
 }
 secretLogo.addEventListener('click',()=>{
