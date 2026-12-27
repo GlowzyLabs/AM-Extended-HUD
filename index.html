@@ -92,26 +92,102 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 .custom-group summary:hover,.custom-group summary:focus-visible{background:#403252}
 .custom-group-content{padding:10px 13px 13px;border-top:1px solid #554866}
 
-/* Theme: translucent glass, with the original colors preserved as Default. */
-html.theme-glass,html.theme-glass body{background:transparent!important}
-html.theme-glass .app{background:linear-gradient(145deg,rgba(41,38,59,.78),rgba(25,26,39,.74));box-shadow:0 0 8px #aa78e340}
-html.theme-glass .bar{background:rgba(38,35,55,.72)}
-html.theme-glass .nav{background:rgba(32,28,48,.12)}
-html.theme-glass .slot{background:linear-gradient(135deg,rgba(52,50,68,.76),rgba(36,38,52,.72))}
-html.theme-glass .panel{background:rgba(48,45,64,.72)}
-html.theme-glass .custom-group{background:rgba(40,37,56,.72)}
-html.theme-glass .field input,html.theme-glass .field select{background:rgba(30,30,43,.8)}
-html.theme-glass .icon-picker-list{background:rgba(36,34,52,.95)}
+/* Five coordinated opaque color themes. Default keeps the original purple. */
+html.theme-crimson{background:#18191d;color:#e9e3e4}
+html.theme-crimson body{background:#18191d}
+html.theme-crimson .app{background:linear-gradient(145deg,#292a30,#18191d);border-color:#914b57;box-shadow:0 0 8px #914b5744}
+html.theme-crimson .bar{background:#202127;border-bottom-color:#914b57}
+html.theme-crimson .logo,html.theme-crimson .title span,html.theme-crimson .custom-group summary:after{color:#b86a76!important}
+html.theme-crimson .nav{border-right-color:#914b5766}
+html.theme-crimson .nav button.active,html.theme-crimson .nav button:hover{background:linear-gradient(90deg,#914b57,#292a30);color:#e9e3e4}
+html.theme-crimson .slot{background:linear-gradient(135deg,#34343c,#202127);border-color:#914b5777}
+html.theme-crimson .panel,html.theme-crimson .custom-group{background:#3b343b;border-color:#914b5788}
+html.theme-crimson .custom-group summary:hover,html.theme-crimson .custom-group summary:focus-visible{background:#34343c}
+html.theme-crimson .iconbtn,html.theme-crimson .slot-config{background:#34343c;border-color:#914b57;color:#e9e3e4}
+html.theme-crimson .primary{background:#914b57;border-color:#b86a76;color:#e9e3e4}
+html.theme-crimson .primary:hover,html.theme-crimson .iconbtn:hover,html.theme-crimson .slot-config:hover{background:#914b57}
+html.theme-crimson .field input,html.theme-crimson .field select,html.theme-crimson .icon-picker-button{background:#202127;border-color:#914b57;color:#e9e3e4}
+html.theme-crimson .icon-picker-list{background:#292a30;border-color:#914b57}
+html.theme-crimson .icon-picker-list button:hover,html.theme-crimson .icon-picker-list button[aria-selected="true"]{background:#914b57}
+html.theme-crimson .slot-config:focus-visible,html.theme-crimson .slot-action:focus-visible{outline-color:#b86a76}
+html.theme-midnight{background:#141b27;color:#e4ebf5}
+html.theme-midnight body{background:#141b27}
+html.theme-midnight .app{background:linear-gradient(145deg,#202d40,#141b27);border-color:#49749f;box-shadow:0 0 8px #49749f44}
+html.theme-midnight .bar{background:#182333;border-bottom-color:#49749f}
+html.theme-midnight .logo,html.theme-midnight .title span,html.theme-midnight .custom-group summary:after{color:#6b9ec8!important}
+html.theme-midnight .nav{border-right-color:#49749f66}
+html.theme-midnight .nav button.active,html.theme-midnight .nav button:hover{background:linear-gradient(90deg,#49749f,#202d40);color:#e4ebf5}
+html.theme-midnight .slot{background:linear-gradient(135deg,#29394d,#182333);border-color:#49749f77}
+html.theme-midnight .panel,html.theme-midnight .custom-group{background:#303e51;border-color:#49749f88}
+html.theme-midnight .custom-group summary:hover,html.theme-midnight .custom-group summary:focus-visible{background:#29394d}
+html.theme-midnight .iconbtn,html.theme-midnight .slot-config{background:#29394d;border-color:#49749f;color:#e4ebf5}
+html.theme-midnight .primary{background:#49749f;border-color:#6b9ec8;color:#e4ebf5}
+html.theme-midnight .primary:hover,html.theme-midnight .iconbtn:hover,html.theme-midnight .slot-config:hover{background:#49749f}
+html.theme-midnight .field input,html.theme-midnight .field select,html.theme-midnight .icon-picker-button{background:#182333;border-color:#49749f;color:#e4ebf5}
+html.theme-midnight .icon-picker-list{background:#202d40;border-color:#49749f}
+html.theme-midnight .icon-picker-list button:hover,html.theme-midnight .icon-picker-list button[aria-selected="true"]{background:#49749f}
+html.theme-midnight .slot-config:focus-visible,html.theme-midnight .slot-action:focus-visible{outline-color:#6b9ec8}
+html.theme-forest{background:#171e1b;color:#e4ede6}
+html.theme-forest body{background:#171e1b}
+html.theme-forest .app{background:linear-gradient(145deg,#26342e,#171e1b);border-color:#56866c;box-shadow:0 0 8px #56866c44}
+html.theme-forest .bar{background:#1d2924;border-bottom-color:#56866c}
+html.theme-forest .logo,html.theme-forest .title span,html.theme-forest .custom-group summary:after{color:#7eae91!important}
+html.theme-forest .nav{border-right-color:#56866c66}
+html.theme-forest .nav button.active,html.theme-forest .nav button:hover{background:linear-gradient(90deg,#56866c,#26342e);color:#e4ede6}
+html.theme-forest .slot{background:linear-gradient(135deg,#34453c,#1d2924);border-color:#56866c77}
+html.theme-forest .panel,html.theme-forest .custom-group{background:#384c40;border-color:#56866c88}
+html.theme-forest .custom-group summary:hover,html.theme-forest .custom-group summary:focus-visible{background:#34453c}
+html.theme-forest .iconbtn,html.theme-forest .slot-config{background:#34453c;border-color:#56866c;color:#e4ede6}
+html.theme-forest .primary{background:#56866c;border-color:#7eae91;color:#e4ede6}
+html.theme-forest .primary:hover,html.theme-forest .iconbtn:hover,html.theme-forest .slot-config:hover{background:#56866c}
+html.theme-forest .field input,html.theme-forest .field select,html.theme-forest .icon-picker-button{background:#1d2924;border-color:#56866c;color:#e4ede6}
+html.theme-forest .icon-picker-list{background:#26342e;border-color:#56866c}
+html.theme-forest .icon-picker-list button:hover,html.theme-forest .icon-picker-list button[aria-selected="true"]{background:#56866c}
+html.theme-forest .slot-config:focus-visible,html.theme-forest .slot-action:focus-visible{outline-color:#7eae91}
+html.theme-ocean{background:#132126;color:#e3eef0}
+html.theme-ocean body{background:#132126}
+html.theme-ocean .app{background:linear-gradient(145deg,#1e343b,#132126);border-color:#448995;box-shadow:0 0 8px #44899544}
+html.theme-ocean .bar{background:#172a30;border-bottom-color:#448995}
+html.theme-ocean .logo,html.theme-ocean .title span,html.theme-ocean .custom-group summary:after{color:#68abb6!important}
+html.theme-ocean .nav{border-right-color:#44899566}
+html.theme-ocean .nav button.active,html.theme-ocean .nav button:hover{background:linear-gradient(90deg,#448995,#1e343b);color:#e3eef0}
+html.theme-ocean .slot{background:linear-gradient(135deg,#2a4148,#172a30);border-color:#44899577}
+html.theme-ocean .panel,html.theme-ocean .custom-group{background:#304951;border-color:#44899588}
+html.theme-ocean .custom-group summary:hover,html.theme-ocean .custom-group summary:focus-visible{background:#2a4148}
+html.theme-ocean .iconbtn,html.theme-ocean .slot-config{background:#2a4148;border-color:#448995;color:#e3eef0}
+html.theme-ocean .primary{background:#448995;border-color:#68abb6;color:#e3eef0}
+html.theme-ocean .primary:hover,html.theme-ocean .iconbtn:hover,html.theme-ocean .slot-config:hover{background:#448995}
+html.theme-ocean .field input,html.theme-ocean .field select,html.theme-ocean .icon-picker-button{background:#172a30;border-color:#448995;color:#e3eef0}
+html.theme-ocean .icon-picker-list{background:#1e343b;border-color:#448995}
+html.theme-ocean .icon-picker-list button:hover,html.theme-ocean .icon-picker-list button[aria-selected="true"]{background:#448995}
+html.theme-ocean .slot-config:focus-visible,html.theme-ocean .slot-action:focus-visible{outline-color:#68abb6}
+html.theme-bronze{background:#201d1a;color:#f0e8db}
+html.theme-bronze body{background:#201d1a}
+html.theme-bronze .app{background:linear-gradient(145deg,#342d27,#201d1a);border-color:#967653;box-shadow:0 0 8px #96765344}
+html.theme-bronze .bar{background:#29241f;border-bottom-color:#967653}
+html.theme-bronze .logo,html.theme-bronze .title span,html.theme-bronze .custom-group summary:after{color:#bea078!important}
+html.theme-bronze .nav{border-right-color:#96765366}
+html.theme-bronze .nav button.active,html.theme-bronze .nav button:hover{background:linear-gradient(90deg,#967653,#342d27);color:#f0e8db}
+html.theme-bronze .slot{background:linear-gradient(135deg,#42382f,#29241f);border-color:#96765377}
+html.theme-bronze .panel,html.theme-bronze .custom-group{background:#4c4035;border-color:#96765388}
+html.theme-bronze .custom-group summary:hover,html.theme-bronze .custom-group summary:focus-visible{background:#42382f}
+html.theme-bronze .iconbtn,html.theme-bronze .slot-config{background:#42382f;border-color:#967653;color:#f0e8db}
+html.theme-bronze .primary{background:#967653;border-color:#bea078;color:#f0e8db}
+html.theme-bronze .primary:hover,html.theme-bronze .iconbtn:hover,html.theme-bronze .slot-config:hover{background:#967653}
+html.theme-bronze .field input,html.theme-bronze .field select,html.theme-bronze .icon-picker-button{background:#29241f;border-color:#967653;color:#f0e8db}
+html.theme-bronze .icon-picker-list{background:#342d27;border-color:#967653}
+html.theme-bronze .icon-picker-list button:hover,html.theme-bronze .icon-picker-list button[aria-selected="true"]{background:#967653}
+html.theme-bronze .slot-config:focus-visible,html.theme-bronze .slot-action:focus-visible{outline-color:#bea078}
 </style></head><body>
 <div class="app" id="app"><header class="bar"><button type="button" class="logo" id="secretLogo" aria-label="Hold logo for secret mode" title="Attachment Manager">Λ</button><div class="title">Attachment Manager <span style="color:#b39aca">(Extended)</span></div><span class="tag">UI PROTOTYPE · DEMO</span><button type="button" class="iconbtn" id="min" aria-label="Minimize (LSL control planned)" disabled>−</button></header>
-<div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button><div class="version-label" aria-label="HUD version">Extended HUD v0.36</div></nav>
+<div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button><div class="version-label" aria-label="HUD version">Extended HUD v0.37</div></nav>
 <main class="main"><h1 class="heading" id="heading">Attachments</h1><p class="hint" id="hint">Toggle demo slots and configure their appearance. No RLV commands are sent.</p>
 <section id="attachments"><div class="slots" id="slots"></div><div class="panel"><h3 id="editTitle">Configure Button 1</h3><div class="grid"><div><div class="field"><label for="slotName">Button name</label><input id="slotName" maxlength="28"></div><div class="field" style="margin-top:10px"><label for="folder">RLV folder (display only)</label><input id="folder" maxlength="90" placeholder="#RLV/AM/Slot1"></div></div><div><div class="field"><label for="symbol">Icon</label><select id="symbol" class="icon-native-select" aria-label="Icon"><option value="♜">♜ Accessories</option><option value="aura">Aura</option><option value="body">Body</option><option value="cloud">Cloud</option><option value="⚔">⚔ Combat</option><option value="controls">Controls</option><option value="eyes">Eyes</option><option value="★">★ Favorite</option><option value="feet">Feet</option><option value="⚙">⚙ Gear</option><option value="gem">Gem</option><option value="hair">Hair / Crown</option><option value="hands">Hands</option><option value="head">Head</option><option value="hud">HUD / Interface</option><option value="light">Light</option><option value="medical">Medical</option><option value="menu">Menu</option><option value="➤">➤ Motion</option><option value="♫">♫ Music</option><option value="pet">Pet</option><option value="power">Power</option><option value="shield">Shield</option><option value="✦">✦ Star</option><option value="wearable">Wearable</option><option value="wings">Wings</option></select><div class="icon-picker"><button type="button" id="iconPickerButton" class="icon-picker-button" aria-haspopup="listbox" aria-expanded="false"></button><div id="iconPickerList" class="icon-picker-list hidden" role="listbox" aria-label="Choose icon"></div></div></div><div class="checks"><label><input type="checkbox" id="toggle" checked> Toggle on click (demo)</label></div></div></div><div class="actions"><button type="button" class="iconbtn" id="reset">Reset slot</button><button type="button" class="primary" id="apply">Apply</button></div></div></section><section id="customize" class="panel hidden"><h3>Customize</h3>
 <details class="custom-group" id="customSound"><summary>♫ &nbsp; Sound</summary><div class="custom-group-content">
 <div class="field"><label for="clickSound">Click sound</label><select id="clickSound"><option value="soft">Default Click</option><option value="none">Off (silent)</option></select></div>
 <p class="hint" style="margin-top:10px">Choose a sound, then use Preview to hear it.</p><button type="button" class="primary" id="previewSound">▶ Preview Sound</button>
 </div></details>
-<details class="custom-group" id="customDesign"><summary>✧ &nbsp; Design</summary><div class="custom-group-content"><div class="field"><label for="hudTheme">Theme</label><select id="hudTheme"><option value="default">Default</option><option value="glass">Glass</option></select></div><p class="hint" style="margin-top:10px">Glass adds subtle transparency while keeping controls readable.</p></div></details>
+<details class="custom-group" id="customDesign"><summary>✧ &nbsp; Design</summary><div class="custom-group-content"><div class="field"><label for="hudTheme">Theme</label><select id="hudTheme"><option value="default">Default (Purple)</option><option value="crimson">Crimson (Dark Grey / Red)</option><option value="midnight">Midnight Blue</option><option value="forest">Forest Green</option><option value="ocean">Deep Teal</option><option value="bronze">Smoked Bronze</option></select></div><p class="hint" style="margin-top:10px">Choose a coordinated, fully opaque color palette.</p></div></details>
 </section><section id="placeholder" class="panel hidden"><h3 id="placeholderTitle"></h3><p class="hint">Reserved for the next development phase. The normal HUD is not connected or modified.</p></section><div class="info" id="message" aria-live="polite">Select a slot to configure it.</div></main></div></div>
 <script>
 (()=>{
@@ -141,18 +217,20 @@ function playSoftClick(){
  }catch(err){console.debug('Click audio unavailable',err);}
 }
 root.addEventListener('click',event=>{if(event.target.closest('button')&&!event.target.closest('#previewSound'))playSoftClick();});
+const themeNames={default:'Default',crimson:'Crimson',midnight:'Midnight Blue',forest:'Forest Green',ocean:'Deep Teal',bronze:'Smoked Bronze'};
 let themeChoice='default';
-try{themeChoice=localStorage.getItem('amExtendedTheme')==='glass'?'glass':'default';}catch(e){}
+try{const stored=localStorage.getItem('amExtendedTheme');if(Object.prototype.hasOwnProperty.call(themeNames,stored))themeChoice=stored;}catch(e){}
 function applyTheme(value){
- themeChoice=value==='glass'?'glass':'default';
- document.documentElement.classList.toggle('theme-glass',themeChoice==='glass');
+ themeChoice=Object.prototype.hasOwnProperty.call(themeNames,value)?value:'default';
+ document.documentElement.classList.remove(...Object.keys(themeNames).filter(x=>x!=='default').map(x=>'theme-'+x));
+ if(themeChoice!=='default')document.documentElement.classList.add('theme-'+themeChoice);
  $('hudTheme').value=themeChoice;
 }
 applyTheme(themeChoice);
 $('hudTheme').addEventListener('change',event=>{
  applyTheme(event.target.value);
  try{localStorage.setItem('amExtendedTheme',themeChoice);}catch(e){}
- $('message').textContent='Theme: '+(themeChoice==='glass'?'Glass':'Default')+'.';
+ $('message').textContent='Theme: '+themeNames[themeChoice]+'.';
 });
 $('clickSound').value=soundChoice;
 $('clickSound').addEventListener('change',event=>{soundChoice=event.target.value;try{localStorage.setItem('amExtendedClickSound',soundChoice);}catch(e){}$('message').textContent='Click sound: '+event.target.selectedOptions[0].textContent;});
