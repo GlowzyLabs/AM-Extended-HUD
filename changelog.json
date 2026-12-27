@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "version": "0.45",
+      "date": "2026-12-27",
+      "title": "Added Settings",
+      "changes": [
+        "Added new Settings to the Settings Tab"
+      ]
+    },
+    {
       "version": "0.44",
       "date": "2026-12-27",
       "title": "Changelog System Released",
