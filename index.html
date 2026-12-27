@@ -1,5 +1,688 @@
-<!doctype html><html lang="en"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Attachment Manager | Extended HUD Prototype</title><style>
-:root{color-scheme:dark;font-family:Segoe UI,Arial,sans-serif;background:#151323;color:#eae8f5}*{box-sizing:border-box}body{margin:0;padding:12px;background:radial-gradient(circle at 10% 10%,#41355e,#151323 65%);min-height:100vh}.app{max-width:960px;margin:auto;border:1px solid #71628d;border-radius:16px;background:linear-gradient(145deg,#29263b,#191a27);box-shadow:0 15px 35px #080610aa;overflow:hidden}.bar{display:flex;align-items:center;gap:12px;padding:13px 17px;border-bottom:1px solid #615673;background:#262337}.logo{font-weight:900;font-size:27px;color:#b58aff}.title{font-size:17px;font-weight:700;flex:1}.tag{font-size:11px;color:#bcb2d2;border:1px solid #51476c;border-radius:20px;padding:5px 9px}.iconbtn{background:#383349;color:#ddd;border:1px solid #6b607e;border-radius:8px;padding:8px 12px;cursor:pointer}.iconbtn:hover,.iconbtn:focus-visible{border-color:#bb8aff;background:#4d3b69}.body{display:grid;grid-template-columns:170px 1fr;min-height:360px}.nav{padding:14px 10px;border-right:1px solid #494256}.nav button{display:block;width:100%;text-align:left;margin:3px 0;padding:12px;border:0;border-radius:9px;color:#cfc9dd;background:transparent;cursor:pointer}.nav button.active,.nav button:hover{background:linear-gradient(90deg,#7e52b4,#5b407c);color:white}.main{padding:18px}.heading{font-size:19px;font-weight:700;margin:0 0 5px}.hint{font-size:12px;color:#a7a0b8;margin:0 0 15px}.slots{display:grid;grid-template-columns:1fr 1fr;gap:9px}.slot{display:flex;align-items:center;gap:10px;min-height:57px;padding:8px;border:1px solid #605c75;border-radius:10px;background:linear-gradient(135deg,#343244,#242634);color:#eee;cursor:pointer;text-align:left;transition:border-color .25s,box-shadow .25s,transform .18s}.slot:hover{transform:translateY(-2px);border-color:#ba9aff}.slot.on{border-color:#52df65;box-shadow:inset 0 0 13px #2de65418,0 0 9px #45e65930}.num{background:#646179;border-radius:7px;min-width:28px;text-align:center;padding:7px;font-weight:bold}.glyph{font-size:23px;width:28px;text-align:center}.slottext{flex:1;min-width:0}.slotname{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.status{font-size:11px;color:#aaa5bb;margin-top:3px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#88899a;margin-right:5px}.on .dot{background:#5aff6c;box-shadow:0 0 8px #5aff6c;animation:pulse 1.7s infinite}@keyframes pulse{50%{box-shadow:0 0 14px #5aff6c;opacity:.65}}.panel{margin-top:16px;padding:15px;border:1px solid #615974;border-radius:10px;background:#302d40}.panel h3{margin:0 0 12px;font-size:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:12px;color:#bdb5cf;margin-bottom:5px}.field input,.field select{width:100%;background:#1e1e2b;border:1px solid #625c7a;color:#eee;padding:9px;border-radius:7px}.checks{font-size:12px;color:#d1cadd}.checks label{display:block;margin:7px 0}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:13px}.primary{background:#7d50b5;color:white;border:1px solid #a17bcf;border-radius:8px;padding:9px 17px;cursor:pointer}.primary:hover{background:#9869d1}.info{font-size:12px;color:#b5abc8;margin-top:12px;min-height:17px}.compact .body{display:none}.compact .bar{padding:8px 12px}.compact .title{font-size:13px}.compact .tag{display:none}.mini{display:none;padding:8px 12px;gap:6px;flex-wrap:wrap}.compact .mini{display:flex}.mini button{background:#353147;border:1px solid #625777;border-radius:7px;color:#eee;padding:8px;cursor:pointer;min-width:36px}.mini button.on{border-color:#50e66b;color:#76ff8b}.hidden{display:none!important}@media(max-width:620px){body{padding:5px}.body{grid-template-columns:1fr}.nav{display:flex;overflow:auto;border-right:0;border-bottom:1px solid #494256;padding:5px}.nav button{white-space:nowrap;width:auto;padding:9px}.main{padding:12px}.slots,.grid{grid-template-columns:1fr}.tag{display:none}}
-</style></head><body><div class="app" id="app"><header class="bar"><div class="logo">Λ</div><div class="title">Attachment Manager <span style="color:#b39aca">(Extended)</span></div><span class="tag">UI PROTOTYPE · DEMO</span><button class="iconbtn" id="min" aria-label="Minimize">−</button></header><div class="mini" id="mini"></div><div class="body"><nav class="nav" id="nav"><button class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button data-tab="Profiles">◈ &nbsp; Profiles</button><button data-tab="Presets">▷ &nbsp; Presets</button><button data-tab="Settings">⚙ &nbsp; Settings</button></nav><main class="main"><h1 class="heading" id="heading">Attachments</h1><p class="hint" id="hint">Toggle demo slots and configure their appearance. No RLV commands are sent.</p><section id="attachments"><div class="slots" id="slots"></div><div class="panel"><h3 id="editTitle">Configure Button 1</h3><div class="grid"><div><div class="field"><label for="slotName">Button name</label><input id="slotName" maxlength="28"></div><div class="field" style="margin-top:10px"><label for="folder">RLV folder (display only)</label><input id="folder" maxlength="90" placeholder="#RLV/AM/Slot1"></div></div><div><div class="field"><label for="symbol">Icon</label><select id="symbol"><option value="✦">✦ Star</option><option value="⚙">⚙ Gear</option><option value="♫">♫ Music</option><option value="★">★ Favorite</option><option value="♜">♜ Accessories</option><option value="⚔">⚔ Combat</option><option value="✿">✿ Pet</option><option value="➤">➤ Motion</option></select></div><div class="checks"><label><input type="checkbox" id="toggle" checked> Toggle on click (demo)</label></div></div></div><div class="actions"><button class="iconbtn" id="reset">Reset slot</button><button class="primary" id="apply">Apply</button></div></div></section><section id="placeholder" class="panel hidden"><h3 id="placeholderTitle"></h3><p class="hint">Reserved for the next development phase. The normal HUD is not connected or modified.</p></section><div class="info" id="message" aria-live="polite">Select a slot to configure it.</div></main></div></div><script>
-(()=>{const root=document.getElementById('app'),$=id=>document.getElementById(id);const defaults=['Wings','Combat HUD','Pet HUD','Animation HUD','Dance HUD','Tools HUD','Accessories','Custom'];const icons=['✦','⚔','✿','➤','♫','⚙','♜','★'];let slots=defaults.map((name,i)=>({name,icon:icons[i],folder:'#RLV/AM/Slot'+(i+1),on:[0,2,5].includes(i),toggle:true}));let selected=0;const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function draw(){ $('slots').innerHTML=slots.map((s,i)=>`<button type="button" class="slot ${s.on?'on':''}" data-slot="${i}" aria-label="Toggle ${safe(s.name)}"><span class="num">${i+1}</span><span class="glyph">${safe(s.icon)}</span><span class="slottext"><div class="slotname">${safe(s.name)}</div><div class="status"><i class="dot"></i>${s.on?'Attached (demo)':'Detached (demo)'}</div></span></button>`).join('');$('mini').innerHTML=slots.map((s,i)=>`<button type="button" class="${s.on?'on':''}" data-slot="${i}" title="${safe(s.name)}">${i+1} ${safe(s.icon)}</button>`).join('');}function edit(i){selected=i;let s=slots[i];$('editTitle').textContent='Configure Button '+(i+1);$('slotName').value=s.name;$('folder').value=s.folder;$('symbol').value=s.icon;$('toggle').checked=s.toggle;$('message').textContent='Editing slot '+(i+1)+'.';}root.addEventListener('click',e=>{let b=e.target.closest('[data-slot]');if(b){let i=Number(b.dataset.slot);if(slots[i].toggle)slots[i].on=!slots[i].on;draw();edit(i);$('message').textContent='Slot '+(i+1)+' toggled in demo mode. No attachment action performed.';}});$('apply').addEventListener('click',()=>{let s=slots[selected];s.name=$('slotName').value.trim()||'Slot '+(selected+1);s.folder=$('folder').value.trim();s.icon=$('symbol').value;s.toggle=$('toggle').checked;draw();$('message').textContent='Slot '+(selected+1)+' updated in this session.';});$('reset').addEventListener('click',()=>{let i=selected;slots[i]={name:defaults[i],icon:icons[i],folder:'#RLV/AM/Slot'+(i+1),on:false,toggle:true};draw();edit(i);});$('min').addEventListener('click',()=>{root.classList.toggle('compact');$('min').textContent=root.classList.contains('compact')?'□':'−';$('min').setAttribute('aria-label',root.classList.contains('compact')?'Expand':'Minimize');});$('nav').addEventListener('click',e=>{let b=e.target.closest('[data-tab]');if(!b)return;let tab=b.dataset.tab;root.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('heading').textContent=tab;$('attachments').classList.toggle('hidden',tab!=='Attachments');$('placeholder').classList.toggle('hidden',tab==='Attachments');$('placeholderTitle').textContent=tab;$('hint').textContent=tab==='Attachments'?'Toggle demo slots and configure their appearance. No RLV commands are sent.':'This section is a placeholder for a future milestone.';});draw();edit(0);})();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attachment Manager | Extended HUD Prototype</title>
+
+<style>
+:root {
+    color-scheme: dark;
+    font-family: Segoe UI, Arial, sans-serif;
+    background: transparent;
+    color: #eae8f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    margin: 0;
+    padding: 0;
+    background: transparent !important;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: transparent !important;
+    min-height: 100vh;
+}
+
+.app {
+    max-width: 960px;
+    margin: auto;
+    border: 1px solid #71628d;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #29263b, #191a27);
+    box-shadow: 0 15px 35px #080610aa;
+    overflow: hidden;
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 17px;
+    border-bottom: 1px solid #615673;
+    background: #262337;
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 27px;
+    color: #b58aff;
+}
+
+.title {
+    font-size: 17px;
+    font-weight: 700;
+    flex: 1;
+}
+
+.tag {
+    font-size: 11px;
+    color: #bcb2d2;
+    border: 1px solid #51476c;
+    border-radius: 20px;
+    padding: 5px 9px;
+}
+
+.iconbtn {
+    background: #383349;
+    color: #ddd;
+    border: 1px solid #6b607e;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.iconbtn:hover,
+.iconbtn:focus-visible {
+    border-color: #bb8aff;
+    background: #4d3b69;
+}
+
+.body {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    min-height: 360px;
+}
+
+.nav {
+    padding: 14px 10px;
+    border-right: 1px solid #494256;
+}
+
+.nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 3px 0;
+    padding: 12px;
+    border: 0;
+    border-radius: 9px;
+    color: #cfc9dd;
+    background: transparent;
+    cursor: pointer;
+}
+
+.nav button.active,
+.nav button:hover {
+    background: linear-gradient(90deg, #7e52b4, #5b407c);
+    color: white;
+}
+
+.main {
+    padding: 18px;
+}
+
+.heading {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.hint {
+    font-size: 12px;
+    color: #a7a0b8;
+    margin: 0 0 15px;
+}
+
+.slots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.slot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 57px;
+    padding: 8px;
+    border: 1px solid #605c75;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #343244, #242634);
+    color: #eee;
+    cursor: pointer;
+    text-align: left;
+    transition:
+        border-color 0.25s,
+        box-shadow 0.25s,
+        transform 0.18s;
+}
+
+.slot:hover {
+    transform: translateY(-2px);
+    border-color: #ba9aff;
+}
+
+.slot.on {
+    border-color: #52df65;
+    box-shadow:
+        inset 0 0 13px #2de65418,
+        0 0 9px #45e65930;
+}
+
+.num {
+    background: #646179;
+    border-radius: 7px;
+    min-width: 28px;
+    text-align: center;
+    padding: 7px;
+    font-weight: bold;
+}
+
+.glyph {
+    font-size: 23px;
+    width: 28px;
+    text-align: center;
+}
+
+.slottext {
+    flex: 1;
+    min-width: 0;
+}
+
+.slotname {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.status {
+    font-size: 11px;
+    color: #aaa5bb;
+    margin-top: 3px;
+}
+
+.dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #88899a;
+    margin-right: 5px;
+}
+
+.on .dot {
+    background: #5aff6c;
+    box-shadow: 0 0 8px #5aff6c;
+    animation: pulse 1.7s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        box-shadow: 0 0 14px #5aff6c;
+        opacity: 0.65;
+    }
+}
+
+.panel {
+    margin-top: 16px;
+    padding: 15px;
+    border: 1px solid #615974;
+    border-radius: 10px;
+    background: #302d40;
+}
+
+.panel h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    color: #bdb5cf;
+    margin-bottom: 5px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    background: #1e1e2b;
+    border: 1px solid #625c7a;
+    color: #eee;
+    padding: 9px;
+    border-radius: 7px;
+}
+
+.checks {
+    font-size: 12px;
+    color: #d1cadd;
+}
+
+.checks label {
+    display: block;
+    margin: 7px 0;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 13px;
+}
+
+.primary {
+    background: #7d50b5;
+    color: white;
+    border: 1px solid #a17bcf;
+    border-radius: 8px;
+    padding: 9px 17px;
+    cursor: pointer;
+}
+
+.primary:hover {
+    background: #9869d1;
+}
+
+.info {
+    font-size: 12px;
+    color: #b5abc8;
+    margin-top: 12px;
+    min-height: 17px;
+}
+
+/* Compact HUD */
+
+.compact .body {
+    display: none;
+}
+
+.compact .bar {
+    padding: 8px 12px;
+}
+
+.compact .title {
+    font-size: 13px;
+}
+
+.compact .tag {
+    display: none;
+}
+
+.mini {
+    display: none;
+    padding: 8px 12px;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.compact .mini {
+    display: flex;
+}
+
+.mini button {
+    background: #353147;
+    border: 1px solid #625777;
+    border-radius: 7px;
+    color: #eee;
+    padding: 8px;
+    cursor: pointer;
+    min-width: 36px;
+}
+
+.mini button.on {
+    border-color: #50e66b;
+    color: #76ff8b;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Responsive layout */
+
+@media (max-width: 620px) {
+    body {
+        padding: 0;
+    }
+
+    .body {
+        grid-template-columns: 1fr;
+    }
+
+    .nav {
+        display: flex;
+        overflow: auto;
+        border-right: 0;
+        border-bottom: 1px solid #494256;
+        padding: 5px;
+    }
+
+    .nav button {
+        white-space: nowrap;
+        width: auto;
+        padding: 9px;
+    }
+
+    .main {
+        padding: 12px;
+    }
+
+    .slots,
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tag {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app" id="app">
+
+<header class="bar">
+    <div class="logo">Λ</div>
+
+    <div class="title">
+        Attachment Manager
+        <span style="color:#b39aca">(Extended)</span>
+    </div>
+
+    <span class="tag">UI PROTOTYPE · DEMO</span>
+
+    <button class="iconbtn" id="min" aria-label="Minimize">−</button>
+</header>
+
+<div class="mini" id="mini"></div>
+
+<div class="body">
+
+<nav class="nav" id="nav">
+    <button class="active" data-tab="Attachments">▦ &nbsp; Attachments</button>
+    <button data-tab="Profiles">◈ &nbsp; Profiles</button>
+    <button data-tab="Presets">▷ &nbsp; Presets</button>
+    <button data-tab="Settings">⚙ &nbsp; Settings</button>
+</nav>
+
+<main class="main">
+
+<h1 class="heading" id="heading">Attachments</h1>
+
+<p class="hint" id="hint">
+    Toggle demo slots and configure their appearance. No RLV commands are sent.
+</p>
+
+<section id="attachments">
+
+<div class="slots" id="slots"></div>
+
+<div class="panel">
+
+<h3 id="editTitle">Configure Button 1</h3>
+
+<div class="grid">
+
+<div>
+    <div class="field">
+        <label for="slotName">Button name</label>
+        <input id="slotName" maxlength="28">
+    </div>
+
+    <div class="field" style="margin-top:10px">
+        <label for="folder">RLV folder (display only)</label>
+        <input id="folder" maxlength="90" placeholder="#RLV/AM/Slot1">
+    </div>
+</div>
+
+<div>
+    <div class="field">
+        <label for="symbol">Icon</label>
+
+        <select id="symbol">
+            <option value="✦">✦ Star</option>
+            <option value="⚙">⚙ Gear</option>
+            <option value="♫">♫ Music</option>
+            <option value="★">★ Favorite</option>
+            <option value="♜">♜ Accessories</option>
+            <option value="⚔">⚔ Combat</option>
+            <option value="✿">✿ Pet</option>
+            <option value="➤">➤ Motion</option>
+        </select>
+    </div>
+
+    <div class="checks">
+        <label>
+            <input type="checkbox" id="toggle" checked>
+            Toggle on click (demo)
+        </label>
+    </div>
+</div>
+
+</div>
+
+<div class="actions">
+    <button class="iconbtn" id="reset">Reset slot</button>
+    <button class="primary" id="apply">Apply</button>
+</div>
+
+</div>
+</section>
+
+<section id="placeholder" class="panel hidden">
+    <h3 id="placeholderTitle"></h3>
+    <p class="hint">
+        Reserved for the next development phase.
+        The normal HUD is not connected or modified.
+    </p>
+</section>
+
+<div class="info" id="message" aria-live="polite">
+    Select a slot to configure it.
+</div>
+
+</main>
+</div>
+</div>
+
+<script>
+(() => {
+
+const root = document.getElementById('app');
+const $ = id => document.getElementById(id);
+
+const defaults = [
+    'Wings',
+    'Combat HUD',
+    'Pet HUD',
+    'Animation HUD',
+    'Dance HUD',
+    'Tools HUD',
+    'Accessories',
+    'Custom'
+];
+
+const icons = ['✦','⚔','✿','➤','♫','⚙','♜','★'];
+
+let slots = defaults.map((name, i) => ({
+    name,
+    icon: icons[i],
+    folder: '#RLV/AM/Slot' + (i + 1),
+    on: [0, 2, 5].includes(i),
+    toggle: true
+}));
+
+let selected = 0;
+
+const safe = s => String(s).replace(
+    /[&<>"']/g,
+    c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[c])
+);
+
+function draw() {
+
+    $('slots').innerHTML = slots.map((s, i) => `
+        <button
+            type="button"
+            class="slot ${s.on ? 'on' : ''}"
+            data-slot="${i}"
+            aria-label="Toggle ${safe(s.name)}">
+
+            <span class="num">${i + 1}</span>
+            <span class="glyph">${safe(s.icon)}</span>
+
+            <span class="slottext">
+                <div class="slotname">${safe(s.name)}</div>
+
+                <div class="status">
+                    <i class="dot"></i>
+                    ${s.on ? 'Attached (demo)' : 'Detached (demo)'}
+                </div>
+            </span>
+        </button>
+    `).join('');
+
+    $('mini').innerHTML = slots.map((s, i) => `
+        <button
+            type="button"
+            class="${s.on ? 'on' : ''}"
+            data-slot="${i}"
+            title="${safe(s.name)}">
+            ${i + 1} ${safe(s.icon)}
+        </button>
+    `).join('');
+}
+
+function edit(i) {
+
+    selected = i;
+
+    let s = slots[i];
+
+    $('editTitle').textContent = 'Configure Button ' + (i + 1);
+    $('slotName').value = s.name;
+    $('folder').value = s.folder;
+    $('symbol').value = s.icon;
+    $('toggle').checked = s.toggle;
+
+    $('message').textContent = 'Editing slot ' + (i + 1) + '.';
+}
+
+root.addEventListener('click', e => {
+
+    let b = e.target.closest('[data-slot]');
+
+    if (b) {
+
+        let i = Number(b.dataset.slot);
+
+        if (slots[i].toggle) {
+            slots[i].on = !slots[i].on;
+        }
+
+        draw();
+        edit(i);
+
+        $('message').textContent =
+            'Slot ' + (i + 1) +
+            ' toggled in demo mode. No attachment action performed.';
+    }
+});
+
+$('apply').addEventListener('click', () => {
+
+    let s = slots[selected];
+
+    s.name = $('slotName').value.trim() || 'Slot ' + (selected + 1);
+    s.folder = $('folder').value.trim();
+    s.icon = $('symbol').value;
+    s.toggle = $('toggle').checked;
+
+    draw();
+
+    $('message').textContent =
+        'Slot ' + (selected + 1) + ' updated in this session.';
+});
+
+$('reset').addEventListener('click', () => {
+
+    let i = selected;
+
+    slots[i] = {
+        name: defaults[i],
+        icon: icons[i],
+        folder: '#RLV/AM/Slot' + (i + 1),
+        on: false,
+        toggle: true
+    };
+
+    draw();
+    edit(i);
+});
+
+$('min').addEventListener('click', () => {
+
+    root.classList.toggle('compact');
+
+    $('min').textContent =
+        root.classList.contains('compact') ? '□' : '−';
+
+    $('min').setAttribute(
+        'aria-label',
+        root.classList.contains('compact') ? 'Expand' : 'Minimize'
+    );
+});
+
+$('nav').addEventListener('click', e => {
+
+    let b = e.target.closest('[data-tab]');
+
+    if (!b) return;
+
+    let tab = b.dataset.tab;
+
+    root.querySelectorAll('[data-tab]').forEach(x =>
+        x.classList.toggle('active', x === b)
+    );
+
+    $('heading').textContent = tab;
+
+    $('attachments').classList.toggle(
+        'hidden',
+        tab !== 'Attachments'
+    );
+
+    $('placeholder').classList.toggle(
+        'hidden',
+        tab === 'Attachments'
+    );
+
+    $('placeholderTitle').textContent = tab;
+
+    $('hint').textContent =
+        tab === 'Attachments'
+        ? 'Toggle demo slots and configure their appearance. No RLV commands are sent.'
+        : 'This section is a placeholder for a future milestone.';
+});
+
+draw();
+edit(0);
+
+})();
+</script>
+
+</body>
+</html>
