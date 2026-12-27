@@ -153,14 +153,14 @@ function openHacker(){
  '> NO REAL SYSTEMS WERE ACCESSED.',
  '> RETURNING TO NORMAL REALITY IN 3... 2... 1...'
  ];
- const interval=750;
+ const interval=440;
  lines.forEach((text,i)=>hackerTimers.push(setTimeout(()=>{
   if(!hackerOpen)return;
   const div=document.createElement('div');div.className='hacker-line'+(text.includes('ROOT ACCESS')?' hacker-success':'');div.textContent=text;hackerLines.appendChild(div);
   $('hackerLog').scrollTop=$('hackerLog').scrollHeight;
   $('hackerProgress').style.width=Math.round((i+1)/lines.length*100)+'%';
  },i*interval)));
- hackerTimers.push(setTimeout(closeHacker,lines.length*interval+2800));
+ hackerTimers.push(setTimeout(closeHacker,lines.length*interval+2000));
 }
 function cancelLogoHold(){if(holdTimer!==null){clearTimeout(holdTimer);holdTimer=null;}}
 secretLogo.addEventListener('pointerdown',e=>{if(e.button!==0)return;cancelLogoHold();holdTimer=setTimeout(()=>{holdTimer=null;openHacker();},5000);});
