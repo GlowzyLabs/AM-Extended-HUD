@@ -65,6 +65,20 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 .icon-picker-list{position:absolute;bottom:calc(100% + 4px);left:0;right:0;max-height:225px;overflow-y:auto;background:#242234;border:1px solid #786a95;border-radius:8px;z-index:30;box-shadow:0 8px 25px #0009;padding:4px}
 .icon-picker-list button{width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:transparent;border:0;color:#eae8f5;border-radius:5px;padding:4px 7px;cursor:pointer;font:inherit}
 .icon-picker-list button:hover,.icon-picker-list button[aria-selected="true"]{background:#62458a}
+
+/* Hidden five-click glitch Easter egg, isolated from normal HUD behavior. */
+.app.glitch-active{position:relative;animation:amGlitchJolt .19s steps(2,end) infinite;filter:contrast(1.25) saturate(1.6)}
+.app.glitch-active:before,.app.glitch-active:after{content:'';position:absolute;inset:0;z-index:70;pointer-events:none;border-radius:inherit}
+.app.glitch-active:before{background:repeating-linear-gradient(0deg,transparent 0 5px,#58ffda26 6px 7px,transparent 8px 13px);animation:amGlitchScan .31s linear infinite;mix-blend-mode:screen}
+.app.glitch-active:after{background:linear-gradient(transparent 0 13%,#fa32ff88 14% 17%,transparent 18% 38%,#20eaff77 39% 41%,transparent 42% 74%,#ff3f7a66 75% 78%,transparent 79%);animation:amGlitchTear .43s steps(4,end) infinite;mix-blend-mode:screen}
+.app.glitch-active .bar{animation:amGlitchHue .29s steps(2,end) infinite}
+.app.glitch-active .slot{animation:amGlitchFlash .41s steps(2,end) infinite}
+@keyframes amGlitchJolt{0%,100%{transform:translate(0,0)}25%{transform:translate(3px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,2px)}}
+@keyframes amGlitchScan{from{transform:translateY(-12px)}to{transform:translateY(12px)}}
+@keyframes amGlitchTear{0%{transform:translateX(-8px);opacity:.8}40%{transform:translateX(9px);opacity:.3}80%{transform:translateX(-3px);opacity:.9}100%{transform:translateX(0);opacity:.2}}
+@keyframes amGlitchHue{0%{filter:hue-rotate(0)}50%{filter:hue-rotate(170deg)}100%{filter:hue-rotate(290deg)}}
+@keyframes amGlitchFlash{0%,100%{filter:none}50%{filter:brightness(1.8) hue-rotate(110deg)}}
+@media(prefers-reduced-motion:reduce){.app.glitch-active,.app.glitch-active:before,.app.glitch-active:after,.app.glitch-active .bar,.app.glitch-active .slot{animation:none!important}}
 </style></head><body>
 <div class="app" id="app"><header class="bar"><button type="button" class="logo" id="secretLogo" aria-label="Hold logo for secret mode" title="Attachment Manager">Λ</button><div class="title">Attachment Manager <span style="color:#b39aca">(Extended)</span></div><span class="tag">UI PROTOTYPE · DEMO</span><button type="button" class="iconbtn" id="min" aria-label="Minimize">−</button></header>
 <div class="mini" id="mini"></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button></nav>
@@ -218,6 +232,23 @@ secretLogo.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.
 secretLogo.addEventListener('keyup',cancelLogoHold);
 $('hackerClose').addEventListener('click',e=>{e.stopPropagation();cancelLogoHold();closeHacker();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hackerOpen)closeHacker();});
+
+// Five quick logo clicks within three seconds activate the glitch surprise.
+const glitchAudio=new Audio('sound3.mp3');glitchAudio.preload='auto';
+let logoClickTimes=[],glitchRunning=false,glitchTimeout=null;
+function stopGlitch(){if(!glitchRunning)return;glitchRunning=false;root.classList.remove('glitch-active');glitchAudio.pause();glitchAudio.currentTime=0;clearTimeout(glitchTimeout);glitchTimeout=null;}
+function startGlitch(){
+ if(glitchRunning||hackerOpen)return;
+ glitchRunning=true;logoClickTimes=[];cancelLogoHold();root.classList.add('glitch-active');
+ glitchAudio.pause();glitchAudio.currentTime=0;glitchAudio.play().catch(()=>{});
+ glitchTimeout=setTimeout(stopGlitch,12000);
+}
+secretLogo.addEventListener('click',()=>{
+ if(hackerOpen||glitchRunning)return;
+ const now=performance.now();logoClickTimes=logoClickTimes.filter(t=>now-t<=3000);logoClickTimes.push(now);
+ if(logoClickTimes.length>=5)startGlitch();
+});
+glitchAudio.addEventListener('ended',stopGlitch);
 
 draw();edit(0);})();
 </script></body></html>
