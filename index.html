@@ -328,32 +328,38 @@ html.performance-mode *,html.performance-mode *:before,html.performance-mode *:a
 </section><section id="changelog" class="hidden"><div class="change-toolbar"><span class="profile-muted" id="changeStatus">Checking for updates...</span><button type="button" class="iconbtn" id="changeRefresh">Refresh Changelog</button></div><div id="changeEntries"></div></section><section id="placeholder" class="panel hidden"><h3 id="placeholderTitle"></h3><p class="hint">Reserved for the next development phase. The normal HUD is not connected or modified.</p></section><div class="info" id="message" aria-live="polite">Select a slot to configure it.</div></main></div></div>
 <div id="profileCreateDialog" hidden role="dialog" aria-modal="true" aria-label="Create profile" style="position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px"><form id="profileCreateForm" style="background:var(--panel,#211c32);border:1px solid var(--accent,#a77cda);border-radius:12px;padding:20px;width:min(360px,100%);color:#fff;box-shadow:0 15px 40px #0009"><h3 style="margin:0 0 12px">Create Profile</h3><label for="profileNewName" style="display:block;margin-bottom:8px">Profile name</label><input id="profileNewName" maxlength="32" required autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;background:#151323;color:white;border:1px solid #777;border-radius:6px"><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px"><button type="button" id="profileCreateCancel">Cancel</button><button type="submit" class="primary">Create Profile</button></div></form></div><style>#profileCreateDialog[hidden]{display:none!important}</style>
 <script>
-/* v0.46: linkset persistence bridge. The controller supplies ?am_bridge=URL. */
-(function(){
- const params=new URLSearchParams(location.search), endpoint=params.get('am_bridge');
- if(!endpoint)return;
- const prefix='amExtended', keys=['amExtendedTheme','amExtendedClickSound','amExtendedSlotsV1','amExtendedProfilesV2','amExtendedSettingsV1','amExtendedLastTab','amExtendedChangelogRead'];
- const relevant=k=>k&&k.startsWith(prefix);
- let restoring=true,timer=null,ready=false;
+/* v0.46: restore HUD data BEFORE initializing any Customize controls. */
+window.amHudReady=new Promise(resolve=>{
+ const endpoint=new URLSearchParams(location.search).get('am_bridge');
+ if(!endpoint){resolve();return;}
+ const relevant=k=>typeof k==='string'&&k.startsWith('amExtended');
  const nativeSet=Storage.prototype.setItem, nativeRemove=Storage.prototype.removeItem;
+ let ready=false,timer=null,saving=Promise.resolve();
+ function status(text){const el=document.getElementById('amBridgeStatus');if(el)el.textContent=text;}
  function snapshot(){const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(relevant(k))data[k]=localStorage.getItem(k);}return data;}
- function status(t){let el=document.getElementById('amBridgeStatus');if(el)el.textContent=t;}
- async function send(){if(!ready)return;try{const body=JSON.stringify(snapshot());if(body.length>45000){status('Storage too large for bridge');return;}const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain'},body});if(!res.ok)throw Error('HTTP '+res.status);status('Saved to HUD');}catch(e){status('HUD save failed: '+e.message);}}
- function schedule(){if(!ready)return;clearTimeout(timer);timer=setTimeout(send,1200);}
+ function send(){if(!ready)return Promise.resolve();
+   const body=JSON.stringify(snapshot());
+   if(body.length>45000){status('HUD storage full');return Promise.resolve();}
+   saving=saving.catch(()=>{}).then(async()=>{const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain'},body});if(!response.ok)throw Error('HTTP '+response.status);status('Saved to HUD');}).catch(e=>status('HUD save failed: '+e.message));
+   return saving;
+ }
+ function schedule(){if(!ready)return;clearTimeout(timer);timer=setTimeout(send,500);}
  Storage.prototype.setItem=function(k,v){nativeSet.call(this,k,v);if(this===localStorage&&relevant(k))schedule();};
  Storage.prototype.removeItem=function(k){nativeRemove.call(this,k);if(this===localStorage&&relevant(k))schedule();};
- window.amHudSaveNow=()=>send();
+ window.amHudSaveNow=()=>{clearTimeout(timer);return send();};
  fetch(endpoint,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(data=>{
-   if(data&&typeof data==='object'&&Object.keys(data).length){for(const [k,v] of Object.entries(data))if(relevant(k)&&typeof v==='string')nativeSet.call(localStorage,k,v);
-     if(sessionStorage.getItem('amBridgeRestored')!==endpoint){sessionStorage.setItem('amBridgeRestored',endpoint);location.reload();return;}}
-   restoring=false;ready=true;status('HUD storage connected');
-   if(!Object.keys(data||{}).length)send();
- }).catch(e=>{restoring=false;status('HUD storage unavailable: '+e.message);});
-})();
+   if(data&&typeof data==='object'&&!Array.isArray(data)&&Object.keys(data).length){
+     for(const [k,v] of Object.entries(data))if(relevant(k)&&typeof v==='string')nativeSet.call(localStorage,k,v);
+   }
+   ready=true;status('HUD storage connected');resolve();
+   // On an empty bridge, preserve any existing browser configuration by backing it up.
+   if(!data||!Object.keys(data).length)send();
+ }).catch(e=>{status('HUD storage unavailable: '+e.message);resolve();});
+});
 </script>
 <script>
 document.getElementById("refreshPage").addEventListener("click", () => window.location.reload());
-(()=>{
+window.amHudReady.then(()=>{
 const root=document.getElementById('app'),$=id=>document.getElementById(id);
 let audioContext=null;
 let soundChoice='soft';
@@ -750,5 +756,5 @@ secretLogo.addEventListener('click',()=>{
 });
 glitchAudio.addEventListener('ended',stopGlitch);
 
-draw();edit(0);renderProfiles();})();
+draw();edit(0);renderProfiles();});
 </script></body></html>
