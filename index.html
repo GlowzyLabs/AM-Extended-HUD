@@ -16,7 +16,7 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 .body{display:grid;grid-template-columns:155px minmax(0,1fr);flex:1;min-height:0;overflow:hidden}
 .nav{padding:10px 8px;border-right:1px solid #494256;display:flex;flex-direction:column;min-height:0}
 .nav button{flex-shrink:0;display:block;width:100%;text-align:left;margin:2px 0;padding:9px;border:0;border-radius:8px;color:#cfc9dd;background:transparent;cursor:pointer;font-size:14px}
-.nav .version-label{margin-top:auto;padding:9px 5px 3px;color:#a99bbd;font-size:11px;letter-spacing:.3px;text-align:center;border-top:1px solid #494256;flex-shrink:0}
+.nav .version-label{margin-top:auto;padding:9px 5px 3px;color:#a99bbd;font-size:12px;letter-spacing:.3px;text-align:center;border-top:1px solid #494256;flex-shrink:0}
 .nav button.active,.nav button:hover{background:linear-gradient(90deg,#7e52b4,#5b407c);color:white}
 .main{padding:8px 14px;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
 .heading{font-size:20px;font-weight:700;margin:0 0 3px}.hint{font-size:13px;color:#a7a0b8;margin:0 0 9px}
@@ -98,7 +98,7 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 .glitch-active.glitch-burst .slot{box-shadow:inset 3px 0 #ff00c0,inset -3px 0 #00eaff}
 @media(prefers-reduced-motion:reduce){.app.glitch-active .bar,.app.glitch-active .body,.app.glitch-active .mini{filter:none!important}.app.glitch-active.glitch-burst .body,.app.glitch-active.glitch-burst .bar{transform:none!important;clip-path:none!important}.glitch-tear{display:none}}
 
-.bar #min:disabled{opacity:1;cursor:default;pointer-events:none}
+.bar #min:disabled{opacity:1;cursor:default;pointer-events:none}.bar .resize-future:disabled{opacity:1;cursor:default;pointer-events:none}.bar .resize-controls{display:inline-flex;align-items:center;gap:0;margin-right:5px;border:1px solid #6b607e;border-radius:7px;overflow:hidden;background:#383349;flex-shrink:0}.bar .resize-controls .resize-future{min-width:30px;height:29px;padding:3px 7px;border:0;border-radius:0;background:transparent;color:#cfc6de;font-size:17px;font-weight:600;line-height:1}.bar .resize-controls #resizeSmaller{border-right:1px solid #6b607e}.bar .resize-controls .resize-future:disabled{opacity:1;cursor:default;pointer-events:none}
 .custom-group{margin-top:9px;border:1px solid #615974;border-radius:8px;background:#282538;overflow:hidden}
 .custom-group summary{cursor:pointer;list-style:none;padding:11px 13px;font-weight:700;font-size:16px;color:#e9defa;user-select:none}
 .custom-group summary::-webkit-details-marker{display:none}
@@ -259,9 +259,154 @@ html.theme-bronze .change-entry{background:#342d27;border-color:#967653}html.the
 .setting-warning{color:#e6b8a0}.setting-state{font-weight:700;color:#d4a7ff}
 html.theme-crimson #settings .setting-state{color:#d9959f}html.theme-midnight #settings .setting-state{color:#89b6e0}html.theme-forest #settings .setting-state{color:#94c9a5}html.theme-ocean #settings .setting-state{color:#7fc5cc}html.theme-bronze #settings .setting-state{color:#e2bd8c}
 html.performance-mode *,html.performance-mode *:before,html.performance-mode *:after{animation:none!important;transition:none!important}
+
+/* Settings save status bar follows the selected theme. */
+html.theme-crimson .setting-savebar{background:#292a30;border-color:#914b57;color:#e9e3e4}
+html.theme-midnight .setting-savebar{background:#202d40;border-color:#49749f;color:#e4ebf5}
+html.theme-forest .setting-savebar{background:#26342e;border-color:#56866c;color:#e4ede6}
+html.theme-ocean .setting-savebar{background:#1e343b;border-color:#448995;color:#e3eef0}
+html.theme-bronze .setting-savebar{background:#342d27;border-color:#967653;color:#f0e8db}
+/* Keep new controls and changelog accents synchronized with all themes. */
+html.theme-crimson .bar .resize-controls{background:#34343c;border-color:#914b57}
+html.theme-crimson .bar .resize-controls #resizeSmaller{border-right-color:#914b57}
+html.theme-crimson .bar .resize-controls .resize-future:disabled{color:#e9e3e4;background:transparent}
+html.theme-crimson .nav .changelog-nav{background:#292a30;border-color:#914b57}
+html.theme-crimson .nav .changelog-nav.active,html.theme-crimson .nav .changelog-nav:hover{background:linear-gradient(90deg,#914b57,#292a30);color:#e9e3e4}
+html.theme-crimson .change-entry.latest{border-color:#b86a76}
+html.theme-crimson .change-badge{background:#914b57;box-shadow:0 0 9px #914b5788}
+html.theme-midnight .bar .resize-controls{background:#29394d;border-color:#49749f}
+html.theme-midnight .bar .resize-controls #resizeSmaller{border-right-color:#49749f}
+html.theme-midnight .bar .resize-controls .resize-future:disabled{color:#e4ebf5;background:transparent}
+html.theme-midnight .nav .changelog-nav{background:#202d40;border-color:#49749f}
+html.theme-midnight .nav .changelog-nav.active,html.theme-midnight .nav .changelog-nav:hover{background:linear-gradient(90deg,#49749f,#202d40);color:#e4ebf5}
+html.theme-midnight .change-entry.latest{border-color:#6b9ec8}
+html.theme-midnight .change-badge{background:#49749f;box-shadow:0 0 9px #49749f88}
+html.theme-forest .bar .resize-controls{background:#34453c;border-color:#56866c}
+html.theme-forest .bar .resize-controls #resizeSmaller{border-right-color:#56866c}
+html.theme-forest .bar .resize-controls .resize-future:disabled{color:#e4ede6;background:transparent}
+html.theme-forest .nav .changelog-nav{background:#26342e;border-color:#56866c}
+html.theme-forest .nav .changelog-nav.active,html.theme-forest .nav .changelog-nav:hover{background:linear-gradient(90deg,#56866c,#26342e);color:#e4ede6}
+html.theme-forest .change-entry.latest{border-color:#7eae91}
+html.theme-forest .change-badge{background:#56866c;box-shadow:0 0 9px #56866c88}
+html.theme-ocean .bar .resize-controls{background:#2a4148;border-color:#448995}
+html.theme-ocean .bar .resize-controls #resizeSmaller{border-right-color:#448995}
+html.theme-ocean .bar .resize-controls .resize-future:disabled{color:#e3eef0;background:transparent}
+html.theme-ocean .nav .changelog-nav{background:#1e343b;border-color:#448995}
+html.theme-ocean .nav .changelog-nav.active,html.theme-ocean .nav .changelog-nav:hover{background:linear-gradient(90deg,#448995,#1e343b);color:#e3eef0}
+html.theme-ocean .change-entry.latest{border-color:#68abb6}
+html.theme-ocean .change-badge{background:#448995;box-shadow:0 0 9px #44899588}
+html.theme-bronze .bar .resize-controls{background:#42382f;border-color:#967653}
+html.theme-bronze .bar .resize-controls #resizeSmaller{border-right-color:#967653}
+html.theme-bronze .bar .resize-controls .resize-future:disabled{color:#f0e8db;background:transparent}
+html.theme-bronze .nav .changelog-nav{background:#342d27;border-color:#967653}
+html.theme-bronze .nav .changelog-nav.active,html.theme-bronze .nav .changelog-nav:hover{background:linear-gradient(90deg,#967653,#342d27);color:#f0e8db}
+html.theme-bronze .change-entry.latest{border-color:#bea078}
+html.theme-bronze .change-badge{background:#967653;box-shadow:0 0 9px #96765388}
+
+/* v0.46 full palette audit: shared surfaces, dividers, inputs and indicators. */
+html.theme-crimson{--am-input:#202127;--am-panel:#292a30;--am-raised:#34343c;--am-border:#914b57;--am-accent:#b86a76;--am-text:#e9e3e4;--am-muted:#d2c1c5}
+html.theme-crimson .custom-group-content{border-top-color:var(--am-border)}
+html.theme-crimson .custom-group summary{color:var(--am-text)}
+html.theme-crimson .setting-line select,html.theme-crimson .setting-line input[type="number"],html.theme-crimson .setting-line input[type="text"],html.theme-crimson .profile-fields select,html.theme-crimson .profile-fields input:not([type="color"]),html.theme-crimson #profileFolder{background:var(--am-input);border-color:var(--am-border);color:var(--am-text)}
+html.theme-crimson input[type="checkbox"],html.theme-crimson input[type="radio"]{accent-color:var(--am-accent)}
+html.theme-crimson .setting-note,html.theme-crimson .profile-muted,html.theme-crimson .change-date,html.theme-crimson .field label{color:var(--am-muted)}
+html.theme-crimson .nav .version-label{border-top-color:var(--am-border);color:var(--am-muted)}
+html.theme-crimson .tag{border-color:var(--am-border);color:var(--am-muted)}
+html.theme-crimson .num{background:var(--am-border);color:var(--am-text)}
+html.theme-crimson .setting-savebar{background:var(--am-panel);border-color:var(--am-border);color:var(--am-text)}
+html.theme-crimson .profile-controls .iconbtn,html.theme-crimson .setting-buttons .iconbtn{background:var(--am-raised);border-color:var(--am-border);color:var(--am-text)}
+html.theme-crimson .change-entry{background:var(--am-panel);border-color:var(--am-border)}
+html.theme-crimson .change-entry.latest{border-color:var(--am-accent)}
+html.theme-crimson .change-version{background:var(--am-border);color:var(--am-text)}
+html.theme-crimson #profileCreateDialog form,html.theme-crimson #profileDeleteDialog > div{background:var(--am-panel)!important;border-color:var(--am-border)!important;color:var(--am-text)!important}
+html.theme-crimson #profileNewName{background:var(--am-input)!important;border-color:var(--am-border)!important;color:var(--am-text)!important}
+html.theme-midnight{--am-input:#182333;--am-panel:#202d40;--am-raised:#29394d;--am-border:#49749f;--am-accent:#6b9ec8;--am-text:#e4ebf5;--am-muted:#b9cbe0}
+html.theme-midnight .custom-group-content{border-top-color:var(--am-border)}
+html.theme-midnight .custom-group summary{color:var(--am-text)}
+html.theme-midnight .setting-line select,html.theme-midnight .setting-line input[type="number"],html.theme-midnight .setting-line input[type="text"],html.theme-midnight .profile-fields select,html.theme-midnight .profile-fields input:not([type="color"]),html.theme-midnight #profileFolder{background:var(--am-input);border-color:var(--am-border);color:var(--am-text)}
+html.theme-midnight input[type="checkbox"],html.theme-midnight input[type="radio"]{accent-color:var(--am-accent)}
+html.theme-midnight .setting-note,html.theme-midnight .profile-muted,html.theme-midnight .change-date,html.theme-midnight .field label{color:var(--am-muted)}
+html.theme-midnight .nav .version-label{border-top-color:var(--am-border);color:var(--am-muted)}
+html.theme-midnight .tag{border-color:var(--am-border);color:var(--am-muted)}
+html.theme-midnight .num{background:var(--am-border);color:var(--am-text)}
+html.theme-midnight .setting-savebar{background:var(--am-panel);border-color:var(--am-border);color:var(--am-text)}
+html.theme-midnight .profile-controls .iconbtn,html.theme-midnight .setting-buttons .iconbtn{background:var(--am-raised);border-color:var(--am-border);color:var(--am-text)}
+html.theme-midnight .change-entry{background:var(--am-panel);border-color:var(--am-border)}
+html.theme-midnight .change-entry.latest{border-color:var(--am-accent)}
+html.theme-midnight .change-version{background:var(--am-border);color:var(--am-text)}
+html.theme-midnight #profileCreateDialog form,html.theme-midnight #profileDeleteDialog > div{background:var(--am-panel)!important;border-color:var(--am-border)!important;color:var(--am-text)!important}
+html.theme-midnight #profileNewName{background:var(--am-input)!important;border-color:var(--am-border)!important;color:var(--am-text)!important}
+html.theme-forest{--am-input:#1d2924;--am-panel:#26342e;--am-raised:#34453c;--am-border:#56866c;--am-accent:#7eae91;--am-text:#e4ede6;--am-muted:#bcd3c2}
+html.theme-forest .custom-group-content{border-top-color:var(--am-border)}
+html.theme-forest .custom-group summary{color:var(--am-text)}
+html.theme-forest .setting-line select,html.theme-forest .setting-line input[type="number"],html.theme-forest .setting-line input[type="text"],html.theme-forest .profile-fields select,html.theme-forest .profile-fields input:not([type="color"]),html.theme-forest #profileFolder{background:var(--am-input);border-color:var(--am-border);color:var(--am-text)}
+html.theme-forest input[type="checkbox"],html.theme-forest input[type="radio"]{accent-color:var(--am-accent)}
+html.theme-forest .setting-note,html.theme-forest .profile-muted,html.theme-forest .change-date,html.theme-forest .field label{color:var(--am-muted)}
+html.theme-forest .nav .version-label{border-top-color:var(--am-border);color:var(--am-muted)}
+html.theme-forest .tag{border-color:var(--am-border);color:var(--am-muted)}
+html.theme-forest .num{background:var(--am-border);color:var(--am-text)}
+html.theme-forest .setting-savebar{background:var(--am-panel);border-color:var(--am-border);color:var(--am-text)}
+html.theme-forest .profile-controls .iconbtn,html.theme-forest .setting-buttons .iconbtn{background:var(--am-raised);border-color:var(--am-border);color:var(--am-text)}
+html.theme-forest .change-entry{background:var(--am-panel);border-color:var(--am-border)}
+html.theme-forest .change-entry.latest{border-color:var(--am-accent)}
+html.theme-forest .change-version{background:var(--am-border);color:var(--am-text)}
+html.theme-forest #profileCreateDialog form,html.theme-forest #profileDeleteDialog > div{background:var(--am-panel)!important;border-color:var(--am-border)!important;color:var(--am-text)!important}
+html.theme-forest #profileNewName{background:var(--am-input)!important;border-color:var(--am-border)!important;color:var(--am-text)!important}
+html.theme-ocean{--am-input:#172a30;--am-panel:#1e343b;--am-raised:#2a4148;--am-border:#448995;--am-accent:#68abb6;--am-text:#e3eef0;--am-muted:#b8d3d7}
+html.theme-ocean .custom-group-content{border-top-color:var(--am-border)}
+html.theme-ocean .custom-group summary{color:var(--am-text)}
+html.theme-ocean .setting-line select,html.theme-ocean .setting-line input[type="number"],html.theme-ocean .setting-line input[type="text"],html.theme-ocean .profile-fields select,html.theme-ocean .profile-fields input:not([type="color"]),html.theme-ocean #profileFolder{background:var(--am-input);border-color:var(--am-border);color:var(--am-text)}
+html.theme-ocean input[type="checkbox"],html.theme-ocean input[type="radio"]{accent-color:var(--am-accent)}
+html.theme-ocean .setting-note,html.theme-ocean .profile-muted,html.theme-ocean .change-date,html.theme-ocean .field label{color:var(--am-muted)}
+html.theme-ocean .nav .version-label{border-top-color:var(--am-border);color:var(--am-muted)}
+html.theme-ocean .tag{border-color:var(--am-border);color:var(--am-muted)}
+html.theme-ocean .num{background:var(--am-border);color:var(--am-text)}
+html.theme-ocean .setting-savebar{background:var(--am-panel);border-color:var(--am-border);color:var(--am-text)}
+html.theme-ocean .profile-controls .iconbtn,html.theme-ocean .setting-buttons .iconbtn{background:var(--am-raised);border-color:var(--am-border);color:var(--am-text)}
+html.theme-ocean .change-entry{background:var(--am-panel);border-color:var(--am-border)}
+html.theme-ocean .change-entry.latest{border-color:var(--am-accent)}
+html.theme-ocean .change-version{background:var(--am-border);color:var(--am-text)}
+html.theme-ocean #profileCreateDialog form,html.theme-ocean #profileDeleteDialog > div{background:var(--am-panel)!important;border-color:var(--am-border)!important;color:var(--am-text)!important}
+html.theme-ocean #profileNewName{background:var(--am-input)!important;border-color:var(--am-border)!important;color:var(--am-text)!important}
+html.theme-bronze{--am-input:#29241f;--am-panel:#342d27;--am-raised:#42382f;--am-border:#967653;--am-accent:#bea078;--am-text:#f0e8db;--am-muted:#d9c8b3}
+html.theme-bronze .custom-group-content{border-top-color:var(--am-border)}
+html.theme-bronze .custom-group summary{color:var(--am-text)}
+html.theme-bronze .setting-line select,html.theme-bronze .setting-line input[type="number"],html.theme-bronze .setting-line input[type="text"],html.theme-bronze .profile-fields select,html.theme-bronze .profile-fields input:not([type="color"]),html.theme-bronze #profileFolder{background:var(--am-input);border-color:var(--am-border);color:var(--am-text)}
+html.theme-bronze input[type="checkbox"],html.theme-bronze input[type="radio"]{accent-color:var(--am-accent)}
+html.theme-bronze .setting-note,html.theme-bronze .profile-muted,html.theme-bronze .change-date,html.theme-bronze .field label{color:var(--am-muted)}
+html.theme-bronze .nav .version-label{border-top-color:var(--am-border);color:var(--am-muted)}
+html.theme-bronze .tag{border-color:var(--am-border);color:var(--am-muted)}
+html.theme-bronze .num{background:var(--am-border);color:var(--am-text)}
+html.theme-bronze .setting-savebar{background:var(--am-panel);border-color:var(--am-border);color:var(--am-text)}
+html.theme-bronze .profile-controls .iconbtn,html.theme-bronze .setting-buttons .iconbtn{background:var(--am-raised);border-color:var(--am-border);color:var(--am-text)}
+html.theme-bronze .change-entry{background:var(--am-panel);border-color:var(--am-border)}
+html.theme-bronze .change-entry.latest{border-color:var(--am-accent)}
+html.theme-bronze .change-version{background:var(--am-border);color:var(--am-text)}
+html.theme-bronze #profileCreateDialog form,html.theme-bronze #profileDeleteDialog > div{background:var(--am-panel)!important;border-color:var(--am-border)!important;color:var(--am-text)!important}
+html.theme-bronze #profileNewName{background:var(--am-input)!important;border-color:var(--am-border)!important;color:var(--am-text)!important}
+
+/* v0.47 startup animation: 2.5s, theme-aware and non-interactive. */
+.boot-screen{position:absolute;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;background:#171523;color:#d9c2ff;border-radius:inherit;pointer-events:all;overflow:hidden;animation:bootFade 0.42s ease 2.05s forwards}
+.app{position:relative}
+.boot-screen[hidden]{display:none!important}
+.boot-emblem{font-size:44px;font-weight:900;line-height:1;color:var(--boot-accent,#b58aff);text-shadow:0 0 22px var(--boot-accent,#b58aff);animation:bootPop .75s ease-out both}
+.boot-label{font:700 14px/1.4 Consolas,'Courier New',monospace;letter-spacing:2.5px;color:var(--boot-accent,#b58aff);animation:bootReveal .6s ease .35s both}
+.boot-track{height:3px;width:min(220px,62%);background:var(--boot-track,#443454);border-radius:4px;overflow:hidden}
+.boot-track span{display:block;height:100%;width:0;background:var(--boot-accent,#b58aff);box-shadow:0 0 12px var(--boot-accent,#b58aff);animation:bootLoad 1.8s ease-in-out .2s forwards}
+.boot-caption{font:11px Consolas,'Courier New',monospace;letter-spacing:1.4px;color:var(--boot-muted,#9f94b5)}
+@keyframes bootPop{from{opacity:0;transform:scale(.7);filter:blur(6px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes bootReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bootLoad{0%{width:0}30%{width:24%}65%{width:67%}100%{width:100%}}
+@keyframes bootFade{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.boot-emblem,.boot-label,.boot-track span{animation:none;opacity:1}.boot-track span{width:100%}.boot-screen{animation:bootFade .15s linear .6s forwards}}
+html.theme-crimson{--boot-accent:#b86a76;--boot-track:#42343b;--boot-muted:#c9a9b0}html.theme-crimson .boot-screen{background:#18191d}
+html.theme-midnight{--boot-accent:#6b9ec8;--boot-track:#29394d;--boot-muted:#a8c1dc}html.theme-midnight .boot-screen{background:#141b27}
+html.theme-forest{--boot-accent:#7eae91;--boot-track:#34453c;--boot-muted:#b2d1bd}html.theme-forest .boot-screen{background:#171e1b}
+html.theme-ocean{--boot-accent:#68abb6;--boot-track:#2a4148;--boot-muted:#a4d3da}html.theme-ocean .boot-screen{background:#132126}
+html.theme-bronze{--boot-accent:#bea078;--boot-track:#42382f;--boot-muted:#d9c5a6}html.theme-bronze .boot-screen{background:#201d1a}
 </style><style>.profile-row[data-profile-select]{cursor:pointer}.profile-row[data-profile-select]:focus-visible{outline:2px solid #a77cda;outline-offset:2px}</style></head><body>
-<div class="app" id="app"><header class="bar"><button type="button" class="logo" id="secretLogo" aria-label="Hold logo for secret mode" title="Attachment Manager">Λ</button><div class="title">Attachment Manager <span style="color:#b39aca">(Extended)</span></div><span class="tag" style="margin-right:auto">UI PROTOTYPE · DEMO</span><button type="button" class="iconbtn" id="refreshPage" aria-label="Refresh page" title="Refresh page">↻</button><button type="button" class="iconbtn" id="min" aria-label="Minimize (LSL control planned)" disabled>−</button></header>
-<div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button><button type="button" class="rlv-nav" data-tab="RLV Status">◉ &nbsp; RLV Status</button><button type="button" class="changelog-nav" data-tab="Changelog">▤ &nbsp; Changelog <span id="changeBadge" class="change-badge hidden">NEW</span></button><div id="amBridgeStatus" style="font-size:10px;padding:4px 10px;opacity:.8">Browser storage</div><div class="version-label" aria-label="HUD version">Extended HUD v0.46</div></nav>
+<div class="app" id="app"><header class="bar"><button type="button" class="logo" id="secretLogo" aria-label="Hold logo for secret mode" title="Attachment Manager">Λ</button><div class="title">Attachment Manager <span style="color:#b39aca">(Extended)</span></div><span class="tag" style="margin-right:auto">UI PROTOTYPE · DEMO</span><span class="resize-controls" role="group" aria-label="Future HUD resizing controls"><button type="button" class="iconbtn resize-future" id="resizeSmaller" title="Decrease HUD size (coming later)" aria-label="Decrease HUD size (coming later)" disabled>−</button><button type="button" class="iconbtn resize-future" id="resizeLarger" title="Increase HUD size (coming later)" aria-label="Increase HUD size (coming later)" disabled>+</button></span><button type="button" class="iconbtn" id="refreshPage" aria-label="Refresh page" title="Refresh page">↻</button><button type="button" class="iconbtn" id="min" aria-label="Minimize (LSL control planned)" disabled>−</button></header>
+<div class="boot-screen" id="bootScreen" role="status" aria-label="Initializing Attachment Manager"><div class="boot-emblem">Λ</div><div class="boot-label">INITIALIZING...</div><div class="boot-track" aria-hidden="true"><span></span></div><div class="boot-caption">ATTACHMENT MANAGER // v0.47</div></div><div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button><button type="button" class="rlv-nav" data-tab="RLV Status">◉ &nbsp; RLV Status</button><button type="button" class="changelog-nav" data-tab="Changelog">▤ &nbsp; Changelog <span id="changeBadge" class="change-badge hidden">NEW</span></button><div id="amBridgeStatus" style="font-size:10px;padding:4px 10px;opacity:.8">Browser storage</div><div class="version-label" aria-label="HUD version">Extended HUD v0.47</div></nav>
 <main class="main"><h1 class="heading" id="heading">Attachments</h1><p class="hint" id="hint">Toggle demo slots and configure their appearance. No RLV commands are sent.</p>
 <section id="attachments"><div class="slots" id="slots"></div><div class="panel"><h3 id="editTitle">Configure Button 1</h3><div class="grid"><div><div class="field"><label for="slotName">Button name</label><input id="slotName" maxlength="28"></div><div class="field" style="margin-top:10px"><label for="folder">RLV folder (display only)</label><input id="folder" maxlength="90" placeholder="#RLV/AM/Slot1"></div></div><div><div class="field"><label for="symbol">Icon</label><select id="symbol" class="icon-native-select" aria-label="Icon"><option value="♜">♜ Accessories</option><option value="aura">Aura</option><option value="body">Body</option><option value="cloud">Cloud</option><option value="⚔">⚔ Combat</option><option value="controls">Controls</option><option value="eyes">Eyes</option><option value="★">★ Favorite</option><option value="feet">Feet</option><option value="⚙">⚙ Gear</option><option value="gem">Gem</option><option value="hair">Hair / Crown</option><option value="hands">Hands</option><option value="head">Head</option><option value="hud">HUD / Interface</option><option value="light">Light</option><option value="medical">Medical</option><option value="menu">Menu</option><option value="➤">➤ Motion</option><option value="♫">♫ Music</option><option value="pet">Pet</option><option value="power">Power</option><option value="shield">Shield</option><option value="✦">✦ Star</option><option value="wearable">Wearable</option><option value="wings">Wings</option></select><div class="icon-picker"><button type="button" id="iconPickerButton" class="icon-picker-button" aria-haspopup="listbox" aria-expanded="false"></button><div id="iconPickerList" class="icon-picker-list hidden" role="listbox" aria-label="Choose icon"></div></div></div><div class="checks"><label><input type="checkbox" id="toggle" checked> Toggle on click (demo)</label></div></div></div><div class="actions"><button type="button" class="iconbtn" id="reset">Reset slot</button><button type="button" class="primary" id="apply">Apply</button></div></div></section><section id="customize" class="panel hidden"><h3>Customize</h3>
 <details class="custom-group" id="customSound"><summary>♫ &nbsp; Sound</summary><div class="custom-group-content">
@@ -328,6 +473,9 @@ html.performance-mode *,html.performance-mode *:before,html.performance-mode *:a
 </div></details></section><section id="changelog" class="hidden"><div class="change-toolbar"><span class="profile-muted" id="changeStatus">Checking for updates...</span><button type="button" class="iconbtn" id="changeRefresh">Refresh Changelog</button></div><div id="changeEntries"></div></section><section id="placeholder" class="panel hidden"><h3 id="placeholderTitle"></h3><p class="hint">Reserved for the next development phase. The normal HUD is not connected or modified.</p></section><div class="info" id="message" aria-live="polite">Select a slot to configure it.</div></main></div></div>
 <div id="profileCreateDialog" hidden role="dialog" aria-modal="true" aria-label="Create profile" style="position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px"><form id="profileCreateForm" style="background:var(--panel,#211c32);border:1px solid var(--accent,#a77cda);border-radius:12px;padding:20px;width:min(360px,100%);color:#fff;box-shadow:0 15px 40px #0009"><h3 style="margin:0 0 12px">Create Profile</h3><label for="profileNewName" style="display:block;margin-bottom:8px">Profile name</label><input id="profileNewName" maxlength="32" required autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;background:#151323;color:white;border:1px solid #777;border-radius:6px"><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px"><button type="button" id="profileCreateCancel">Cancel</button><button type="submit" class="primary">Create Profile</button></div></form></div><style>#profileCreateDialog[hidden]{display:none!important}</style><div id="profileDeleteDialog" hidden role="dialog" aria-modal="true" aria-labelledby="profileDeleteHeading" style="position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:101;display:flex;align-items:center;justify-content:center;padding:16px"><div style="background:#211c32;border:1px solid #a77cda;border-radius:12px;padding:20px;width:min(380px,100%);color:#fff;box-shadow:0 15px 40px #0009"><h3 id="profileDeleteHeading" style="margin:0 0 12px">Delete Profile?</h3><p id="profileDeleteDescription" style="line-height:1.5"></p><p style="font-size:12px;color:#c9bed8">This only removes the profile from the HUD. Your RLV inventory folder stays untouched.</p><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px"><button type="button" class="iconbtn" id="profileDeleteCancel">Cancel</button><button type="button" class="primary" id="profileDeleteConfirm">Delete Profile</button></div></div></div><style>#profileDeleteDialog[hidden]{display:none!important}</style>
 <script>
+  // Boot animation runs on load; theme from local storage is applied early when available.
+  try { const t=localStorage.getItem('amExtendedTheme');if(['crimson','midnight','forest','ocean','bronze'].includes(t))document.documentElement.classList.add('theme-'+t); } catch(e) {}
+  setTimeout(()=>{const boot=document.getElementById('bootScreen');if(boot)boot.hidden=true;},2500);
   /* v0.46: chunked, two-bank persistent bridge. No large HTTP bodies. */
   window.amHudReady=new Promise(resolve=>{
     const endpoint=new URLSearchParams(location.search).get('am_bridge');
@@ -655,7 +803,7 @@ $('stFactory').addEventListener('click',()=>{if(window.confirm('Factory reset AL
 function showRlvUnavailable(){const text='NOT CONNECTED: Browser prototype has no LSL/RLV bridge. No viewer or folder test was performed.';$('stRlvState').textContent='NOT CONNECTED';$('stRlvDetail').textContent=text;logSettings(text);}
 $('stTestRlv').addEventListener('click',showRlvUnavailable);$('stRefreshRlv').addEventListener('click',showRlvUnavailable);
 $('stCheckUpdates').addEventListener('click',async()=>{await loadChangelog();$('stLatest').textContent=latestChangeId?String(changeEntries[0].version):'No published entries';logSettings('Checked changelog');});
-$('stAbout').addEventListener('click',()=>window.alert('Attachment Manager Extended HUD v0.46\nBrowser-based Second Life prototype.\nRLV connection is planned but not active.'));
+$('stAbout').addEventListener('click',()=>window.alert('Attachment Manager Extended HUD v0.47\nBrowser-based Second Life prototype.\nRLV connection is planned but not active.'));
 $('stUnread').addEventListener('click',()=>{clearStorage(['amExtendedChangelogReadV1']);updateChangeBadge();logSettings('Changelog marked unread');});
 $('stLogClear').addEventListener('click',()=>{connectionLog=[];$('stLog').textContent='No connection activity.';});
 $('stClearCache').addEventListener('click',async()=>{if(!window.confirm('Clear available browser caches and reload? Saved settings will be preserved.'))return;try{if('caches'in window){const names=await caches.keys();await Promise.all(names.map(name=>caches.delete(name)));}}catch(e){}window.location.reload();});
