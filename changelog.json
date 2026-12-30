@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "version": "0.48",
+      "date": "2026-12-30",
+      "title": "What's New",
+      "changes": [
+        "Added Tutorial inside the HUD",
+        "Added automated Version check inside the HUD"
+      ]
+    },
+    {
       "version": "0.47",
       "date": "2026-12-30",
       "title": "More Fixes",
