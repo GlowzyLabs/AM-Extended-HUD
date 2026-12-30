@@ -7,7 +7,7 @@
 :root{color-scheme:dark;font-family:Segoe UI,Arial,sans-serif;color:#eae8f5;background:#1b1929}
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#1b1929}
-.app{width:calc(100% - 12px);height:calc(100% - 12px);margin:6px;border:1px solid #71628d;border-radius:12px;background:linear-gradient(145deg,#29263b,#191a27);box-shadow:0 0 8px #aa78e340;overflow:hidden;display:flex;flex-direction:column}
+.app{width:calc(100% - 12px);height:calc(100% - 12px);margin:6px;border:1px solid #71628d;border-radius:12px;background:linear-gradient(145deg,#29263b,#191a27);box-shadow:none;overflow:hidden;display:flex;flex-direction:column}
 .bar{display:flex;align-items:center;gap:10px;padding:8px 12px;min-height:43px;border-bottom:1px solid #615673;background:#262337;flex-shrink:0}
 .logo{font-weight:900;font-size:24px;color:#b58aff}.title{font-size:16px;font-weight:700}
 .tag{font-size:10px;color:#bcb2d2;border:1px solid #51476c;border-radius:20px;padding:4px 7px}
@@ -110,7 +110,7 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 /* Five coordinated opaque color themes. Default keeps the original purple. */
 html.theme-crimson{background:#18191d;color:#e9e3e4}
 html.theme-crimson body{background:#18191d}
-html.theme-crimson .app{background:linear-gradient(145deg,#292a30,#18191d);border-color:#914b57;box-shadow:0 0 8px #914b5744}
+html.theme-crimson .app{background:linear-gradient(145deg,#292a30,#18191d);border-color:#914b57;box-shadow:none}
 html.theme-crimson .bar{background:#202127;border-bottom-color:#914b57}
 html.theme-crimson .logo,html.theme-crimson .title span,html.theme-crimson .custom-group summary:after{color:#b86a76!important}
 html.theme-crimson .nav{border-right-color:#914b5766}
@@ -127,7 +127,7 @@ html.theme-crimson .icon-picker-list button:hover,html.theme-crimson .icon-picke
 html.theme-crimson .slot-config:focus-visible,html.theme-crimson .slot-action:focus-visible{outline-color:#b86a76}
 html.theme-midnight{background:#141b27;color:#e4ebf5}
 html.theme-midnight body{background:#141b27}
-html.theme-midnight .app{background:linear-gradient(145deg,#202d40,#141b27);border-color:#49749f;box-shadow:0 0 8px #49749f44}
+html.theme-midnight .app{background:linear-gradient(145deg,#202d40,#141b27);border-color:#49749f;box-shadow:none}
 html.theme-midnight .bar{background:#182333;border-bottom-color:#49749f}
 html.theme-midnight .logo,html.theme-midnight .title span,html.theme-midnight .custom-group summary:after{color:#6b9ec8!important}
 html.theme-midnight .nav{border-right-color:#49749f66}
@@ -144,7 +144,7 @@ html.theme-midnight .icon-picker-list button:hover,html.theme-midnight .icon-pic
 html.theme-midnight .slot-config:focus-visible,html.theme-midnight .slot-action:focus-visible{outline-color:#6b9ec8}
 html.theme-forest{background:#171e1b;color:#e4ede6}
 html.theme-forest body{background:#171e1b}
-html.theme-forest .app{background:linear-gradient(145deg,#26342e,#171e1b);border-color:#56866c;box-shadow:0 0 8px #56866c44}
+html.theme-forest .app{background:linear-gradient(145deg,#26342e,#171e1b);border-color:#56866c;box-shadow:none}
 html.theme-forest .bar{background:#1d2924;border-bottom-color:#56866c}
 html.theme-forest .logo,html.theme-forest .title span,html.theme-forest .custom-group summary:after{color:#7eae91!important}
 html.theme-forest .nav{border-right-color:#56866c66}
@@ -161,7 +161,7 @@ html.theme-forest .icon-picker-list button:hover,html.theme-forest .icon-picker-
 html.theme-forest .slot-config:focus-visible,html.theme-forest .slot-action:focus-visible{outline-color:#7eae91}
 html.theme-ocean{background:#132126;color:#e3eef0}
 html.theme-ocean body{background:#132126}
-html.theme-ocean .app{background:linear-gradient(145deg,#1e343b,#132126);border-color:#448995;box-shadow:0 0 8px #44899544}
+html.theme-ocean .app{background:linear-gradient(145deg,#1e343b,#132126);border-color:#448995;box-shadow:none}
 html.theme-ocean .bar{background:#172a30;border-bottom-color:#448995}
 html.theme-ocean .logo,html.theme-ocean .title span,html.theme-ocean .custom-group summary:after{color:#68abb6!important}
 html.theme-ocean .nav{border-right-color:#44899566}
@@ -178,7 +178,7 @@ html.theme-ocean .icon-picker-list button:hover,html.theme-ocean .icon-picker-li
 html.theme-ocean .slot-config:focus-visible,html.theme-ocean .slot-action:focus-visible{outline-color:#68abb6}
 html.theme-bronze{background:#201d1a;color:#f0e8db}
 html.theme-bronze body{background:#201d1a}
-html.theme-bronze .app{background:linear-gradient(145deg,#342d27,#201d1a);border-color:#967653;box-shadow:0 0 8px #96765344}
+html.theme-bronze .app{background:linear-gradient(145deg,#342d27,#201d1a);border-color:#967653;box-shadow:none}
 html.theme-bronze .bar{background:#29241f;border-bottom-color:#967653}
 html.theme-bronze .logo,html.theme-bronze .title span,html.theme-bronze .custom-group summary:after{color:#bea078!important}
 html.theme-bronze .nav{border-right-color:#96765366}
