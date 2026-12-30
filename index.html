@@ -882,8 +882,20 @@ $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(
           const b=document.createElement('button');b.type='button';b.className='iconbtn';b.textContent=text;
           b.addEventListener('click',()=>{
             const uri='secondlife:///app/agent/'+person.uuid+'/'+action;
-            // Viewer URI handling from MOAP differs between viewers. Try external navigation.
-            window.open(uri,'_blank');
+            // The MOAP browser may block secondlife:// links. Ask the LSL bridge
+            // to send a clickable viewer link in local chat instead.
+            if(!contactEndpoint){
+              $('contactStatus').textContent='Open the HUD in Second Life to use contact actions.';
+              return;
+            }
+            const u=new URL(contactEndpoint);
+            u.searchParams.set('op','contact_action');
+            u.searchParams.set('uuid',person.uuid);
+            u.searchParams.set('action',action);
+            $('contactStatus').textContent='Sending '+text+' link to local chat...';
+            fetch(u.toString(),{cache:'no-store'})
+              .then(async response=>{if(!response.ok)throw Error('HTTP '+response.status);$('contactStatus').textContent='Click the link in your Second Life chat to '+text.toLowerCase()+'.';})
+              .catch(err=>{$('contactStatus').textContent='Could not open contact: '+err.message;});
           });actions.append(b);
         }
         info.append(name,role,status,actions);card.append(pic,info);host.append(card);
