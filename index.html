@@ -417,9 +417,26 @@ html.theme-bronze{--boot-accent:#bea078;--boot-track:#42382f;--boot-muted:#d9c5a
 @keyframes bootGlow{50%{text-shadow:0 0 30px var(--boot-accent,#b58aff);filter:brightness(1.3)}}
 @keyframes bootSweep{from{transform:translateY(-55%)}to{transform:translateY(55%)}}
 @media(prefers-reduced-motion:reduce){.boot-emblem:before,.boot-emblem:after,.boot-screen:before{animation:none!important}.boot-emblem{animation:none!important}}
+
+/* Hidden Twitch-chat takeover, triggered only by Hacker Mode EXIT. */
+.twitch-overlay{position:absolute;inset:0;z-index:80;display:none;flex-direction:column;overflow:hidden;background:linear-gradient(150deg,#160e26,#080914 75%);color:#eee;border-radius:inherit;font:13px/1.4 Segoe UI,Arial,sans-serif}
+.app.twitch-active .twitch-overlay{display:flex;animation:twitchEnter .35s ease-out}
+.twitch-overlay:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 4px,#ffffff08 5px 6px);opacity:.6}
+.twitch-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;background:#241638;border-bottom:1px solid #7543a5;z-index:1}
+.twitch-top strong{font-size:15px;color:#c68dff;letter-spacing:1px}.twitch-live{color:#fff;background:#c22b68;border-radius:5px;padding:3px 7px;font-size:10px;font-weight:800;animation:twitchPulse 1.2s ease-in-out infinite}
+.twitch-feed{position:relative;z-index:1;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:12px 17px}
+.twitch-msg{padding:5px 8px;background:#ffffff0b;border-left:2px solid #9152d3;border-radius:4px;overflow-wrap:anywhere;animation:twitchMessage .3s ease-out both}
+.twitch-msg b{margin-right:7px}.twitch-msg .emote{display:inline-block;color:#ffe09d;font-weight:900;text-shadow:0 0 7px #ffad3280;animation:twitchBounce .6s ease-in-out infinite alternate}
+.twitch-footer{z-index:1;padding:9px 15px;background:#241638;color:#bca8d6;font:11px Consolas,monospace;letter-spacing:.4px;border-top:1px solid #7543a5}
+.twitch-finale{position:absolute;inset:0;z-index:2;display:none;align-items:center;justify-content:center;text-align:center;padding:12px;background:#160c28e8;color:#fff;font:900 clamp(26px,6vw,52px) Consolas,monospace;text-shadow:0 0 25px #b866ff;animation:twitchEnter .3s ease-out}
+.app.twitch-finale-active .twitch-finale{display:flex}
+@keyframes twitchEnter{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+@keyframes twitchMessage{from{opacity:0;transform:translateX(15px)}to{opacity:1;transform:translateX(0)}}
+@keyframes twitchPulse{50%{opacity:.55}}@keyframes twitchBounce{to{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.twitch-overlay,.twitch-msg,.twitch-live,.twitch-msg .emote,.twitch-finale{animation:none!important}}
 </style><style>.profile-row[data-profile-select]{cursor:pointer}.profile-row[data-profile-select]:focus-visible{outline:2px solid #a77cda;outline-offset:2px}</style></head><body>
 <div class="app" id="app"><header class="bar"><button type="button" class="logo" id="secretLogo" aria-label="Hold logo for secret mode" title="Attachment Manager">Λ</button><div class="title">Attachment Manager <span style="color:#b39aca">(Extended)</span></div><span class="tag" style="margin-right:auto">UI PROTOTYPE · DEMO</span><span class="resize-controls" role="group" aria-label="Future HUD resizing controls"><button type="button" class="iconbtn resize-future" id="resizeSmaller" title="Decrease HUD size (coming later)" aria-label="Decrease HUD size (coming later)" disabled>−</button><button type="button" class="iconbtn resize-future" id="resizeLarger" title="Increase HUD size (coming later)" aria-label="Increase HUD size (coming later)" disabled>+</button></span><button type="button" class="iconbtn" id="refreshPage" aria-label="Refresh page" title="Refresh page">↻</button><button type="button" class="iconbtn" id="min" aria-label="Minimize (LSL control planned)" disabled>−</button></header>
-<div class="boot-screen" id="bootScreen" role="status" aria-label="Initializing Attachment Manager"><div class="boot-emblem">Λ</div><div class="boot-label" id="bootLabel">INITIALIZING...</div><div class="boot-track" aria-hidden="true"><span></span></div><div class="boot-caption">ATTACHMENT MANAGER // v0.47</div></div><div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button><button type="button" class="rlv-nav" data-tab="RLV Status">◉ &nbsp; RLV Status</button><button type="button" class="changelog-nav" data-tab="Changelog">▤ &nbsp; Changelog <span id="changeBadge" class="change-badge hidden">NEW</span></button><div id="amBridgeStatus" style="font-size:10px;padding:4px 10px;opacity:.8">Browser storage</div><div class="version-label" aria-label="HUD version">Extended HUD v0.47</div></nav>
+<div class="boot-screen" id="bootScreen" role="status" aria-label="Initializing Attachment Manager"><div class="boot-emblem">Λ</div><div class="boot-label" id="bootLabel">INITIALIZING...</div><div class="boot-track" aria-hidden="true"><span></span></div><div class="boot-caption">ATTACHMENT MANAGER // v0.47</div></div><div class="twitch-overlay" id="twitchOverlay" aria-hidden="true"><div class="twitch-top"><strong>AM CHAT // TAKEOVER</strong><span class="twitch-live">● LIVE</span></div><div class="twitch-feed" id="twitchFeed" aria-live="off"></div><div class="twitch-footer" id="twitchFooter">CHAT CONNECTED · DEFINITELY NOT A REAL STREAM</div><div class="twitch-finale" id="twitchFinale">OMEGALUL<br>YOU GOT CHATTED</div></div><div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button><button type="button" class="rlv-nav" data-tab="RLV Status">◉ &nbsp; RLV Status</button><button type="button" class="changelog-nav" data-tab="Changelog">▤ &nbsp; Changelog <span id="changeBadge" class="change-badge hidden">NEW</span></button><div id="amBridgeStatus" style="font-size:10px;padding:4px 10px;opacity:.8">Browser storage</div><div class="version-label" aria-label="HUD version">Extended HUD v0.47</div></nav>
 <main class="main"><h1 class="heading" id="heading">Attachments</h1><p class="hint" id="hint">Toggle demo slots and configure their appearance. No RLV commands are sent.</p>
 <section id="attachments"><div class="slots" id="slots"></div><div class="panel"><h3 id="editTitle">Configure Button 1</h3><div class="grid"><div><div class="field"><label for="slotName">Button name</label><input id="slotName" maxlength="28"></div><div class="field" style="margin-top:10px"><label for="folder">RLV folder (display only)</label><input id="folder" maxlength="90" placeholder="#RLV/AM/Slot1"></div></div><div><div class="field"><label for="symbol">Icon</label><select id="symbol" class="icon-native-select" aria-label="Icon"><option value="♜">♜ Accessories</option><option value="aura">Aura</option><option value="body">Body</option><option value="cloud">Cloud</option><option value="⚔">⚔ Combat</option><option value="controls">Controls</option><option value="eyes">Eyes</option><option value="★">★ Favorite</option><option value="feet">Feet</option><option value="⚙">⚙ Gear</option><option value="gem">Gem</option><option value="hair">Hair / Crown</option><option value="hands">Hands</option><option value="head">Head</option><option value="hud">HUD / Interface</option><option value="light">Light</option><option value="medical">Medical</option><option value="menu">Menu</option><option value="➤">➤ Motion</option><option value="♫">♫ Music</option><option value="pet">Pet</option><option value="power">Power</option><option value="shield">Shield</option><option value="✦">✦ Star</option><option value="wearable">Wearable</option><option value="wings">Wings</option></select><div class="icon-picker"><button type="button" id="iconPickerButton" class="icon-picker-button" aria-haspopup="listbox" aria-expanded="false"></button><div id="iconPickerList" class="icon-picker-list hidden" role="listbox" aria-label="Choose icon"></div></div></div><div class="checks"><label><input type="checkbox" id="toggle" checked> Toggle on click (demo)</label></div></div></div><div class="actions"><button type="button" class="iconbtn" id="reset">Reset slot</button><button type="button" class="primary" id="apply">Apply</button></div></div></section><section id="customize" class="panel hidden"><h3>Customize</h3>
 <details class="custom-group" id="customSound"><summary>♫ &nbsp; Sound</summary><div class="custom-group-content">
@@ -462,7 +479,7 @@ html.theme-bronze{--boot-accent:#bea078;--boot-track:#42382f;--boot-muted:#d9c5a
 <p class="setting-note setting-warning">Reset actions affect this browser's saved HUD data only. Export a backup first. Factory Reset also clears the changelog read marker.</p>
 </div></details>
 <details class="custom-group"><summary>UPDATES &amp; INFORMATION</summary><div class="custom-group-content">
-<div class="setting-line"><span>Installed HUD version</span><strong>v0.46</strong></div>
+<div class="setting-line"><span>Installed HUD version</span><strong>v0.47</strong></div>
 <div class="setting-line"><span>Latest published changelog entry</span><strong id="stLatest">Checking...</strong></div>
 <div class="setting-line"><label for="stUpdateChecks">Automatic changelog checks</label><input type="checkbox" id="stUpdateChecks"></div>
 <div class="setting-buttons"><button class="iconbtn" id="stCheckUpdates">Check for Updates</button><button class="iconbtn" id="stAbout">About Attachment Manager</button></div>
@@ -904,7 +921,46 @@ secretLogo.addEventListener('pointerdown',e=>{if(e.button!==0)return;cancelLogoH
 secretLogo.addEventListener('contextmenu',e=>e.preventDefault());
 secretLogo.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat&&!holdTimer){e.preventDefault();holdTimer=setTimeout(()=>{holdTimer=null;openHacker();},5000);}});
 secretLogo.addEventListener('keyup',cancelLogoHold);
-$('hackerClose').addEventListener('click',e=>{e.stopPropagation();cancelLogoHold();closeHacker();});
+  // Nested Easter egg: EXIT from Hacker Mode starts the fake chat takeover.
+  // All usernames and messages are fictional. No Twitch connection is made.
+  const twitchAudio=new Audio('sound4.mp3');twitchAudio.preload='auto';twitchAudio.volume=0.65;
+  let twitchRunning=false,twitchTimers=[];
+  const twitchLines=[
+    ['PotatoBot','monkaS'],['AM_System','Thank you for using the Shadow Console.'],
+    ['ChatEnjoyer','Clueless'],['PixelHamster','KEKW KEKW'],
+    ['AM_System','Why is there a chat in my HUD?'],['DefinitelyNotMod','OMEGALUL'],
+    ['PotatoBot','PEELING THE POTATO Pog'],['ChatEnjoyer','catJAM catJAM'],
+    ['AM_System','Please remain calm.'],['PixelHamster','COPIUM'],
+    ['DefinitelyNotMod','GIGACHAD'],['ChatEnjoyer','Sadge'],
+    ['PotatoBot','PepeLaugh'],['AM_System','Emergency shutdown initiated...'],
+    ['Everyone','OMEGALUL KEKW OMEGALUL']
+  ];
+  const twitchEmotes=/\b(OMEGALUL|KEKW|monkaS|catJAM|COPIUM|GIGACHAD|Sadge|PepeLaugh|Pog|Clueless)\b/g;
+  function stopTwitch(){
+    twitchTimers.forEach(clearTimeout);twitchTimers=[];twitchRunning=false;
+    twitchAudio.pause();twitchAudio.currentTime=0;
+    root.classList.remove('twitch-active','twitch-finale-active');
+    $('twitchOverlay').setAttribute('aria-hidden','true');
+  }
+  function startTwitch(){
+    if(twitchRunning)return;
+    twitchRunning=true;root.classList.add('twitch-active');
+    $('twitchOverlay').setAttribute('aria-hidden','false');
+    $('twitchFeed').replaceChildren();$('twitchFooter').textContent='CHAT CONNECTED · DEFINITELY NOT A REAL STREAM';
+    twitchAudio.currentTime=0;twitchAudio.play().catch(()=>{$('twitchFooter').textContent='Place sound4.mp3 beside index.html for audio';});
+    const colors=['#e9a2ff','#7fd8ff','#a6f7ae','#ffd78a','#ff9ba7'];
+    twitchLines.forEach(([name,text],i)=>twitchTimers.push(setTimeout(()=>{
+      if(!twitchRunning)return;
+      const row=document.createElement('div');row.className='twitch-msg';
+      const username=document.createElement('b');username.textContent=name+':';username.style.color=colors[i%colors.length];row.append(username);
+      const tokens=text.split(twitchEmotes);
+      tokens.forEach(part=>{if(!part)return;const span=document.createElement('span');span.textContent=part;if(/^(OMEGALUL|KEKW|monkaS|catJAM|COPIUM|GIGACHAD|Sadge|PepeLaugh|Pog|Clueless)$/.test(part))span.className='emote';row.append(span);});
+      const feed=$('twitchFeed');feed.append(row);while(feed.children.length>9)feed.firstElementChild.remove();
+    },i*720)));
+    twitchTimers.push(setTimeout(()=>{if(twitchRunning)root.classList.add('twitch-finale-active');},11600));
+    twitchTimers.push(setTimeout(stopTwitch,14500));
+  }
+  $('hackerClose').addEventListener('click',e=>{e.stopPropagation();cancelLogoHold();if(!hackerOpen)return;closeHacker();startTwitch();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hackerOpen)closeHacker();});
 
 // Five quick logo clicks within three seconds activate the glitch surprise.
