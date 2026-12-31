@@ -1121,23 +1121,7 @@ function renderSettings(){for(const [key,id] of Object.entries(settingFields)){c
 for(const [key,id] of Object.entries(settingFields))$(id).addEventListener('change',e=>{
  const el=e.target;let value=el.type==='checkbox'?el.checked:el.type==='number'?Number(el.value):el.value;
  if(key==='interval')value=Math.max(5,Math.min(300,value||6));if(key==='timeout')value=Math.max(2,Math.min(120,value||6));
- if(key==='root')value=String(value).trim()||'#RLV/AM';settingsPrefs[key]=value;if(key==='bootAnimation'&&!value)$('bootScreen').hidden=true;if(key==='remember'&&value){try{localStorage.setItem('amExtendedLastTab',$('nav').querySelector('[data-tab].active')?.dataset.tab||'Settings');}catch(e){}}saveSettings();  // Cloud UI diagnostics only. No API keys, challenges or credentials in public HTML.
-  function cloudBridgeCheck(){
-    const connected=!!new URLSearchParams(location.search).get('am_bridge');
-    const bridgeLabel=document.getElementById('amBridgeStatus');
-    const status=bridgeLabel?bridgeLabel.textContent.trim():'';
-    const display=document.getElementById('cloudBridgeState');
-    const detail=document.getElementById('cloudInfo');
-    if(!connected){display.textContent='Browser preview';detail.textContent='Open the HUD in Second Life to check its bridge. Cloud authentication remains disabled.';return;}
-    if(status==='HUD storage connected'||status==='Saved to HUD'){
-      display.textContent='Connected';detail.textContent='Local HUD bridge is responding. This does not verify cloud identity.';
-    }else{
-      display.textContent='Not confirmed';detail.textContent='Bridge status: '+(status||'unknown')+'. Cloud authentication remains disabled.';
-    }
-  }
-  document.getElementById('cloudCheckBridge').addEventListener('click',cloudBridgeCheck);
-  cloudBridgeCheck();
-renderSettings();
+ if(key==='root')value=String(value).trim()||'#RLV/AM';settingsPrefs[key]=value;if(key==='bootAnimation'&&!value)$('bootScreen').hidden=true;if(key==='remember'&&value){try{localStorage.setItem('amExtendedLastTab',$('nav').querySelector('[data-tab].active')?.dataset.tab||'Settings');}catch(e){}}saveSettings();renderSettings();
  if(key==='updateChecks')logSettings('Automatic changelog checks '+(value?'enabled':'disabled'));
 });
 $('stSaveNow').addEventListener('click',()=>{
@@ -1181,6 +1165,22 @@ $('stAbout').addEventListener('click',()=>window.alert('Attachment Manager Exten
 $('stUnread').addEventListener('click',()=>{clearStorage(['amExtendedChangelogReadV1']);updateChangeBadge();logSettings('Changelog marked unread');});
 $('stLogClear').addEventListener('click',()=>{connectionLog=[];$('stLog').textContent='No connection activity.';});
 $('stClearCache').addEventListener('click',async()=>{if(!window.confirm('Clear available browser caches and reload? Saved settings will be preserved.'))return;try{if('caches'in window){const names=await caches.keys();await Promise.all(names.map(name=>caches.delete(name)));}}catch(e){}window.location.reload();});
+  // Cloud UI diagnostics only. No API keys, challenges or credentials in public HTML.
+  function cloudBridgeCheck(){
+    const connected=!!new URLSearchParams(location.search).get('am_bridge');
+    const bridgeLabel=document.getElementById('amBridgeStatus');
+    const status=bridgeLabel?bridgeLabel.textContent.trim():'';
+    const display=document.getElementById('cloudBridgeState');
+    const detail=document.getElementById('cloudInfo');
+    if(!connected){display.textContent='Browser preview';detail.textContent='Open the HUD in Second Life to check its bridge. Cloud authentication remains disabled.';return;}
+    if(status==='HUD storage connected'||status==='Saved to HUD'){
+      display.textContent='Connected';detail.textContent='Local HUD bridge is responding. This does not verify cloud identity.';
+    }else{
+      display.textContent='Not confirmed';detail.textContent='Bridge status: '+(status||'unknown')+'. Cloud authentication remains disabled.';
+    }
+  }
+  document.getElementById('cloudCheckBridge').addEventListener('click',cloudBridgeCheck);
+  cloudBridgeCheck();
 renderSettings();
 $('stSaveStatus').textContent='Settings loaded. Changes save automatically.';
 let initialTab=settingsPrefs.startup==='RLV Connection'?'RLV Status':settingsPrefs.startup;
