@@ -994,8 +994,33 @@ $('stImportFile').addEventListener('change',async e=>{const file=e.target.files[
  for(const [k,v] of items)localStorage.setItem(k,v);window.location.reload();
  }catch(err){window.alert('Import failed: '+err.message);}finally{e.target.value='';}});
 $('stFactory').addEventListener('click',()=>{if(window.confirm('Factory reset ALL Extended HUD settings, slots, profiles and changelog read status? This cannot be undone.'))resetAndReload(backupKeys.concat(['amExtendedProfilesV1']));});
-function showRlvUnavailable(){const text='RLV connection unavailable. Check the viewer and bridge configuration.';$('stRlvState').textContent='NOT CONNECTED';$('stRlvDetail').textContent=text;logSettings(text);}
-$('stTestRlv').addEventListener('click',showRlvUnavailable);$('stRefreshRlv').addEventListener('click',showRlvUnavailable);
+// RLV status is read from the existing media bridge; the RLV LSL module performs the viewer query.
+  const rlvEndpoint=new URLSearchParams(location.search).get('am_bridge');
+  let rlvBusy=false;
+  async function checkRlvConnection(){
+    if(rlvBusy)return;
+    if(!rlvEndpoint){$('stRlvState').textContent='UNAVAILABLE';$('stRlvDetail').textContent='Open the HUD in Second Life to test RLVa.';return;}
+    rlvBusy=true;
+    $('stRlvState').textContent='CHECKING';$('stRlvDetail').textContent='Waiting for Firestorm / Aurora viewer response...';
+    try{
+      const url=new URL(rlvEndpoint);url.searchParams.set('op','rlv_check');url.searchParams.set('_',Date.now());
+      const response=await fetch(url.toString(),{cache:'no-store'});
+      if(!response.ok)throw Error('Bridge HTTP '+response.status);
+      const data=await response.json();
+      if(data.state==='connected'){
+        $('stRlvState').textContent='CONNECTED';
+        $('stRlvDetail').textContent='RLV API '+String(data.version||'unknown')+' · Viewer response confirmed.';
+      }else{
+        $('stRlvState').textContent='NOT CONNECTED';
+        $('stRlvDetail').textContent='No RLVa reply. Check viewer settings and retry.';
+      }
+      logSettings('RLV connection: '+data.state);
+    }catch(err){$('stRlvState').textContent='UNAVAILABLE';$('stRlvDetail').textContent='Connection test failed: '+err.message;logSettings('RLV check error: '+err.message);}
+    finally{rlvBusy=false;}
+  }
+  $('stTestRlv').addEventListener('click',checkRlvConnection);
+  $('stRefreshRlv').addEventListener('click',checkRlvConnection);
+  if(settingsPrefs.autoRlv)setTimeout(checkRlvConnection,1400);$('stRefreshRlv').addEventListener('click',showRlvUnavailable);
 $('stCheckUpdates').addEventListener('click',async()=>{await loadChangelog();$('stLatest').textContent=latestChangeId?String(changeEntries[0].version):'No published entries';logSettings('Checked changelog');});
 $('stAbout').addEventListener('click',()=>window.alert('Attachment Manager Extended HUD\nSecond Life attachment and profile management interface.'));
 $('stUnread').addEventListener('click',()=>{clearStorage(['amExtendedChangelogReadV1']);updateChangeBadge();logSettings('Changelog marked unread');});
