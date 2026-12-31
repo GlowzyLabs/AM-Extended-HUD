@@ -754,7 +754,7 @@ async function testSlotOne(){
  const folder=String(slots[0].folder||'').trim();
  if(!/^#RLV\/AM\/[a-zA-Z0-9 _().+\-]+$/.test(folder)){$('message').textContent='Slot 1 folder must be directly under #RLV/AM.';return;}
  const action=(slotOneStatus==='worn'||slotOneStatus==='partial')?'detach':'attach';
- if(action==='detach'&&!window.confirm('Request detachment of items in '+folder+'?'))return;
+ // Do not use window.confirm in Second Life media: it may block the request.
  slotOneBusy=true;$('message').textContent='Sending Slot 1 '+action+' request...';
  try{
   const url=new URL(bridge);url.searchParams.set('op','rlv_slot');url.searchParams.set('action',action);url.searchParams.set('path',folder);
