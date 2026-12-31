@@ -1166,21 +1166,41 @@ $('stUnread').addEventListener('click',()=>{clearStorage(['amExtendedChangelogRe
 $('stLogClear').addEventListener('click',()=>{connectionLog=[];$('stLog').textContent='No connection activity.';});
 $('stClearCache').addEventListener('click',async()=>{if(!window.confirm('Clear available browser caches and reload? Saved settings will be preserved.'))return;try{if('caches'in window){const names=await caches.keys();await Promise.all(names.map(name=>caches.delete(name)));}}catch(e){}window.location.reload();});
   // Cloud UI diagnostics only. No API keys, challenges or credentials in public HTML.
-  function cloudBridgeCheck(){
-    const connected=!!new URLSearchParams(location.search).get('am_bridge');
-    const bridgeLabel=document.getElementById('amBridgeStatus');
-    const status=bridgeLabel?bridgeLabel.textContent.trim():'';
+  async function cloudBridgeCheck(){
     const display=document.getElementById('cloudBridgeState');
     const detail=document.getElementById('cloudInfo');
-    if(!connected){display.textContent='Browser preview';detail.textContent='Open the HUD in Second Life to check its bridge. Cloud authentication remains disabled.';return;}
-    if(status==='HUD storage connected'||status==='Saved to HUD'){
-      display.textContent='Connected';detail.textContent='Local HUD bridge is responding. This does not verify cloud identity.';
-    }else{
-      display.textContent='Not confirmed';detail.textContent='Bridge status: '+(status||'unknown')+'. Cloud authentication remains disabled.';
+    const button=document.getElementById('cloudCheckBridge');
+    const bridge=new URLSearchParams(location.search).get('am_bridge');
+    if(!bridge){
+      display.textContent='Browser preview';
+      detail.textContent='This test requires the Second Life HUD bridge. Cloud authentication remains disabled.';
+      return;
+    }
+    button.disabled=true;
+    display.textContent='Checking Supabase...';
+    detail.textContent='Requesting a read-only cloud ping through the LSL bridge.';
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),18000);
+    try{
+      const url=new URL(bridge);
+      url.searchParams.set('op','cloud_ping');
+      const response=await fetch(url.toString(),{cache:'no-store',signal:controller.signal});
+      const data=await response.json();
+      if(!response.ok||data.status!=='online')throw Error('Cloud ping HTTP '+response.status);
+      display.textContent='Supabase online';
+      detail.textContent='LSL bridge reached Supabase successfully. Identity verification and cloud sync remain disabled.';
+    }catch(err){
+      display.textContent='Cloud check failed';
+      detail.textContent=err.name==='AbortError'?'Cloud ping timed out. Please retry.':('Could not reach Supabase: '+err.message);
+    }finally{
+      clearTimeout(timeout);
+      button.disabled=false;
     }
   }
   document.getElementById('cloudCheckBridge').addEventListener('click',cloudBridgeCheck);
-  cloudBridgeCheck();
+  const cloudInitialBridge=new URLSearchParams(location.search).get('am_bridge');
+  document.getElementById('cloudBridgeState').textContent=cloudInitialBridge?'Ready to test':'Browser preview';
+  document.getElementById('cloudInfo').textContent=cloudInitialBridge?'Click Check HUD Bridge to test Supabase.':'Open this HUD in Second Life to run the cloud test.';
 renderSettings();
 $('stSaveStatus').textContent='Settings loaded. Changes save automatically.';
 let initialTab=settingsPrefs.startup==='RLV Connection'?'RLV Status':settingsPrefs.startup;
