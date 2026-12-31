@@ -747,9 +747,37 @@ root.addEventListener('click',e=>{
  if(toggle){if(settingsPrefs.preventDouble&&Date.now()-lastSlotClick<450)return;lastSlotClick=Date.now();const i=Number(toggle.dataset.toggleSlot);testSlot(i);}
 });
 const slotBusy=Array(8).fill(false);
-const slotStatusBusy=Array(8).fill(false);
 const slotPathValid=/^#RLV\/AM\/[a-zA-Z0-9 _().+\-]+$/;
 let scanBusy=false;
+let scanAgain=false;
+let scanTimer=null;
+async function refreshAllSlots(){
+ if(scanBusy){scanAgain=true;return;}
+ const bridge=new URLSearchParams(location.search).get('am_bridge');if(!bridge)return;
+ scanBusy=true;
+ try{
+  const url=new URL(bridge);url.searchParams.set('op','rlv_all_status');
+  const response=await fetch(url.toString(),{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);
+  const data=await response.json();const folders=typeof data.folders==='string'?JSON.parse(data.folders):data.folders;if(!folders||typeof folders!=='object'||Array.isArray(folders))throw Error(data.error||'No folder data');
+  for(let i=0;i<8;i++){
+   if(slotBusy[i])continue;
+   const folder=String(slots[i].folder||'').trim();
+   if(!slotPathValid.test(folder)){slotStatuses[i]='unknown';continue;}
+   const name=folder.slice('#RLV/AM/'.length).toLowerCase();
+   const matched=Object.keys(folders).find(k=>k.toLowerCase()===name);
+   slotStatuses[i]=matched?(folders[matched]||'unknown'):'missing';
+  }
+  draw();
+ }catch(e){console.warn('RLV status refresh failed:',e.message);/* retain last verified states */}
+ finally{
+  scanBusy=false;
+  if(scanAgain){scanAgain=false;setTimeout(refreshAllSlots,250);}
+ }
+}
+function requestFastRefresh(){
+ if(scanTimer!==null)clearTimeout(scanTimer);
+ scanTimer=setTimeout(()=>{scanTimer=null;refreshAllSlots();},1200);
+}
 async function testSlot(i){
  if(!Number.isInteger(i)||i<0||i>=8||slotBusy[i])return;
  const bridge=new URLSearchParams(location.search).get('am_bridge');
@@ -761,48 +789,16 @@ async function testSlot(i){
  $('message').textContent='Sending Slot '+(i+1)+' '+action+' request...';
  try{
   const url=new URL(bridge);url.searchParams.set('op','rlv_slot');url.searchParams.set('action',action);url.searchParams.set('path',folder);
-  const response=await fetch(url.toString(),{cache:'no-store'});
-  if(!response.ok)throw Error('HTTP '+response.status);
-  const data=await response.json();if(data.status!=='sent')throw Error(data.message||'Request rejected');
-  slotStatuses[i]='unknown';draw();
-  $('message').textContent='Slot '+(i+1)+' '+action+' command sent. Awaiting viewer status.';
- }catch(err){$('message').textContent='Slot '+(i+1)+' failed: '+err.message;}
- finally{slotBusy[i]=false;setTimeout(()=>refreshSlot(i),1600);}
-}
-async function refreshSlot(i){
- if(scanBusy||slotStatusBusy[i]||slotBusy[i])return;
- const bridge=new URLSearchParams(location.search).get('am_bridge');if(!bridge)return;
- const folder=String(slots[i].folder||'').trim();
- if(!slotPathValid.test(folder)){slotStatuses[i]='unknown';draw();return;}
- slotStatusBusy[i]=true;
- try{
-  const url=new URL(bridge);url.searchParams.set('op','rlv_slot_status');url.searchParams.set('path',folder);
   const response=await fetch(url.toString(),{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);
-  const data=await response.json();slotStatuses[i]=['worn','off','partial','missing'].includes(data.state)?data.state:'unknown';draw();
- }catch(e){slotStatuses[i]='unknown';draw();}
- finally{slotStatusBusy[i]=false;}
+  const data=await response.json();if(data.status!=='sent')throw Error(data.message||'Request rejected');
+  $('message').textContent='Slot '+(i+1)+' '+action+' command sent. Checking actual worn state...';
+  requestFastRefresh();setTimeout(refreshAllSlots,3200);setTimeout(refreshAllSlots,5700);
+ }catch(err){$('message').textContent='Slot '+(i+1)+' failed: '+err.message;}
+ finally{slotBusy[i]=false;}
 }
-async function refreshAllSlots(){
- if(scanBusy)return;
- scanBusy=true;
- const bridge=new URLSearchParams(location.search).get('am_bridge');
- if(!bridge){scanBusy=false;return;}
- for(let i=0;i<8;i++){
-  if(slotBusy[i])continue;
-  const folder=String(slots[i].folder||'').trim();
-  if(!slotPathValid.test(folder)){slotStatuses[i]='unknown';draw();continue;}
-  try{
-   const url=new URL(bridge);url.searchParams.set('op','rlv_slot_status');url.searchParams.set('path',folder);
-   const response=await fetch(url.toString(),{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);
-   const data=await response.json();slotStatuses[i]=['worn','off','partial','missing'].includes(data.state)?data.state:'unknown';
-  }catch(e){slotStatuses[i]='unknown';}
-  draw();
- }
- scanBusy=false;
-}
-setTimeout(refreshAllSlots,1800);
-setInterval(()=>{if(!document.hidden)refreshAllSlots();},45000);
-$('apply').addEventListener('click',()=>{let s=slots[selected];s.name=$('slotName').value.trim()||'Slot '+(selected+1);s.folder=$('folder').value.trim();s.icon=$('symbol').value;s.toggle=$('toggle').checked;saveSlots();slotStatuses[selected]='unknown';draw();setTimeout(refreshAllSlots,500);$('message').textContent='Slot '+(selected+1)+' updated in this session.';});$('reset').addEventListener('click',()=>{let i=selected;slots[i]={name:defaults[i],icon:icons[i],folder:'#RLV/AM/Slot'+(i+1),on:false,toggle:true};saveSlots();slotStatuses[i]='unknown';draw();edit(i);setTimeout(refreshAllSlots,500);});function openTab(tab){
+setTimeout(refreshAllSlots,1500);
+setInterval(()=>{if(!document.hidden)refreshAllSlots();},8000);
+$('apply').addEventListener('click',()=>{let s=slots[selected];s.name=$('slotName').value.trim()||'Slot '+(selected+1);s.folder=$('folder').value.trim();s.icon=$('symbol').value;s.toggle=$('toggle').checked;saveSlots();slotStatuses[selected]='unknown';draw();requestFastRefresh();$('message').textContent='Slot '+(selected+1)+' updated in this session.';});$('reset').addEventListener('click',()=>{let i=selected;slots[i]={name:defaults[i],icon:icons[i],folder:'#RLV/AM/Slot'+(i+1),on:false,toggle:true};saveSlots();slotStatuses[i]='unknown';draw();edit(i);requestFastRefresh();});function openTab(tab){
  let b=Array.from($('nav').querySelectorAll('[data-tab]')).find(x=>x.dataset.tab===tab);if(!b)return;
  root.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
  $('heading').textContent=tab;
