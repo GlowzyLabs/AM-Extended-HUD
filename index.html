@@ -507,6 +507,8 @@ html.theme-bronze{--boot-accent:#bea078;--boot-track:#42382f;--boot-muted:#d9c5a
 <details class="custom-group"><summary>ADVANCED</summary><div class="custom-group-content">
 <div class="setting-line"><label for="stDebug">Debug mode</label><input type="checkbox" id="stDebug"></div>
 <div class="setting-line"><label for="stPerformance">Performance mode (reduce animations)</label><input type="checkbox" id="stPerformance"></div>
+<div class="setting-line"><label for="stBootAnimation">Enable startup animation</label><input type="checkbox" id="stBootAnimation"></div>
+<p class="setting-note setting-warning">Disabling the startup animation is not recommended. It gives the HUD time to restore your saved preferences and load its interface.</p>
 <div class="setting-buttons"><button class="iconbtn" id="stClearCache">Clear Local Cache / Reload</button><button class="iconbtn" id="stUnread">Reset Changelog Read Status</button></div>
 <div class="setting-buttons"><button class="iconbtn" id="stLogClear">Clear Connection Log</button></div>
 <pre id="stLog" class="setting-note" style="white-space:pre-wrap;max-height:120px;overflow:auto;margin:0">No connection activity.</pre>
@@ -526,8 +528,15 @@ html.theme-bronze{--boot-accent:#bea078;--boot-track:#42382f;--boot-muted:#d9c5a
   try { const t=localStorage.getItem('amExtendedTheme');if(['crimson','midnight','forest','ocean','bronze'].includes(t))document.documentElement.classList.add('theme-'+t); } catch(e) {}
   // Animated startup sequence is decorative, not an actual RLV connection test.
   const bootPhases=[['INITIALIZING...',0],['LOADING INTERFACE...',1700],['PEELING THE POTATO...',3400],['FEEDING THE PIXEL HAMSTERS...',5100],['BRIBING THE LOADING BAR...',6800],['RESTORING PREFERENCES...',8500],['READY TO LAUNCH',10200]];
-  bootPhases.forEach(([text,delay])=>setTimeout(()=>{const label=document.getElementById('bootLabel');if(label)label.textContent=text;},delay));
-  setTimeout(()=>{const boot=document.getElementById('bootScreen');if(boot)boot.hidden=true;},12500);
+  // Respect the last locally saved preference immediately, before the storage bridge restores.
+  let bootEnabledOnLoad=true;
+  try {const saved=JSON.parse(localStorage.getItem('amExtendedSettingsV1')||'null');
+       if(saved && saved.bootAnimation===false)bootEnabledOnLoad=false;} catch(e) {}
+  if(!bootEnabledOnLoad){document.getElementById('bootScreen').hidden=true;}
+  else {
+    bootPhases.forEach(([text,delay])=>setTimeout(()=>{const label=document.getElementById('bootLabel');if(label && !document.getElementById('bootScreen').hidden)label.textContent=text;},delay));
+    setTimeout(()=>{const boot=document.getElementById('bootScreen');if(boot)boot.hidden=true;},12500);
+  }
   /* v0.46: chunked, two-bank persistent bridge. No large HTTP bodies. */
   window.amHudReady=new Promise(resolve=>{
     const endpoint=new URLSearchParams(location.search).get('am_bridge');
@@ -921,10 +930,12 @@ $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(
   $('contactRefresh').addEventListener('click',loadContacts);
 // Settings storage and behavior. Future RLV options are saved but not falsely reported as connected.
 const SETTINGS_KEY='amExtendedSettingsV1';
-const defaultSettings={startup:'Attachments',remember:false,confirm:true,notices:true,detach:true,autoStatus:true,interval:6,timeout:6,preventDouble:true,autoRlv:true,root:'#RLV/AM',validate:true,updateChecks:true,debug:false,performance:false};
+const defaultSettings={startup:'Attachments',remember:false,confirm:true,notices:true,detach:true,autoStatus:true,interval:6,timeout:6,preventDouble:true,autoRlv:true,root:'#RLV/AM',validate:true,updateChecks:true,debug:false,performance:false,bootAnimation:true};
 let settingsPrefs={...defaultSettings};let lastSlotClick=0;let connectionLog=[];
 try{const saved=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'null');if(saved&&typeof saved==='object')for(const key of Object.keys(defaultSettings)){if(typeof saved[key]===typeof defaultSettings[key])settingsPrefs[key]=saved[key];}}catch(e){}
-const settingFields={startup:'stStartup',remember:'stRemember',confirm:'stConfirm',notices:'stNotices',detach:'stDetach',autoStatus:'stAutoStatus',interval:'stInterval',timeout:'stTimeout',preventDouble:'stDouble',autoRlv:'stAutoRlv',root:'stRoot',validate:'stValidate',updateChecks:'stUpdateChecks',debug:'stDebug',performance:'stPerformance'};
+  // The bridge may restore settings after the initial HTML has already displayed.
+  if(settingsPrefs.bootAnimation===false)$('bootScreen').hidden=true;
+  const settingFields={startup:'stStartup',remember:'stRemember',confirm:'stConfirm',notices:'stNotices',detach:'stDetach',autoStatus:'stAutoStatus',interval:'stInterval',timeout:'stTimeout',preventDouble:'stDouble',autoRlv:'stAutoRlv',root:'stRoot',validate:'stValidate',updateChecks:'stUpdateChecks',debug:'stDebug',performance:'stPerformance',bootAnimation:'stBootAnimation'};
 function logSettings(message){connectionLog.push(new Date().toLocaleTimeString()+' '+message);connectionLog=connectionLog.slice(-25);$('stLog').textContent=connectionLog.join('\n');if(settingsPrefs.debug)console.info('[AM]',message);}
 function saveSettings(){
  let success=false;
@@ -934,6 +945,7 @@ function saveSettings(){
   success=localStorage.getItem(SETTINGS_KEY)===serialized;
  }catch(err){console.warn('Settings storage unavailable',err);}
  document.documentElement.classList.toggle('performance-mode',settingsPrefs.performance);
+   if(!settingsPrefs.bootAnimation)$('bootScreen').hidden=true;
  $('message').style.visibility=settingsPrefs.notices?'visible':'hidden';
  $('stSaveStatus').textContent=success?'Saved locally.':'Could not save: browser storage unavailable.';
  return success;
@@ -942,7 +954,7 @@ function renderSettings(){for(const [key,id] of Object.entries(settingFields)){c
 for(const [key,id] of Object.entries(settingFields))$(id).addEventListener('change',e=>{
  const el=e.target;let value=el.type==='checkbox'?el.checked:el.type==='number'?Number(el.value):el.value;
  if(key==='interval')value=Math.max(5,Math.min(300,value||6));if(key==='timeout')value=Math.max(2,Math.min(120,value||6));
- if(key==='root')value=String(value).trim()||'#RLV/AM';settingsPrefs[key]=value;if(key==='remember'&&value){try{localStorage.setItem('amExtendedLastTab',$('nav').querySelector('[data-tab].active')?.dataset.tab||'Settings');}catch(e){}}saveSettings();renderSettings();
+ if(key==='root')value=String(value).trim()||'#RLV/AM';settingsPrefs[key]=value;if(key==='bootAnimation'&&!value)$('bootScreen').hidden=true;if(key==='remember'&&value){try{localStorage.setItem('amExtendedLastTab',$('nav').querySelector('[data-tab].active')?.dataset.tab||'Settings');}catch(e){}}saveSettings();renderSettings();
  if(key==='updateChecks')logSettings('Automatic changelog checks '+(value?'enabled':'disabled'));
 });
 $('stSaveNow').addEventListener('click',()=>{
