@@ -536,7 +536,7 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
 <div class="cloud-stat"><div class="cloud-label">Cloud sync</div><div class="cloud-value">Disabled</div></div>
 </div>
 <p class="cloud-warn">Cloud verification is in development. The existing HUD storage continues to work normally. No settings are uploaded, and a challenge code alone does not prove avatar ownership.</p>
-<div class="cloud-actions"><button type="button" class="iconbtn" id="cloudCheckBridge">Check HUD Bridge</button><button type="button" class="primary" id="cloudVerify" disabled title="Available after secure avatar verification is implemented">Verify Identity (Coming Soon)</button></div>
+<div class="cloud-actions"><button type="button" class="iconbtn" id="cloudCheckBridge">Check HUD Bridge</button><button type="button" class="iconbtn" id="cloudChallenge">Generate Test Challenge</button><button type="button" class="primary" id="cloudVerify" disabled title="Available after secure avatar verification is implemented">Verify Identity (Coming Soon)</button></div>
 <p class="setting-note" id="cloudInfo" role="status" aria-live="polite">No cloud connection has been attempted.</p>
 </div></details>
 
@@ -1198,6 +1198,27 @@ $('stClearCache').addEventListener('click',async()=>{if(!window.confirm('Clear a
     }
   }
   document.getElementById('cloudCheckBridge').addEventListener('click',cloudBridgeCheck);
+  let cloudChallengeCooldown=0;
+  document.getElementById('cloudChallenge').addEventListener('click',async()=>{
+    const bridge=new URLSearchParams(location.search).get('am_bridge');
+    const info=document.getElementById('cloudInfo');
+    const button=document.getElementById('cloudChallenge');
+    if(!bridge){info.textContent='Test challenges require the in-world HUD bridge.';return;}
+    if(Date.now()<cloudChallengeCooldown){info.textContent='Please wait before requesting another test challenge.';return;}
+    button.disabled=true;
+    info.textContent='Requesting a temporary test challenge...';
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),18000);
+    try{
+      const url=new URL(bridge);url.searchParams.set('op','cloud_challenge');
+      const response=await fetch(url.toString(),{cache:'no-store',signal:controller.signal});
+      const data=await response.json();
+      if(!response.ok||data.success!==true||!data.challenge_id)throw Error(data.error||'HTTP '+response.status);
+      cloudChallengeCooldown=Date.now()+60000;
+      info.textContent='Test challenge created ('+String(data.challenge_id).slice(0,8)+'...). Expires in 60 seconds. Identity is NOT verified.';
+    }catch(err){info.textContent=err.name==='AbortError'?'Challenge request timed out.':'Challenge request failed: '+err.message;}
+    finally{clearTimeout(timeout);button.disabled=false;}
+  });
   const cloudInitialBridge=new URLSearchParams(location.search).get('am_bridge');
   document.getElementById('cloudBridgeState').textContent=cloudInitialBridge?'Ready to test':'Browser preview';
   document.getElementById('cloudInfo').textContent=cloudInitialBridge?'Click Check HUD Bridge to test Supabase.':'Open this HUD in Second Life to run the cloud test.';
