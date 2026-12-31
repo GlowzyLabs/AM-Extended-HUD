@@ -83,6 +83,14 @@
         "Added Functionality for all 8 Attachment Slots",
         "Improved Attachment Status detection"
       ]
+    },
+    {
+      "version": "0.6.1",
+      "date": "2026-12-31",
+      "title": "Testing update",
+      "changes": [
+        "Update for testing"
+      ]
     }
   ]
 }
