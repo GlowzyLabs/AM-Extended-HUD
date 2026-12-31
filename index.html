@@ -633,6 +633,8 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
         // Allow controls to render in read-only recovery mode. Local storage writes
         // and bridge saves remain blocked until a verified restore succeeds.
         if(!fallbackStarted){fallbackStarted=true;resolve();}
+        // After repeated failures, reload to pick up the new URL installed by LSL.
+        if(restoreAttempt%4===0){setTimeout(()=>location.reload(),1000);return;}
         // Retry continuously; reload after recovery to apply restored settings.
         setTimeout(restoreSafely,Math.min(30000,2000*Math.max(1,restoreAttempt)));
       }
