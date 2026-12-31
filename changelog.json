@@ -91,6 +91,14 @@
       "changes": [
         "Update for testing"
       ]
+    },
+    {
+      "version": "0.6.2",
+      "date": "2026-12-31",
+      "title": "Testing update",
+      "changes": [
+        "Adjusted the Changelogs notification behaviour"
+      ]
     }
   ]
 }
