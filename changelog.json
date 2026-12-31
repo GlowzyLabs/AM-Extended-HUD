@@ -73,6 +73,16 @@
         "Fixed Initializing Logic on Startup",
         "Removed ALL Demo and Prototype Brandings from the HUD to get it into an actual Working State"
       ]
+    },
+    {
+      "version": "0.6",
+      "date": "2026-12-31",
+      "title": "Whats New",
+      "changes": [
+        "Added RLV Bridge",
+        "Added Functionality for all 8 Attachment Slots",
+        "Improved Attachment Status detection"
+      ]
     }
   ]
 }
