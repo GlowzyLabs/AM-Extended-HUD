@@ -517,7 +517,7 @@ html.theme-bronze{--boot-accent:#bea078;--boot-track:#42382f;--boot-muted:#d9c5a
 <pre id="stLog" class="setting-note" style="white-space:pre-wrap;max-height:120px;overflow:auto;margin:0">No connection activity.</pre>
 <p class="setting-note">Debug log shows interface diagnostics and connection messages.</p>
 </div></details>
-</section><section id="rlvConnection" class="hidden" style="flex:1;min-height:0;overflow-y:auto;padding:0 4px 12px 0"><details class="custom-group" open><summary>RLV CONNECTION</summary><div class="custom-group-content">
+</section><section id="rlvConnection" data-slot1-test="true" class="hidden" style="flex:1;min-height:0;overflow-y:auto;padding:0 4px 12px 0"><details class="custom-group" open><summary>RLV CONNECTION</summary><div class="custom-group-content">
 <div class="setting-line"><span>Connection status</span><span class="setting-state" id="stRlvState">NOT CONNECTED</span></div>
 <div class="setting-line"><label for="stAutoRlv">Auto-detect RLV</label><input type="checkbox" id="stAutoRlv"></div>
 <div class="setting-line"><label for="stRoot">Default root folder</label><input type="text" id="stRoot" maxlength="100" placeholder="#RLV/AM"></div>
@@ -738,8 +738,29 @@ root.addEventListener('click',e=>{
  const config=e.target.closest('[data-config-slot]');
  if(config){edit(Number(config.dataset.configSlot));return;}
  const toggle=e.target.closest('[data-toggle-slot]');
- if(toggle){if(settingsPrefs.preventDouble&&Date.now()-lastSlotClick<450)return;lastSlotClick=Date.now();const i=Number(toggle.dataset.toggleSlot);if(slots[i].toggle){slots[i].on=!slots[i].on;saveSlots();draw();$('message').textContent='Slot '+(i+1)+' status updated.';}else{$('message').textContent='Toggle disabled for slot '+(i+1)+'.';}}
+ if(toggle){if(settingsPrefs.preventDouble&&Date.now()-lastSlotClick<450)return;lastSlotClick=Date.now();const i=Number(toggle.dataset.toggleSlot);if(i===0){testSlotOne();return;}$('message').textContent='Only Slot 1 is wired to RLV for this test.';}
 });
+let slotOneBusy=false;
+async function testSlotOne(){
+ if(slotOneBusy)return;
+ const bridge=new URLSearchParams(location.search).get('am_bridge');
+ if(!bridge){$('message').textContent='Open the HUD in Second Life to control attachments.';return;}
+ const folder=String(slots[0].folder||'').trim();
+ if(!/^#RLV\/AM\/[a-zA-Z0-9 _().+\-]+$/.test(folder)){$('message').textContent='Slot 1 folder must be directly under #RLV/AM.';return;}
+ const action=slots[0].on?'detach':'attach';
+ if(action==='detach'&&!window.confirm('Request detachment of items in '+folder+'?'))return;
+ slotOneBusy=true;$('message').textContent='Sending Slot 1 '+action+' request...';
+ try{
+  const url=new URL(bridge);url.searchParams.set('op','rlv_slot');url.searchParams.set('action',action);url.searchParams.set('path',folder);
+  const response=await fetch(url.toString(),{cache:'no-store'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const data=await response.json();
+  if(data.status!=='sent')throw Error(data.message||'Request rejected');
+  slots[0].on=(action==='attach');saveSlots();draw();
+  $('message').textContent='Slot 1 '+action+' command sent. Worn state is not yet verified.';
+ }catch(err){$('message').textContent='Slot 1 failed: '+err.message;}
+ finally{slotOneBusy=false;}
+}
 $('apply').addEventListener('click',()=>{let s=slots[selected];s.name=$('slotName').value.trim()||'Slot '+(selected+1);s.folder=$('folder').value.trim();s.icon=$('symbol').value;s.toggle=$('toggle').checked;saveSlots();draw();$('message').textContent='Slot '+(selected+1)+' updated in this session.';});$('reset').addEventListener('click',()=>{let i=selected;slots[i]={name:defaults[i],icon:icons[i],folder:'#RLV/AM/Slot'+(i+1),on:false,toggle:true};saveSlots();draw();edit(i);});function openTab(tab){
  let b=Array.from($('nav').querySelectorAll('[data-tab]')).find(x=>x.dataset.tab===tab);if(!b)return;
  root.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
@@ -994,33 +1015,8 @@ $('stImportFile').addEventListener('change',async e=>{const file=e.target.files[
  for(const [k,v] of items)localStorage.setItem(k,v);window.location.reload();
  }catch(err){window.alert('Import failed: '+err.message);}finally{e.target.value='';}});
 $('stFactory').addEventListener('click',()=>{if(window.confirm('Factory reset ALL Extended HUD settings, slots, profiles and changelog read status? This cannot be undone.'))resetAndReload(backupKeys.concat(['amExtendedProfilesV1']));});
-// RLV status is read from the existing media bridge; the RLV LSL module performs the viewer query.
-  const rlvEndpoint=new URLSearchParams(location.search).get('am_bridge');
-  let rlvBusy=false;
-  async function checkRlvConnection(){
-    if(rlvBusy)return;
-    if(!rlvEndpoint){$('stRlvState').textContent='UNAVAILABLE';$('stRlvDetail').textContent='Open the HUD in Second Life to test RLVa.';return;}
-    rlvBusy=true;
-    $('stRlvState').textContent='CHECKING';$('stRlvDetail').textContent='Waiting for Firestorm / Aurora viewer response...';
-    try{
-      const url=new URL(rlvEndpoint);url.searchParams.set('op','rlv_check');url.searchParams.set('_',Date.now());
-      const response=await fetch(url.toString(),{cache:'no-store'});
-      if(!response.ok)throw Error('Bridge HTTP '+response.status);
-      const data=await response.json();
-      if(data.state==='connected'){
-        $('stRlvState').textContent='CONNECTED';
-        $('stRlvDetail').textContent='RLV API '+String(data.version||'unknown')+' · Viewer response confirmed.';
-      }else{
-        $('stRlvState').textContent='NOT CONNECTED';
-        $('stRlvDetail').textContent='No RLVa reply. Check viewer settings and retry.';
-      }
-      logSettings('RLV connection: '+data.state);
-    }catch(err){$('stRlvState').textContent='UNAVAILABLE';$('stRlvDetail').textContent='Connection test failed: '+err.message;logSettings('RLV check error: '+err.message);}
-    finally{rlvBusy=false;}
-  }
-  $('stTestRlv').addEventListener('click',checkRlvConnection);
-  $('stRefreshRlv').addEventListener('click',checkRlvConnection);
-  if(settingsPrefs.autoRlv)setTimeout(checkRlvConnection,1400);$('stRefreshRlv').addEventListener('click',showRlvUnavailable);
+function showRlvUnavailable(){const text='RLV connection unavailable. Check the viewer and bridge configuration.';$('stRlvState').textContent='NOT CONNECTED';$('stRlvDetail').textContent=text;logSettings(text);}
+$('stTestRlv').addEventListener('click',showRlvUnavailable);$('stRefreshRlv').addEventListener('click',showRlvUnavailable);
 $('stCheckUpdates').addEventListener('click',async()=>{await loadChangelog();$('stLatest').textContent=latestChangeId?String(changeEntries[0].version):'No published entries';logSettings('Checked changelog');});
 $('stAbout').addEventListener('click',()=>window.alert('Attachment Manager Extended HUD\nSecond Life attachment and profile management interface.'));
 $('stUnread').addEventListener('click',()=>{clearStorage(['amExtendedChangelogReadV1']);updateChangeBadge();logSettings('Changelog marked unread');});
@@ -1193,4 +1189,11 @@ secretLogo.addEventListener('click',()=>{
 glitchAudio.addEventListener('ended',stopGlitch);
 
 draw();edit(0);renderProfiles();});
-</script></body></html>
+</script><script>
+async function amCheckRLV(){
+ const base=new URLSearchParams(location.search).get('am_bridge');if(!base)return;
+ try{const u=new URL(base);u.searchParams.set('op','rlv_check');const r=await fetch(u,{cache:'no-store'});if(!r.ok)return;const d=await r.json();
+ const label=document.getElementById('stRlvState');if(label)label.textContent=(d.state||'disconnected').toUpperCase();const detail=document.getElementById('stRlvDetail');if(detail)detail.textContent='RLV API '+(d.version||'unknown')+' (viewer response)';
+ }catch(e){}
+}
+document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefreshRlv'))setTimeout(amCheckRLV,300);});setTimeout(amCheckRLV,3000);</script></body></html>
