@@ -64,6 +64,15 @@
         "Added notifications for unread updates.",
         "Added automatic changelog refreshing."
       ]
+    },
+    {
+      "version": "0.50",
+      "date": "2026-12-31",
+      "title": "Whats New",
+      "changes": [
+        "Fixed Initializing Logic on Startup",
+        "Removed ALL Demo and Prototype Brandings from the HUD to get it into an actual Working State"
+      ]
     }
   ]
 }
