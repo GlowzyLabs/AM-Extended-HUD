@@ -1,68 +1,12 @@
 {
   "entries": [
     {
-      "version": "0.49",
+      "version": "0.50",
       "date": "2026-12-31",
-      "title": "Whats New!",
+      "title": "Whats New",
       "changes": [
-        "Added Contact informations",
-        "Added Options to open a Staff Members Profile or send an IM",
-        "Fixed some Typos inside the Tutorial"
-      ]
-    },
-    {
-      "version": "0.48",
-      "date": "2026-12-30",
-      "title": "What's New",
-      "changes": [
-        "Added Tutorial inside the HUD",
-        "Added automated Version check inside the HUD"
-      ]
-    },
-    {
-      "version": "0.47",
-      "date": "2026-12-30",
-      "title": "More Fixes",
-      "changes": [
-        "Fixed Themes not applying correctly",
-        "Fixed some Buttons and boxes not applying the new Theme"
-      ]
-    },
-    {
-      "version": "0.46.1",
-      "date": "2026-12-30",
-      "title": "Whats New!",
-      "changes": [
-        "Fixed Themes not saving correctly"
-      ]
-    },
-    {
-      "version": "0.46",
-      "date": "2026-12-27",
-      "title": "Whats New!",
-      "changes": [
-        "Added LSL Bridge for persistence reasons.",
-        "The HUD now saves Settings correctly.",
-        "Fixed Profile creation.",
-        "Fixed Profile selection Highlighting."
-      ]
-    },
-    {
-      "version": "0.45",
-      "date": "2026-12-27",
-      "title": "Added Settings",
-      "changes": [
-        "Added new Settings to the Settings Tab"
-      ]
-    },
-    {
-      "version": "0.44",
-      "date": "2026-12-27",
-      "title": "Changelog System Released",
-      "changes": [
-        "Added a new Changelog section to the Extended HUD.",
-        "Added notifications for unread updates.",
-        "Added automatic changelog refreshing."
+        "Removed all Demo and Prototype texts to start finalizing the working Build.",
+        "Adjusted the way the HUD handles Loading the current Version."
       ]
     }
   ]
