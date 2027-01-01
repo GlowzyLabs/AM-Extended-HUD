@@ -800,15 +800,20 @@ function normalizeFolder(value){
  return path.slice(0,160);
 }
 function validProfile(p){if(!p||typeof p!=='object'||typeof p.name!=='string')return null;
- return {id:typeof p.id==='string'?p.id:profileId(),name:p.name.slice(0,32)||'Profile',icon:['★','⚔','◈','✦','♫','♜','●'].includes(p.icon)?p.icon:'★',color:/^#[0-9a-fA-F]{6}$/.test(p.color)?p.color:'#a77cda',folder:normalizeFolder(p.folder)};}
+ return {id:typeof p.id==='string'&&p.id.length>0&&p.id.length<=100?p.id:profileId(),name:p.name.slice(0,32)||'Profile',icon:['★','⚔','◈','✦','♫','♜','●'].includes(p.icon)?p.icon:'★',color:/^#[0-9a-fA-F]{6}$/.test(p.color)?p.color:'#a77cda',folder:normalizeFolder(p.folder)};}
 let profiles=[{id:'everyday',name:'Everyday',icon:'★',color:'#a77cda',folder:'#RLV/AM/Everyday'}];
 let activeProfileId='everyday';
 try{const stored=JSON.parse(localStorage.getItem(PROFILE_KEY)||'null');if(stored&&Array.isArray(stored.profiles)){
  const loaded=stored.profiles.slice(0,100).map(validProfile).filter(Boolean);
  if(loaded.length){profiles=loaded;activeProfileId=profiles.some(p=>p.id===stored.activeId)?stored.activeId:profiles[0].id;}
 }}catch(err){console.warn('Profile settings unavailable',err);}
-function currentProfile(){return profiles.find(p=>p.id===activeProfileId);}
+// Repair duplicate legacy profile identifiers without changing names or folders.
+  {const seen=new Set();for(const p of profiles){if(seen.has(p.id)){const wasActive=activeProfileId===p.id;p.id=profileId();if(wasActive)activeProfileId=p.id;}seen.add(p.id);}}
+  function currentProfile(){return profiles.find(p=>p.id===activeProfileId);}
 function saveProfiles(){try{localStorage.setItem(PROFILE_KEY,JSON.stringify({profiles,activeId:activeProfileId}));}catch(err){console.warn('Profile save unavailable',err);}}
+  // Persist the normalized profile structure after loading older HUD data.
+  // This repairs missing identifiers and ensures activeId refers to a saved profile.
+  saveProfiles();
 function renderProfiles(){const p=currentProfile();if(!p)return;
  $('profileName').value=p.name;$('profileIcon').value=p.icon;$('profileColor').value=p.color;$('profileFolder').value=p.folder;
  $('profileList').innerHTML=profiles.map(item=>'<div class="profile-row'+(item.id===activeProfileId?' active':'')+'" data-profile-select="'+safe(item.id)+'" role="button" tabindex="0"><div class="profile-identity"><span class="profile-mark" style="color:'+item.color+'">'+safe(item.icon)+'</span><div style="min-width:0"><strong>'+safe(item.name)+'</strong><div class="profile-muted">'+safe(item.folder||'No folder assigned')+'</div></div></div><div class="profile-controls">'+(item.id===activeProfileId?'<span class="profile-muted">SELECTED</span>':'')+'</div></div>').join('');
