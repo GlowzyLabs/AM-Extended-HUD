@@ -648,6 +648,15 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
       const parts=[];for(let i=0;i<meta.count;i++)parts.push(await request('read',{bank:meta.bank,index:i}));
       return JSON.parse(decode(parts.join('')));
     }if(meta.mode==='legacy')return JSON.parse(await request('legacy'));return {};}
+    // The AM46 bridge returns HTTP 303 for a nonexistent optional nonce.
+    // Only this exact missing-chunk response means no challenge is pending.
+    async function readOptionalChallenge(){
+      try{return (await request('read',{bank:'A',index:98})).trim();}
+      catch(e){
+        if(/^read HTTP 404: missing chunk$/i.test(String(e.message||'').trim()))return '';
+        throw e;
+      }
+    }
     async function send(){
       if(!ready)return;
       if(cloudVerifyGate){cloudVerifyDirty=true;return;}
@@ -656,7 +665,7 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
       // Check the restore challenge and active bank before writing anything.
       // This closes the race between the 2.5s restore poll and a 700ms save.
       let nonce='';
-      try{nonce=(await request('read',{bank:'A',index:98})).trim();}
+      try{nonce=await readOptionalChallenge();}
       catch(e){status('HUD save paused: verification check unavailable');throw e;}
       if(/^[0-9a-f-]{36}$/i.test(nonce)){
         cloudVerifyGate=true;cloudVerifyDirty=true;
@@ -678,7 +687,7 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
         status('Saving to HUD...');
         for(let i=0;i<parts.length;i++)await request('write',{bank,index:i},parts[i]);
         // Do not commit if LSL staged a cloud restore while chunks were written.
-        const challenge=(await request('read',{bank:'A',index:98})).trim();
+        const challenge=await readOptionalChallenge();
         const current=await request('meta');
         if(/^[0-9a-f-]{36}$/i.test(challenge)){
           cloudVerifyGate=true;cloudVerifyDirty=true;
