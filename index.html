@@ -648,16 +648,52 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
       const parts=[];for(let i=0;i<meta.count;i++)parts.push(await request('read',{bank:meta.bank,index:i}));
       return JSON.parse(decode(parts.join('')));
     }if(meta.mode==='legacy')return JSON.parse(await request('legacy'));return {};}
-    async function send(){if(!ready)return;if(cloudVerifyGate){cloudVerifyDirty=true;return;}const serialized=JSON.stringify(snapshot());if(serialized===lastSaved){status('Saved to HUD');return;}
+    async function send(){
+      if(!ready)return;
+      if(cloudVerifyGate){cloudVerifyDirty=true;return;}
+      const serialized=JSON.stringify(snapshot());
+      if(serialized===lastSaved){status('Saved to HUD');return;}
+      // Check the restore challenge and active bank before writing anything.
+      // This closes the race between the 2.5s restore poll and a 700ms save.
+      let nonce='';
+      try{nonce=(await request('read',{bank:'A',index:98})).trim();}
+      catch(e){status('HUD save paused: verification check unavailable');throw e;}
+      if(/^[0-9a-f-]{36}$/i.test(nonce)){
+        cloudVerifyGate=true;cloudVerifyDirty=true;
+        status('Cloud restore pending. Saving paused for verification.');
+        return;
+      }
+      const before=await request('meta');
+      if(lastManifest && before!==lastManifest){
+        reloadPending=true;ready=false;
+        status('New HUD snapshot detected. Reloading before saving...');
+        location.reload();return;
+      }
       const base64=encode(serialized),parts=base64.match(/.{1,900}/g)||[];
-      if(parts.length>100){status('HUD storage too large');throw Error('Storage exceeds 100 chunks');}
+      if(parts.length>100)throw Error('Storage exceeds 100 chunks');
       bridgeSaving=true;
-      const meta=JSON.parse(await request('meta'));const bank=meta.mode==='chunks'&&meta.bank==='A'?'B':'A';
-      status('Saving to HUD...');
-      for(let i=0;i<parts.length;i++)await request('write',{bank,index:i},parts[i]);
-      await request('commit',{bank,count:parts.length},'commit');
-      lastManifest=await request('meta');bridgeSaving=false;
-      lastSaved=serialized;status('Saved to HUD');
+      try{
+        const meta=JSON.parse(before);
+        const bank=meta.mode==='chunks'&&meta.bank==='A'?'B':'A';
+        status('Saving to HUD...');
+        for(let i=0;i<parts.length;i++)await request('write',{bank,index:i},parts[i]);
+        // Do not commit if LSL staged a cloud restore while chunks were written.
+        const challenge=(await request('read',{bank:'A',index:98})).trim();
+        const current=await request('meta');
+        if(/^[0-9a-f-]{36}$/i.test(challenge)){
+          cloudVerifyGate=true;cloudVerifyDirty=true;
+          status('Cloud restore detected. Save commit cancelled.');
+          return;
+        }
+        if(current!==before){
+          reloadPending=true;ready=false;
+          status('HUD snapshot changed. Save commit cancelled; reloading...');
+          location.reload();return;
+        }
+        await request('commit',{bank,count:parts.length},'commit');
+        lastManifest=await request('meta');
+        lastSaved=serialized;status('Saved to HUD');
+      }finally{bridgeSaving=false;}
     }
     function schedule(){if(!ready)return;if(cloudVerifyGate){cloudVerifyDirty=true;return;}clearTimeout(timer);timer=setTimeout(()=>{timer=null;window.amHudSaveNow();},700);}
     Storage.prototype.setItem=function(k,v){if(this===localStorage&&relevant(k)&&!ready)return;nativeSet.call(this,k,v);if(this===localStorage&&relevant(k))schedule();};
@@ -690,6 +726,7 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
         try {
           const nonce=(await request('read',{bank:'A',index:98})).trim();
           if(/^[0-9a-f-]{36}$/i.test(nonce)) {
+            cloudVerifyGate=true;
             await request('write',{bank:'A',index:99},nonce);
           }
         } catch(_verificationNotPending) { /* normal on non-recovery startup */ }
@@ -721,6 +758,7 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
         try{
           const nonce=(await request('read',{bank:'A',index:98})).trim();
           if(!/^[0-9a-f-]{36}$/i.test(nonce))return;
+          cloudVerifyGate=true;
           const before=await request('meta');
           if(before!==lastManifest){
             reloadPending=true;ready=false;
