@@ -1052,7 +1052,7 @@ async function testSlot(i){
 }
 setTimeout(refreshAllSlots,1500);
 setInterval(()=>{if(!document.hidden)refreshAllSlots();},3000);
-$('apply').addEventListener('click',()=>{let s=slots[selected];s.name=$('slotName').value.trim()||'Slot '+(selected+1);s.folder=$('folder').value.trim();s.icon=$('symbol').value;s.toggle=$('toggle').checked;saveSlots();slotStatuses[selected]='unknown';slotPending[selected]=null;draw();requestFastRefresh();$('message').textContent='Slot '+(selected+1)+' updated in this session.';});$('reset').addEventListener('click',()=>{let i=selected;slots[i]={name:defaults[i],icon:icons[i],folder:'#RLV/AM/Slot'+(i+1),on:false,toggle:true};saveSlots();slotStatuses[i]='unknown';slotPending[i]=null;draw();edit(i);requestFastRefresh();});function openTab(tab){
+$('apply').addEventListener('click',()=>{let s=slots[selected];const previousFolder=s.folder;s.name=$('slotName').value.trim()||'Slot '+(selected+1);s.folder=$('folder').value.trim();s.icon=$('symbol').value;s.toggle=$('toggle').checked;saveSlots();if(previousFolder!==s.folder){slotStatuses[selected]='unknown';slotPending[selected]=null;}lastRenderedRlvState='';draw();requestFastRefresh();$('message').textContent='Slot '+(selected+1)+' updated in this session.';});$('reset').addEventListener('click',()=>{let i=selected;slots[i]={name:defaults[i],icon:icons[i],folder:'#RLV/AM/Slot'+(i+1),on:false,toggle:true};saveSlots();slotStatuses[i]='unknown';slotPending[i]=null;draw();edit(i);requestFastRefresh();});function openTab(tab){
  let b=Array.from($('nav').querySelectorAll('[data-tab]')).find(x=>x.dataset.tab===tab);if(!b)return;
  root.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
  $('heading').textContent=tab;
