@@ -840,6 +840,7 @@ root.addEventListener('click',e=>{
 });
 const slotBusy=Array(8).fill(false);
 const slotPathValid=/^#RLV\/AM\/[a-zA-Z0-9 _().+\-]+$/;
+  let lastRenderedRlvState="";
 let scanBusy=false;
 let scanAgain=false;
 let scanTimer=null;
@@ -864,7 +865,9 @@ async function refreshAllSlots(){
     if(desired||Date.now()>slotPending[i].expires)slotPending[i]=null;
    }
   }
-  draw();
+    // Only rebuild the buttons when the visible status actually changes.
+    const stateKey=JSON.stringify([slotStatuses,slotPending]);
+    if(stateKey!==lastRenderedRlvState){lastRenderedRlvState=stateKey;draw();}
  }catch(e){console.warn('RLV status refresh failed:',e.message);/* retain last verified states */}
  finally{
   scanBusy=false;
