@@ -649,7 +649,11 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
         for(const k of existing)nativeRemove.call(localStorage,k);
         for(const [k,v] of entries)nativeSet.call(localStorage,k,v);
         // Confirm the browser has precisely the restored snapshot.
-        if(JSON.stringify(snapshot())!==JSON.stringify(data))throw Error('Restored settings verification failed');
+        const actual=snapshot();
+        const expectedKeys=Object.keys(data).sort();
+        const actualKeys=Object.keys(actual).sort();
+        if(expectedKeys.length!==actualKeys.length || expectedKeys.some((k,i)=>k!==actualKeys[i] || actual[k]!==data[k]))
+          throw Error('Restored settings verification failed');
         ready=true;
         lastSaved=Object.keys(data).length?JSON.stringify(snapshot()):'';
         status('HUD storage connected');
