@@ -511,6 +511,11 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
 #amCloudToggle{background:#55565e!important;color:#fff!important;border:1px solid #777780!important;box-shadow:none!important;transition:background .2s,border-color .2s}
 #amCloudToggle.am-cloud-enabled{background:var(--am-accent,#a35bea)!important;border-color:var(--am-accent,#a35bea)!important;color:#fff!important}
 </style>
+<style>
+#amCloudToast{position:fixed;right:14px;bottom:14px;z-index:9000;display:flex;align-items:center;gap:9px;padding:10px 13px;border-radius:9px;border:1px solid var(--am-accent,#a35bea);background:var(--am-panel,#292638);color:var(--am-text,#fff);box-shadow:0 5px 18px #0005;font-size:12px;font-weight:650;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+#amCloudToast.show{opacity:1;transform:translateY(0)}
+#amCloudToast .cloud-mark{font-size:19px;color:var(--am-accent,#a35bea);line-height:1}
+</style>
 </head><body>
 <div class="app" id="app"><header class="bar"><button type="button" class="logo" id="secretLogo" aria-label="Hold logo for secret mode" title="Attachment Manager">Λ</button><div class="title">Attachment Manager <span style="color:#b39aca">(Extended)</span></div><span class="tag" style="margin-right:auto">EXTENDED HUD</span><span class="resize-controls" role="group" aria-label="Future HUD resizing controls"><button type="button" class="iconbtn resize-future" id="resizeSmaller" title="Decrease HUD size (coming later)" aria-label="Decrease HUD size (coming later)" disabled>−</button><button type="button" class="iconbtn resize-future" id="resizeLarger" title="Increase HUD size (coming later)" aria-label="Increase HUD size (coming later)" disabled>+</button></span><button type="button" class="iconbtn" id="refreshPage" aria-label="Refresh page" title="Refresh page">↻</button><button type="button" class="iconbtn" id="min" aria-label="Minimize (LSL control planned)" disabled>−</button></header>
 <div class="boot-screen" id="bootScreen" role="status" aria-label="Initializing Attachment Manager"><div class="boot-emblem">Λ</div><div class="boot-label" id="bootLabel">INITIALIZING...</div><div class="boot-track" aria-hidden="true"><span></span></div><div class="boot-caption" id="hudVersionBoot">ATTACHMENT MANAGER</div></div><div class="twitch-overlay" id="twitchOverlay" aria-hidden="true"><div class="twitch-top"><strong>AM CHAT // TAKEOVER</strong><span class="twitch-live">● LIVE</span></div><div class="twitch-feed" id="twitchFeed" aria-live="off"></div><div class="twitch-footer" id="twitchFooter">CHAT CONNECTED · DEFINITELY NOT A REAL STREAM</div><div class="twitch-finale" id="twitchFinale">OMEGALUL<br>YOU GOT CHATTED</div></div><div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button><div class="support-nav-group"><div class="support-nav-inner"><button type="button" data-tab="Contact">✉ &nbsp; Contact</button><button type="button" data-tab="Tutorial">◇ &nbsp; Tutorial</button></div></div><button type="button" class="rlv-nav" data-tab="RLV Status">◉ &nbsp; RLV Status</button><button type="button" class="changelog-nav" data-tab="Changelog"><span class="changelog-main"><span class="changelog-icon">▤</span><span class="changelog-text">Changelog</span></span><span id="changeBadge" class="change-badge hidden">NEW</span></button><div id="amBridgeStatus" style="font-size:10px;padding:4px 10px;opacity:.8">Browser storage</div><div class="version-label" id="hudVersionSidebar" aria-label="HUD version">Extended HUD</div></nav>
@@ -1459,6 +1464,15 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
   const params=new URLSearchParams(location.search);
   const endpoint=params.get('am_bridge');
   let serial=0;
+  let seenUpload=null;
+  let toastTimer=null;
+  function showCloudToast(){
+    const el=document.getElementById('amCloudToast');
+    if(!el)return;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>el.classList.remove('show'),3200);
+  }
   let uploadEnabled=false;
   const toggle=document.getElementById('amCloudToggle');
   function paintToggle(enabled){
@@ -1481,7 +1495,10 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
     try{
       const s=JSON.parse(await bridge('read',99));
       paintToggle(s.auto_upload);
-      state.textContent=(s.verifying?'Restoring settings...':(s.connected?'Connected':'Not connected'))+' · Cloud version '+s.revision+' · Auto Upload '+(s.auto_upload?'ON':'OFF');
+      const uploadStamp=Number(s.last_upload_success||0);
+      if(seenUpload!==null && uploadStamp>seenUpload && uploadStamp>0)showCloudToast();
+      seenUpload=uploadStamp;
+      state.textContent=(s.verifying?'Restoring settings...':(s.connected?'Connected':'Not connected'))+' · Auto Upload '+(s.auto_upload?'ON':'OFF');
     }catch(e){state.textContent=endpoint?'Waiting for controller status...':'Available inside Second Life';}
   }
   document.querySelectorAll('[data-am-cloud]').forEach(button=>button.addEventListener('click',async()=>{
@@ -1498,4 +1515,4 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
   refresh();setInterval(refresh,10000);
 })();
 </script>
-</body></html>
+<div id="amCloudToast" role="status" aria-live="polite"><span class="cloud-mark" aria-hidden="true">☁</span><span>Cloud sync successful</span></div></body></html>
