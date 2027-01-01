@@ -607,7 +607,7 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
   /* v0.46: chunked, two-bank persistent bridge. No large HTTP bodies. */
   window.amHudReady=new Promise(resolve=>{
     const endpoint=new URLSearchParams(location.search).get('am_bridge');
-    if(!endpoint){resolve();return;}
+    if(!endpoint){const el=document.getElementById('amBridgeStatus');if(el)el.textContent='Browser storage only - no HUD bridge URL';resolve();return;}
     const relevant=k=>typeof k==='string'&&k.startsWith('amExtended');
     const nativeSet=Storage.prototype.setItem,nativeRemove=Storage.prototype.removeItem;
     let ready=false,timer=null,queue=Promise.resolve(),lastSaved='',fallbackStarted=false;
@@ -641,7 +641,15 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
       try {
         const data=await restore();
         if(!data || typeof data!=='object' || Array.isArray(data))throw Error('Invalid saved settings');
-        for(const [k,v] of Object.entries(data))if(relevant(k)&&typeof v==='string')nativeSet.call(localStorage,k,v);
+        // A cloud restore is a replacement, not a merge. Validate before touching local data.
+        const entries=Object.entries(data);
+        if(entries.some(([k,v])=>!relevant(k)||typeof v!=='string'))throw Error('Unexpected HUD storage entry');
+        const existing=[];
+        for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(relevant(k))existing.push(k);}
+        for(const k of existing)nativeRemove.call(localStorage,k);
+        for(const [k,v] of entries)nativeSet.call(localStorage,k,v);
+        // Confirm the browser has precisely the restored snapshot.
+        if(JSON.stringify(snapshot())!==JSON.stringify(data))throw Error('Restored settings verification failed');
         ready=true;
         lastSaved=Object.keys(data).length?JSON.stringify(snapshot()):'';
         status('HUD storage connected');
