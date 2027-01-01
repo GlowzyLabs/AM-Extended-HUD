@@ -659,6 +659,14 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
           throw Error('Restored settings verification failed');
         lastManifest=await request('meta');
         ready=true;
+        // Acknowledge only after the restored browser snapshot passed verification.
+        // The nonce is held in Linkset Data, never in public HTML.
+        try {
+          const nonce=(await request('read',{bank:'A',index:98})).trim();
+          if(/^[0-9a-f-]{36}$/i.test(nonce)) {
+            await request('write',{bank:'A',index:99},nonce);
+          }
+        } catch(_verificationNotPending) { /* normal on non-recovery startup */ }
         lastSaved=Object.keys(data).length?JSON.stringify(snapshot()):'';
         status('HUD storage connected');
         if(fallbackStarted){location.reload();return;}
