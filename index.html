@@ -711,6 +711,37 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
       }
     }
     restoreSafely();
+      // Recovery acknowledgment retry: a restore may arrive after the first page load.
+      // Never acknowledge until browser values exactly match the current HUD snapshot.
+      let ackBusy=false;
+      async function verifyPendingCloudRestore(){
+        if(!ready || bridgeSaving || reloadPending || timer!==null || ackBusy)return;
+        ackBusy=true;
+        try{
+          const nonce=(await request('read',{bank:'A',index:98})).trim();
+          if(!/^[0-9a-f-]{36}$/i.test(nonce))return;
+          const before=await request('meta');
+          if(before!==lastManifest){
+            reloadPending=true;ready=false;
+            status('Cloud restore detected. Reloading saved settings...');
+            location.reload();return;
+          }
+          const expected=await restore();
+          if(!expected || typeof expected!=='object' || Array.isArray(expected))return;
+          const actual=snapshot();
+          const keys=Object.keys(expected).sort();
+          const actualKeys=Object.keys(actual).sort();
+          if(keys.length!==actualKeys.length || keys.some((k,i)=>k!==actualKeys[i] || actual[k]!==expected[k])){
+            // Never approve a mismatched restore or overwrite local edits.
+            status('Cloud verification pending: browser settings differ from HUD snapshot');
+            return;
+          }
+          if((await request('meta'))!==before)return;
+          await request('write',{bank:'A',index:99},nonce);
+        }catch(e){/* Bridge may be temporarily unavailable; retry later. */}
+        finally{ackBusy=false;}
+      }
+      setInterval(verifyPendingCloudRestore,2500);
     // Detect an LSL cloud restore that switches the active bank.
     // The next page load reads the new bank before initializing controls.
     setInterval(async()=>{
