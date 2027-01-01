@@ -507,7 +507,11 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
 #cloudStorage .cloud-actions{display:flex;gap:7px;flex-wrap:wrap}
 #cloudStorage button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:420px){#cloudStorage .cloud-grid{grid-template-columns:1fr}}
-</style></head><body>
+</style><style>
+#amCloudToggle{background:#55565e!important;color:#fff!important;border:1px solid #777780!important;box-shadow:none!important;transition:background .2s,border-color .2s}
+#amCloudToggle.am-cloud-enabled{background:var(--am-accent,#a35bea)!important;border-color:var(--am-accent,#a35bea)!important;color:#fff!important}
+</style>
+</head><body>
 <div class="app" id="app"><header class="bar"><button type="button" class="logo" id="secretLogo" aria-label="Hold logo for secret mode" title="Attachment Manager">Λ</button><div class="title">Attachment Manager <span style="color:#b39aca">(Extended)</span></div><span class="tag" style="margin-right:auto">EXTENDED HUD</span><span class="resize-controls" role="group" aria-label="Future HUD resizing controls"><button type="button" class="iconbtn resize-future" id="resizeSmaller" title="Decrease HUD size (coming later)" aria-label="Decrease HUD size (coming later)" disabled>−</button><button type="button" class="iconbtn resize-future" id="resizeLarger" title="Increase HUD size (coming later)" aria-label="Increase HUD size (coming later)" disabled>+</button></span><button type="button" class="iconbtn" id="refreshPage" aria-label="Refresh page" title="Refresh page">↻</button><button type="button" class="iconbtn" id="min" aria-label="Minimize (LSL control planned)" disabled>−</button></header>
 <div class="boot-screen" id="bootScreen" role="status" aria-label="Initializing Attachment Manager"><div class="boot-emblem">Λ</div><div class="boot-label" id="bootLabel">INITIALIZING...</div><div class="boot-track" aria-hidden="true"><span></span></div><div class="boot-caption" id="hudVersionBoot">ATTACHMENT MANAGER</div></div><div class="twitch-overlay" id="twitchOverlay" aria-hidden="true"><div class="twitch-top"><strong>AM CHAT // TAKEOVER</strong><span class="twitch-live">● LIVE</span></div><div class="twitch-feed" id="twitchFeed" aria-live="off"></div><div class="twitch-footer" id="twitchFooter">CHAT CONNECTED · DEFINITELY NOT A REAL STREAM</div><div class="twitch-finale" id="twitchFinale">OMEGALUL<br>YOU GOT CHATTED</div></div><div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button><div class="support-nav-group"><div class="support-nav-inner"><button type="button" data-tab="Contact">✉ &nbsp; Contact</button><button type="button" data-tab="Tutorial">◇ &nbsp; Tutorial</button></div></div><button type="button" class="rlv-nav" data-tab="RLV Status">◉ &nbsp; RLV Status</button><button type="button" class="changelog-nav" data-tab="Changelog"><span class="changelog-main"><span class="changelog-icon">▤</span><span class="changelog-text">Changelog</span></span><span id="changeBadge" class="change-badge hidden">NEW</span></button><div id="amBridgeStatus" style="font-size:10px;padding:4px 10px;opacity:.8">Browser storage</div><div class="version-label" id="hudVersionSidebar" aria-label="HUD version">Extended HUD</div></nav>
 <main class="main"><h1 class="heading" id="heading">Attachments</h1><p class="hint" id="hint">Manage your attachment slots and configure their appearance.</p>
@@ -532,8 +536,7 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
 <div class="cloud-stat" style="margin-bottom:9px"><div class="cloud-label">Cloud Vault controls</div>
 <div class="cloud-value" id="amCloudActual">Waiting for HUD connection...</div>
 <div class="cloud-actions" style="margin-top:9px">
-<button type="button" class="iconbtn" data-am-cloud="upload_on">Enable Auto Upload</button>
-<button type="button" class="iconbtn" data-am-cloud="upload_off">Disable Auto Upload</button>
+<button type="button" class="iconbtn am-cloud-toggle" id="amCloudToggle" data-am-cloud="upload_on" aria-pressed="false">Auto Upload: OFF</button>
 <button type="button" class="iconbtn" data-am-cloud="check">Check Cloud</button>
 <button type="button" class="iconbtn" data-am-cloud="restore">Restore Settings</button>
 <button type="button" class="primary" data-am-cloud="recover">Connect / Recover Vault</button>
@@ -1451,6 +1454,16 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
   const params=new URLSearchParams(location.search);
   const endpoint=params.get('am_bridge');
   let serial=0;
+  let uploadEnabled=false;
+  const toggle=document.getElementById('amCloudToggle');
+  function paintToggle(enabled){
+    uploadEnabled=!!enabled;
+    toggle.classList.toggle('am-cloud-enabled',uploadEnabled);
+    toggle.setAttribute('aria-pressed',String(uploadEnabled));
+    toggle.textContent='Auto Upload: '+(uploadEnabled?'ON':'OFF');
+    toggle.setAttribute('data-am-cloud',uploadEnabled?'upload_off':'upload_on');
+  }
+  paintToggle(false);
   async function bridge(op,index,body){
     if(!endpoint)throw Error('Open this HUD in Second Life to manage cloud settings');
     const u=new URL(endpoint);u.searchParams.set('op',op);
@@ -1462,6 +1475,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
   async function refresh(){
     try{
       const s=JSON.parse(await bridge('read',99));
+      paintToggle(s.auto_upload);
       state.textContent=(s.connected?'Connected':'Not connected')+' · Revision '+s.revision+' · Auto Upload '+(s.auto_upload?'ON':'OFF')+(s.verifying?' · Verifying':'');
     }catch(e){state.textContent=endpoint?'Waiting for controller status...':'Available inside Second Life';}
   }
