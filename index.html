@@ -529,6 +529,15 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
 <div class="profile-card"><h3>PROFILE MANAGEMENT</h3><div class="profile-controls" style="display:none"><button type="button" class="iconbtn" id="profileImport">Import</button><button type="button" class="iconbtn" id="profileExport">Export Selected</button><button type="button" class="iconbtn" id="profileBackup">Backup All</button></div><input type="file" id="profileFile" accept=".json,application/json" class="hidden"><p class="profile-muted">Configure profile folder paths and manage your saved profiles.</p></div>
 </section><section id="settings" class="hidden">
 <details class="custom-group" id="cloudStorage"><summary>☁ &nbsp; CLOUD STORAGE</summary><div class="custom-group-content">
+<div class="cloud-stat" style="margin-bottom:9px"><div class="cloud-label">Cloud Vault controls</div>
+<div class="cloud-value" id="amCloudActual">Waiting for HUD connection...</div>
+<div class="cloud-actions" style="margin-top:9px">
+<button type="button" class="iconbtn" data-am-cloud="upload_on">Enable Auto Upload</button>
+<button type="button" class="iconbtn" data-am-cloud="upload_off">Disable Auto Upload</button>
+<button type="button" class="iconbtn" data-am-cloud="check">Check Cloud</button>
+<button type="button" class="iconbtn" data-am-cloud="restore">Restore Settings</button>
+<button type="button" class="primary" data-am-cloud="recover">Connect / Recover Vault</button>
+</div><p class="setting-note" id="amCloudMessage">Recovery codes are entered privately through a Second Life dialog, never on this webpage.</p></div>
 <div class="cloud-grid">
 <div class="cloud-stat"><div class="cloud-label">Second Life bridge</div><div class="cloud-value" id="cloudBridgeState">Checking...</div></div>
 <div class="cloud-stat"><div class="cloud-label">Cloud authentication</div><div class="cloud-value">Not configured</div></div>
@@ -1435,4 +1444,39 @@ async function amCheckRLV(){
  const label=document.getElementById('stRlvState');if(label)label.textContent=(d.state||'disconnected').toUpperCase();const detail=document.getElementById('stRlvDetail');if(detail)detail.textContent='RLV API '+(d.version||'unknown')+' (viewer response)';
  }catch(e){}
 }
-document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefreshRlv'))setTimeout(amCheckRLV,300);});setTimeout(amCheckRLV,3000);</script></body></html>
+document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefreshRlv'))setTimeout(amCheckRLV,300);});setTimeout(amCheckRLV,3000);</script><script>
+(function(){
+  const state=document.getElementById('amCloudActual');
+  const msg=document.getElementById('amCloudMessage');
+  const params=new URLSearchParams(location.search);
+  const endpoint=params.get('am_bridge');
+  let serial=0;
+  async function bridge(op,index,body){
+    if(!endpoint)throw Error('Open this HUD in Second Life to manage cloud settings');
+    const u=new URL(endpoint);u.searchParams.set('op',op);
+    u.searchParams.set('bank','B');u.searchParams.set('index',String(index));
+    const r=await fetch(u.toString(),{method:body===undefined?'GET':'POST',body,cache:'no-store'});
+    if(!r.ok)throw Error('HUD bridge HTTP '+r.status);
+    return r.text();
+  }
+  async function refresh(){
+    try{
+      const s=JSON.parse(await bridge('read',99));
+      state.textContent=(s.connected?'Connected':'Not connected')+' · Revision '+s.revision+' · Auto Upload '+(s.auto_upload?'ON':'OFF')+(s.verifying?' · Verifying':'');
+    }catch(e){state.textContent=endpoint?'Waiting for controller status...':'Available inside Second Life';}
+  }
+  document.querySelectorAll('[data-am-cloud]').forEach(button=>button.addEventListener('click',async()=>{
+    const command=button.getAttribute('data-am-cloud');
+    if(command==='restore' && !confirm('Restore cloud settings over this HUD local configuration?'))return;
+    button.disabled=true;
+    try{
+      await bridge('write',98,JSON.stringify({command,nonce:Date.now()+'-'+(++serial)}));
+      msg.textContent=command==='recover'?'Check your Second Life dialog for the recovery-code prompt.':'Request sent to Cloud Controller. Status will update shortly.';
+      setTimeout(refresh,6000);
+    }catch(e){msg.textContent=e.message;}
+    finally{button.disabled=false;}
+  }));
+  refresh();setInterval(refresh,10000);
+})();
+</script>
+</body></html>
