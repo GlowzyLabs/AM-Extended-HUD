@@ -532,16 +532,20 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
 <div class="profile-card"><h3>YOUR PROFILES</h3><div id="profileList"></div><button type="button" class="primary" id="profileCreate">+ CREATE PROFILE</button></div>
 <div class="profile-card"><h3>PROFILE MANAGEMENT</h3><div class="profile-controls" style="display:none"><button type="button" class="iconbtn" id="profileImport">Import</button><button type="button" class="iconbtn" id="profileExport">Export Selected</button><button type="button" class="iconbtn" id="profileBackup">Backup All</button></div><input type="file" id="profileFile" accept=".json,application/json" class="hidden"><p class="profile-muted">Configure profile folder paths and manage your saved profiles.</p></div>
 </section><section id="settings" class="hidden">
-<details class="custom-group" id="cloudStorage"><summary>☁ &nbsp; CLOUD STORAGE</summary><div class="custom-group-content">
-<div class="cloud-stat" style="margin-bottom:9px"><div class="cloud-label">Cloud Vault controls</div>
-<div class="cloud-value" id="amCloudActual">Waiting for HUD connection...</div>
-<div class="cloud-actions" style="margin-top:9px">
+<details class="custom-group" id="cloudStorage"><summary>☁ &nbsp; CLOUD</summary><div class="custom-group-content">
+<div class="cloud-stat" style="margin-bottom:10px">
+<div class="cloud-label">CLOUD STATUS</div>
+<div class="cloud-value" id="amCloudActual" aria-live="polite">Checking your Cloud connection...</div>
+<p class="setting-note" style="margin:7px 0 0">Your settings can be saved and restored automatically.</p>
+</div>
+<div class="cloud-actions" style="margin:0 0 10px">
 <button type="button" class="iconbtn am-cloud-toggle" id="amCloudToggle" data-am-cloud="upload_on" aria-pressed="false">Auto Upload: OFF</button>
 <button type="button" class="iconbtn" data-am-cloud="check">Check Cloud</button>
 <button type="button" class="iconbtn" data-am-cloud="restore">Restore Settings</button>
-<button type="button" class="primary" data-am-cloud="recover">Connect / Recover Vault</button>
-</div><p class="setting-note" id="amCloudMessage">Recovery codes are entered privately through a Second Life dialog, never on this webpage.</p></div>
-<div class="cloud-grid">
+<button type="button" class="primary" data-am-cloud="recover">Connect Cloud</button>
+</div>
+<p class="setting-note" id="amCloudMessage" aria-live="polite">Connect once to keep your settings available when you replace your HUD.</p>
+<div style="display:none" aria-hidden="true"><div class="cloud-grid">
 <div class="cloud-stat"><div class="cloud-label">Second Life bridge</div><div class="cloud-value" id="cloudBridgeState">Checking...</div></div>
 <div class="cloud-stat"><div class="cloud-label">Cloud authentication</div><div class="cloud-value">Not configured</div></div>
 <div class="cloud-stat"><div class="cloud-label">Avatar identity</div><div class="cloud-value">Not verified</div></div>
@@ -550,6 +554,7 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
 <p class="cloud-warn">Cloud verification is in development. The existing HUD storage continues to work normally. No settings are uploaded, and a challenge code alone does not prove avatar ownership.</p>
 <div class="cloud-actions"><button type="button" class="iconbtn" id="cloudCheckBridge">Check HUD Bridge</button><button type="button" class="iconbtn" id="cloudChallenge">Generate Test Challenge</button><button type="button" class="primary" id="cloudVerify" disabled title="Available after secure avatar verification is implemented">Verify Identity (Coming Soon)</button></div>
 <p class="setting-note" id="cloudInfo" role="status" aria-live="polite">No cloud connection has been attempted.</p>
+</div>
 </div></details>
 
 <div class="setting-savebar"><span id="stSaveStatus" aria-live="polite">Settings load automatically.</span><button type="button" class="primary" id="stSaveNow">Save Settings</button></div>
@@ -1476,16 +1481,16 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
     try{
       const s=JSON.parse(await bridge('read',99));
       paintToggle(s.auto_upload);
-      state.textContent=(s.connected?'Connected':'Not connected')+' · Revision '+s.revision+' · Auto Upload '+(s.auto_upload?'ON':'OFF')+(s.verifying?' · Verifying':'');
+      state.textContent=(s.verifying?'Restoring settings...':(s.connected?'Connected':'Not connected'))+' · Cloud version '+s.revision+' · Auto Upload '+(s.auto_upload?'ON':'OFF');
     }catch(e){state.textContent=endpoint?'Waiting for controller status...':'Available inside Second Life';}
   }
   document.querySelectorAll('[data-am-cloud]').forEach(button=>button.addEventListener('click',async()=>{
     const command=button.getAttribute('data-am-cloud');
-    if(command==='restore' && !confirm('Restore cloud settings over this HUD local configuration?'))return;
+    if(command==='restore' && !confirm('Replace this HUD’s current settings with the saved Cloud settings?'))return;
     button.disabled=true;
     try{
       await bridge('write',98,JSON.stringify({command,nonce:Date.now()+'-'+(++serial)}));
-      msg.textContent=command==='recover'?'Check your Second Life dialog for the recovery-code prompt.':'Request sent to Cloud Controller. Status will update shortly.';
+      msg.textContent=command==='recover'?'Enter your recovery code in the Second Life dialog.':'Request sent to Cloud Controller. Status will update shortly.';
       setTimeout(refresh,6000);
     }catch(e){msg.textContent=e.message;}
     finally{button.disabled=false;}
