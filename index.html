@@ -1354,11 +1354,12 @@ $('stImportFile').addEventListener('change',async e=>{const file=e.target.files[
  for(const [k,v] of items){if([SLOT_STORAGE_KEY,PROFILE_KEY,SETTINGS_KEY].includes(k))JSON.parse(v);}
  for(const [k,v] of items)localStorage.setItem(k,v);window.location.reload();
  }catch(err){window.alert('Import failed: '+err.message);}finally{e.target.value='';}});
-$('stFactory').addEventListener('click',async()=>{
- const yes=window.confirm('FACTORY RESET\n\nThis clears ALL local HUD settings, button names, slots, profiles, themes, recovery keys and Cloud session data. The HUD will reload. Your Supabase Cloud backup is NOT deleted and may be restored automatically for this avatar. Continue?');
- if(!yes)return;
+$('stFactory').addEventListener('click',()=>{document.getElementById('factoryResetError').textContent='';document.getElementById('factoryResetDialog').hidden=false;});
+document.getElementById('factoryResetCancel').addEventListener('click',()=>{document.getElementById('factoryResetDialog').hidden=true;});
+document.getElementById('factoryResetConfirm').addEventListener('click',async()=>{
+ const confirmButton=document.getElementById('factoryResetConfirm');confirmButton.disabled=true;
  const bridgeEndpoint=new URLSearchParams(location.search).get('am_bridge');
- if(!bridgeEndpoint){window.alert('Factory Reset must be run inside Second Life. No data was cleared.');return;}
+ if(!bridgeEndpoint){document.getElementById('factoryResetError').textContent='Open the HUD inside Second Life to reset. No data was cleared.';confirmButton.disabled=false;return;}
  const button=$('stFactory');button.disabled=true;
  const nonce=String(Date.now());
  try{
@@ -1376,7 +1377,7 @@ $('stFactory').addEventListener('click',async()=>{
    backupKeys.forEach(k=>localStorage.removeItem(k));
    // Coordinator clears Linkset Data and restarts the media bridge.
    $('stSaveStatus').textContent='Factory reset requested. Waiting for HUD reload...';
- }catch(error){button.disabled=false;window.alert('Factory Reset was not completed: '+error.message);}
+ }catch(error){button.disabled=false;confirmButton.disabled=false;document.getElementById('factoryResetError').textContent='Factory Reset was not completed: '+error.message;}
 });
 function showRlvUnavailable(){const text='RLV connection unavailable. Check the viewer and bridge configuration.';$('stRlvState').textContent='NOT CONNECTED';$('stRlvDetail').textContent=text;logSettings(text);}
 $('stTestRlv').addEventListener('click',showRlvUnavailable);$('stRefreshRlv').addEventListener('click',showRlvUnavailable);
@@ -1805,4 +1806,4 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
     }
     initializeSetup();
   })();
-  </script></body></html>
+  </script><div id="factoryResetDialog" hidden role="dialog" aria-modal="true" aria-labelledby="factoryResetHeading" style="position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px"><div style="background:#211c32;border:1px solid #a77cda;border-radius:12px;padding:22px;width:min(410px,100%);color:#fff;box-shadow:0 15px 40px #0009"><h3 id="factoryResetHeading">Factory Reset?</h3><p>This removes all local settings, renamed buttons, profiles, themes, recovery keys and Cloud session data. Your Supabase backup will not be deleted and may restore automatically for this avatar.</p><p id="factoryResetError" role="status" style="color:#ffb3b3"></p><div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" id="factoryResetCancel">Cancel</button><button type="button" id="factoryResetConfirm" class="primary">Factory Reset</button></div></div></div><style>#factoryResetDialog[hidden]{display:none!important}</style></body></html>
