@@ -540,16 +540,16 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
 <details class="custom-group" id="cloudStorage"><summary>☁ &nbsp; CLOUD</summary><div class="custom-group-content">
 <div class="cloud-stat" style="margin-bottom:10px">
 <div class="cloud-label">CLOUD STATUS</div>
-<div class="cloud-value" id="amCloudActual" aria-live="polite">Checking your Cloud connection...</div>
+<div class="cloud-value" id="amCloudActual" aria-live="polite">Checking your Cloud connection...</div><div class="cloud-grid" style="margin-top:9px"><div class="cloud-stat"><div class="cloud-label">DATABASE REVISION</div><div class="cloud-value" id="amCloudRevision">—</div></div><div class="cloud-stat"><div class="cloud-label">RESTORE VERIFICATION</div><div class="cloud-value" id="amCloudVerification">Checking...</div></div></div>
 <p class="setting-note" style="margin:7px 0 0">Your settings can be saved and restored automatically.</p>
 </div>
 <div class="cloud-actions" style="margin:0 0 10px">
 <button type="button" class="iconbtn am-cloud-toggle" id="amCloudToggle" data-am-cloud="upload_on" aria-pressed="false">Auto Upload: OFF</button>
 <button type="button" class="iconbtn" data-am-cloud="check">Check Cloud</button>
-<button type="button" class="iconbtn" data-am-cloud="restore">Restore Settings</button>
+<button type="button" class="iconbtn" data-am-cloud="restore">Restore from Cloud</button>
 <button type="button" class="primary" data-am-cloud="recover">Connect Cloud</button>
 </div>
-<p class="setting-note" id="amCloudMessage" aria-live="polite">Connect once to keep your settings available when you replace your HUD.</p>
+<p class="setting-note" id="amCloudMessage" aria-live="polite">Your HUD connects automatically. Restore replaces local settings with the saved Database copy.</p>
 <div style="display:none" aria-hidden="true"><div class="cloud-grid">
 <div class="cloud-stat"><div class="cloud-label">Second Life bridge</div><div class="cloud-value" id="cloudBridgeState">Checking...</div></div>
 <div class="cloud-stat"><div class="cloud-label">Cloud authentication</div><div class="cloud-value">Not configured</div></div>
@@ -595,7 +595,7 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
 </div></details>
 <details class="custom-group"><summary>ADVANCED</summary><div class="custom-group-content">
 <div class="setting-line"><span>Cloud recovery key</span><button type="button" class="iconbtn" data-am-cloud="show_recovery_key">Show in Private Chat</button></div>
-<p class="setting-note">Your recovery key is sent only to your Second Life owner chat. Keep it private. Automatic recovery without a key requires verified account ownership and is not enabled yet.</p>
+<p class="setting-note">Your recovery key is sent only to your Second Life owner chat. Keep it private. Automatic keyless recovery is available in this development HUD. Keep recovery keys private.</p>
 
 <div class="setting-line"><label for="stDebug">Debug mode</label><input type="checkbox" id="stDebug"></div>
 <div class="setting-line"><label for="stPerformance">Performance mode (reduce animations)</label><input type="checkbox" id="stPerformance"></div>
@@ -1560,62 +1560,56 @@ async function amCheckRLV(){
  const label=document.getElementById('stRlvState');if(label)label.textContent=(d.state||'disconnected').toUpperCase();const detail=document.getElementById('stRlvDetail');if(detail)detail.textContent='RLV API '+(d.version||'unknown')+' (viewer response)';
  }catch(e){}
 }
-document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefreshRlv'))setTimeout(amCheckRLV,300);});setTimeout(amCheckRLV,3000);</script><script>
-(function(){
-  const state=document.getElementById('amCloudActual');
-  const msg=document.getElementById('amCloudMessage');
-  const params=new URLSearchParams(location.search);
-  const endpoint=params.get('am_bridge');
-  let serial=0;
-  let seenUpload=null;
-  let toastTimer=null;
-  function showCloudToast(){
-    const el=document.getElementById('amCloudToast');
-    if(!el)return;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer=setTimeout(()=>el.classList.remove('show'),3200);
-  }
-  let uploadEnabled=false;
-  const toggle=document.getElementById('amCloudToggle');
-  function paintToggle(enabled){
-    uploadEnabled=!!enabled;
-    toggle.classList.toggle('am-cloud-enabled',uploadEnabled);
-    toggle.setAttribute('aria-pressed',String(uploadEnabled));
-    toggle.textContent='Auto Upload: '+(uploadEnabled?'ON':'OFF');
-    toggle.setAttribute('data-am-cloud',uploadEnabled?'upload_off':'upload_on');
-  }
-  paintToggle(false);
-  async function bridge(op,index,body){
-    if(!endpoint)throw Error('Open this HUD in Second Life to manage cloud settings');
-    const u=new URL(endpoint);u.searchParams.set('op',op);
-    u.searchParams.set('bank','B');u.searchParams.set('index',String(index));
-    const r=await fetch(u.toString(),{method:body===undefined?'GET':'POST',body,cache:'no-store'});
-    if(!r.ok)throw Error('HUD bridge HTTP '+r.status);
-    return r.text();
-  }
-  async function refresh(){
-    try{
-      const s=JSON.parse(await bridge('read',99));
-      paintToggle(s.auto_upload);
-      const uploadStamp=Number(s.last_upload_success||0);
-      if(seenUpload!==null && uploadStamp>seenUpload && uploadStamp>0)showCloudToast();
-      seenUpload=uploadStamp;
-      state.textContent=(s.verifying?'Restoring settings...':(s.connected?'Connected':'Not connected'))+' · Auto Upload '+(s.auto_upload?'ON':'OFF');
-    }catch(e){state.textContent=endpoint?'Waiting for controller status...':'Available inside Second Life';}
-  }
-  document.querySelectorAll('[data-am-cloud]').forEach(button=>button.addEventListener('click',async()=>{
-    const command=button.getAttribute('data-am-cloud');
-    if(command==='restore' && !confirm('Replace this HUD’s current settings with the saved Cloud settings?'))return;
-    button.disabled=true;
-    try{
-      await bridge('write',98,JSON.stringify({command,nonce:Date.now()+'-'+(++serial)}));
-      msg.textContent=command==='recover'?'Enter your recovery code in the Second Life dialog.':'Request sent to Cloud Controller. Status will update shortly.';
-      setTimeout(refresh,6000);
-    }catch(e){msg.textContent=e.message;}
-    finally{button.disabled=false;}
-  }));
-  refresh();setInterval(refresh,10000);
-})();
+document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefreshRlv'))setTimeout(amCheckRLV,300);});setTimeout(amCheckRLV,3000);</script><script>  (function(){
+    const state=document.getElementById('amCloudActual');
+    const msg=document.getElementById('amCloudMessage');
+    const revisionEl=document.getElementById('amCloudRevision');
+    const verifyEl=document.getElementById('amCloudVerification');
+    const endpoint=new URLSearchParams(location.search).get('am_bridge');
+    const toggle=document.getElementById('amCloudToggle');
+    let serial=0,seenUpload=null,toastTimer=null,uploadEnabled=false;
+    let restoreRequested=false,restoreSawVerification=false;
+    function showCloudToast(){const el=document.getElementById('amCloudToast');if(!el)return;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200);}
+    function paintToggle(enabled){uploadEnabled=!!enabled;toggle.classList.toggle('am-cloud-enabled',uploadEnabled);toggle.setAttribute('aria-pressed',String(uploadEnabled));toggle.textContent='Auto Upload: '+(uploadEnabled?'ON':'OFF');toggle.setAttribute('data-am-cloud',uploadEnabled?'upload_off':'upload_on');}
+    paintToggle(false);
+    async function bridge(op,index,body){
+      if(!endpoint)throw Error('Open this HUD in Second Life to manage Cloud settings');
+      const u=new URL(endpoint);u.searchParams.set('op',op);u.searchParams.set('bank','B');u.searchParams.set('index',String(index));
+      const r=await fetch(u.toString(),{method:body===undefined?'GET':'POST',body,cache:'no-store'});
+      if(!r.ok)throw Error('HUD bridge HTTP '+r.status);return r.text();
+    }
+    async function refresh(){
+      try{
+        const s=JSON.parse(await bridge('read',99));
+        const connected=s.connected===true||s.connected===1;
+        const verifying=s.verifying===true||s.verifying===1;
+        const enabled=s.auto_upload===true||s.auto_upload===1;
+        paintToggle(enabled);
+        const stamp=Number(s.last_upload_success||0);
+        if(seenUpload!==null&&stamp>seenUpload&&stamp>0)showCloudToast();seenUpload=stamp;
+        state.textContent=(verifying?'Restoring settings...':connected?'Connected':'Not connected')+' · Auto Upload '+(enabled?'ON':'OFF');
+        const rev=Number(s.revision);revisionEl.textContent=Number.isInteger(rev)&&rev>=0?'Revision '+rev:'Not available';
+        verifyEl.textContent=verifying?'In progress':connected&&rev>=0?'Ready':'Idle';
+        if(restoreRequested){
+          if(verifying){restoreSawVerification=true;msg.textContent='Restoring from Database. Waiting for browser verification...';}
+          else if(restoreSawVerification&&connected&&enabled){restoreRequested=false;restoreSawVerification=false;msg.textContent='Restore verified. Your saved settings are ready.';}
+        }
+      }catch(e){state.textContent=endpoint?'Waiting for controller status...':'Available inside Second Life';revisionEl.textContent='—';verifyEl.textContent='Unknown';}
+    }
+    document.querySelectorAll('[data-am-cloud]').forEach(button=>button.addEventListener('click',async()=>{
+      const command=button.getAttribute('data-am-cloud');
+      if(command==='restore'&&!confirm('Restore your saved Database settings now? This replaces any unsynchronized changes on this HUD.'))return;
+      button.disabled=true;
+      try{
+        await bridge('write',98,JSON.stringify({command,nonce:Date.now()+'-'+(++serial)}));
+        if(command==='restore'){restoreRequested=true;restoreSawVerification=false;msg.textContent='Restore requested. The HUD will download, apply, and verify your saved settings automatically.';}
+        else if(command==='recover')msg.textContent='Connection requested. Watch the status above; no recovery key is normally needed.';
+        else if(command==='check')msg.textContent='Checking the Database connection...';
+        else msg.textContent='Request sent to Cloud Controller. Status will update shortly.';
+        setTimeout(refresh,1500);setTimeout(refresh,6000);
+      }catch(e){msg.textContent=e.message;}finally{button.disabled=false;}
+    }));
+    refresh();setInterval(refresh,5000);
+  })();
 </script>
 <div id="amCloudToast" role="status" aria-live="polite"><span class="cloud-mark" aria-hidden="true">☁</span><span>Cloud sync successful</span></div></body></html>
