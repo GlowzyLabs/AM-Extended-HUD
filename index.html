@@ -1779,45 +1779,28 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
       else if(action==='ack')acknowledge();
       else if(action==='close'&&!busy)overlay.hidden=true;
     });
-    // Onboarding only appears when no Cloud credential is present.
-    // A connection may still be renewing; do not mistake that for no account.
-    async function initializeSetup(){
-      if(!endpoint){show(0);return;}
+    // Only an explicit server-backed "unregistered" result may show onboarding.
+    // Connection failures and pending checks leave the normal HUD usable.
+    async function accountGate(){
+      if(!endpoint){overlay.hidden=true;return;}
       overlay.hidden=true;
-      for(let attempt=0;attempt<8;attempt++){
+      let checking=false;
+      const inspect=async()=>{
+        if(checking)return;
+        checking=true;
         try{
           const cloud=JSON.parse(await bridge('read',cloudStatusIndex));
-          if(cloud.credential===true || cloud.credential===1 || cloud.credential==='true'){
-            overlay.hidden=true;
-            if(!cloud.connected)connectCloud();
-            return;
-          }
-          const reg=JSON.parse(await bridge('read',resultIndex));
-          if(reg.status==='registered' && (reg.success===true||reg.success===1)){
-            await completeSetup();
-            return;
-          }
           if(cloud.connected===true){overlay.hidden=true;return;}
-        }catch(e){}
-        await new Promise(resolve=>setTimeout(resolve,750));
-      }
-      show(0);
-      overlay.hidden=false;
+          const gate=await bridge('read',93);
+          if(gate.trim()==='registered'){overlay.hidden=true;return;}
+          if(gate.trim()==='unregistered' && !busy){show(0);overlay.hidden=false;return;}
+          overlay.hidden=true;
+        }catch(e){overlay.hidden=true;}
+        finally{checking=false;}
+      };
+      await inspect();
+      setInterval(inspect,3000);
     }
-    initializeSetup();
-    // Keep watching: Cloud keyless reconnect may finish after initial setup check.
-    // Never hide setup merely because a credential is present; require active session.
-    if(endpoint){
-      setInterval(async()=>{
-        if(overlay.hidden || busy)return;
-        try{
-          const cloud=JSON.parse(await bridge('read',cloudStatusIndex));
-          if(cloud.connected===true){
-            overlay.hidden=true;
-            recoveryKey='';
-          }
-        }catch(e){}
-      },2500);
-    }
+    accountGate();
   })();
   </script><div id="factoryResetDialog" hidden role="dialog" aria-modal="true" aria-labelledby="factoryResetHeading" style="position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px"><div style="background:#211c32;border:1px solid #a77cda;border-radius:12px;padding:22px;width:min(410px,100%);color:#fff;box-shadow:0 15px 40px #0009"><h3 id="factoryResetHeading">Factory Reset?</h3><p>This removes all local settings, renamed buttons, profiles, themes, recovery keys and Cloud session data. Your Supabase backup will not be deleted and may restore automatically for this avatar.</p><p id="factoryResetError" role="status" style="color:#ffb3b3"></p><div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" id="factoryResetCancel">Cancel</button><button type="button" id="factoryResetConfirm" class="primary">Factory Reset</button></div></div></div><style>#factoryResetDialog[hidden]{display:none!important}</style></body></html>
