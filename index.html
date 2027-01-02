@@ -530,18 +530,21 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
 #amOnboard button{font-size:13px;min-height:35px}
 #amOnboard .onboard-note{border-left:3px solid var(--am-accent,#b58aff);padding:8px 10px;background:#0002;border-radius:3px;font-size:12px;margin-top:14px}
 #amOnboard .onboard-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;margin:0 auto 15px;user-select:none}
-#amOnboard .onboard-emblem{display:flex;align-items:center;justify-content:center;width:66px;height:66px;border-radius:18px;border:1px solid var(--am-accent,#b58aff);background:linear-gradient(145deg,#ffffff13,#00000022);color:var(--am-accent,#b58aff);font-size:44px;font-weight:850;line-height:1;animation:amLogoArrive .8s ease-out both,amLogoBreathe 4s ease-in-out 1s infinite}
-#amOnboard .onboard-brandname{font-size:12px;font-weight:800;letter-spacing:5px;color:var(--am-accent,#b58aff);margin-left:5px}
+#amOnboard .onboard-orbit{position:relative;width:96px;height:96px;display:grid;place-items:center;isolation:isolate}
+#amOnboard .onboard-orbit:before{content:"";position:absolute;inset:3px;border-radius:50%;border:2px solid transparent;border-top-color:var(--am-accent,#b58aff);border-right-color:var(--am-accent,#b58aff);animation:amOrbit 7s linear infinite;filter:drop-shadow(0 0 5px var(--am-accent,#b58aff));opacity:.88}
+#amOnboard .onboard-orbit:after{content:"";position:absolute;inset:13px;border-radius:50%;border:1px dashed var(--am-accent,#b58aff);opacity:.38;animation:amOrbit 15s linear infinite reverse}
+#amOnboard .onboard-emblem{display:block;color:var(--am-accent,#b58aff);font-size:49px;font-weight:850;line-height:1;text-shadow:0 0 14px var(--am-accent,#b58aff);background:none;border:0;border-radius:0;box-shadow:none;animation:none;z-index:1}
 #amOnboard .onboard-privacy{margin-top:15px;border:1px solid var(--am-border,#615974);background:#0002;border-radius:8px;padding:10px 12px;text-align:left}
 #amOnboard .onboard-privacy strong{color:var(--am-accent,#b58aff);font-size:12px}
 #amOnboard .onboard-privacy p{margin:5px 0 0;font-size:12px;line-height:1.5}
 #amOnboard .onboard-card{text-align:center;animation:amCardIn .35s ease-out both}
 #amOnboard .onboard-actions{justify-content:center}
 #amOnboard .onboard-steps{justify-content:center}
-@keyframes amLogoArrive{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes amLogoBreathe{50%{box-shadow:0 0 18px #b58aff33;transform:translateY(-2px)}}
+
+
+@keyframes amOrbit{to{transform:rotate(360deg)}}
 @keyframes amCardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){#amOnboard .onboard-emblem,#amOnboard .onboard-card{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#amOnboard .onboard-orbit:before,#amOnboard .onboard-orbit:after,#amOnboard .onboard-card{animation:none!important}}
 #amOnboard .onboard-success{color:#83dda7;font-weight:700;font-size:13px}
 @media(max-width:620px){#amOnboard{padding:8px}#amOnboard .onboard-card{padding:14px}#amOnboard h2{font-size:19px}}
 </style></head><body>
@@ -1648,7 +1651,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
 </script>
 <div id="amCloudToast" role="status" aria-live="polite"><span class="cloud-mark" aria-hidden="true">☁</span><span>Cloud sync successful</span></div><div id="amOnboard" role="dialog" aria-modal="true" aria-label="First-time setup preview">
   <div class="onboard-card">
-    <div class="onboard-brand" aria-hidden="true"><span class="onboard-emblem">Λ</span><span class="onboard-brandname">AM</span></div><div class="onboard-eyebrow">Attachment Manager · v0.6 · Setup preview</div>
+    <div class="onboard-brand" aria-hidden="true"><span class="onboard-orbit"><span class="onboard-emblem">Λ</span></span></div><div class="onboard-eyebrow">Attachment Manager · v0.6 · Setup preview</div>
     <div class="onboard-steps" aria-label="Setup progress"><span data-on-step="0" class="current">1 Welcome</span><span data-on-step="1">2 Cloud Setup</span><span data-on-step="2">3 Ready</span></div>
     <section data-on-page="0"><h2>Welcome to Attachment Manager</h2><p>Let's get your Extended HUD ready. Keep your attachment slots, profiles, and preferences together, even when you replace your HUD.</p><div class="onboard-privacy"><strong>Privacy first</strong><p>The planned Database setup stores your Second Life avatar ID and HUD configurations, not passwords, payment details, or private messages. This preview does not store or send anything.</p></div><div class="onboard-actions"><button type="button" class="primary" data-on-action="next">Get Started</button><button type="button" class="iconbtn" data-on-action="close">Continue Without Cloud</button></div></section>
     <section data-on-page="1" hidden><h2>Your personal Cloud storage</h2><p>Save your HUD configuration to your personal Database space and recover it on another HUD copy.</p><p>No email address or password needed in the proposed setup.</p><p class="onboard-note">Preview only: the create button does not contact the Database.</p><div class="onboard-actions"><button type="button" class="primary" data-on-action="next">Create My Cloud Storage</button><button type="button" class="iconbtn" data-on-action="back">Back</button><button type="button" class="iconbtn" data-on-action="close">Skip for Now</button></div></section>
