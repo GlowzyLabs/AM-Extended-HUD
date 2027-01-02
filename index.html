@@ -698,9 +698,46 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
         throw e;
       }
     }
+      // Normalize legacy profile records before uploading. Keep valid values intact.
+      // Do not alter the Cloud snapshot during restore/verification.
+      function repairProfileStorageForUpload(){
+        const key='amExtendedFolderProfilesV1';
+        const raw=localStorage.getItem(key);
+        if(raw===null)return;
+        let data;
+        try{data=JSON.parse(raw);}catch(e){throw Error('Profiles contain malformed JSON; Cloud upload paused');}
+        if(!data||typeof data!=='object'||!Array.isArray(data.profiles)||!data.profiles.length||data.profiles.length>100)
+          throw Error('Profiles need repair; Cloud upload paused');
+        const used=new Set();
+        let changed=false;
+        const normalized=data.profiles.map((p,i)=>{
+          if(!p||typeof p!=='object'||Array.isArray(p))throw Error('Invalid profile '+(i+1));
+          const q={...p};
+          if(typeof q.id!=='string'||!q.id||q.id.length>100||used.has(q.id)){
+            q.id='am-profile-'+Date.now().toString(36)+'-'+i+'-'+Math.random().toString(36).slice(2,8);
+            changed=true;
+          }
+          used.add(q.id);
+          if(typeof q.name!=='string'||!q.name.trim()){q.name='Profile '+(i+1);changed=true;}
+          if(q.name.length>32){q.name=q.name.slice(0,32);changed=true;}
+          if(typeof q.folder!=='string'){q.folder='';changed=true;}
+          if(q.folder.length>160){q.folder=q.folder.slice(0,160);changed=true;}
+          if(typeof q.icon!=='string'||!q.icon||q.icon.length>20){q.icon='★';changed=true;}
+          if(typeof q.color!=='string'||!/^#[0-9a-f]{6}$/i.test(q.color)){q.color='#a77cda';changed=true;}
+          return q;
+        });
+        let active=data.activeId;
+        if(typeof active!=='string'||!used.has(active)){active=normalized[0].id;changed=true;}
+        if(changed){
+          const updated=JSON.stringify({...data,profiles:normalized,activeId:active});
+          nativeSet.call(localStorage,key,updated);
+          status('Legacy profile metadata repaired locally; preparing HUD save...');
+        }
+      }
     async function send(){
       if(!ready)return;
       if(cloudVerifyGate){cloudVerifyDirty=true;return;}
+        repairProfileStorageForUpload();
       const serialized=JSON.stringify(snapshot());
       if(serialized===lastSaved){status('Saved to HUD');return;}
       // Check the restore challenge and active bank before writing anything.
