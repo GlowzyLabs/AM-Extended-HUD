@@ -516,7 +516,22 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
 #amCloudToast.show{opacity:1;transform:translateY(0)}
 #amCloudToast .cloud-mark{font-size:19px;color:var(--am-accent,#a35bea);line-height:1}
 </style>
-</head><body>
+<style id="am-onboarding-style">
+#amOnboard{position:absolute;inset:0;z-index:120;background:rgba(13,12,22,.94);display:flex;align-items:center;justify-content:center;padding:14px;color:#eae8f5;font-family:Segoe UI,Arial,sans-serif}
+#amOnboard[hidden],#amOnboard [hidden]{display:none!important}
+#amOnboard .onboard-card{width:min(540px,100%);max-height:100%;overflow-y:auto;background:var(--am-panel,#302d40);border:1px solid var(--am-border,#71628d);border-radius:12px;padding:22px 24px;box-shadow:0 14px 45px #0008}
+#amOnboard .onboard-eyebrow{color:var(--am-accent,#b58aff);font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+#amOnboard h2{font-size:23px;line-height:1.2;margin:10px 0 8px;color:var(--am-text,#f4efff)}
+#amOnboard p{font-size:13px;line-height:1.6;color:var(--am-muted,#c5b9d5);margin:8px 0}
+#amOnboard .onboard-steps{display:flex;align-items:center;gap:8px;margin:16px 0 19px;font-size:11px;color:var(--am-muted,#b5abc8);flex-wrap:wrap}
+#amOnboard .onboard-steps span{padding:5px 9px;border:1px solid var(--am-border,#615974);border-radius:20px}
+#amOnboard .onboard-steps span.current{color:var(--am-text,#fff);border-color:var(--am-accent,#b58aff);background:#ffffff0b}
+#amOnboard .onboard-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}
+#amOnboard button{font-size:13px;min-height:35px}
+#amOnboard .onboard-note{border-left:3px solid var(--am-accent,#b58aff);padding:8px 10px;background:#0002;border-radius:3px;font-size:12px;margin-top:14px}
+#amOnboard .onboard-success{color:#83dda7;font-weight:700;font-size:13px}
+@media(max-width:620px){#amOnboard{padding:8px}#amOnboard .onboard-card{padding:14px}#amOnboard h2{font-size:19px}}
+</style></head><body>
 <div class="app" id="app"><header class="bar"><button type="button" class="logo" id="secretLogo" aria-label="Hold logo for secret mode" title="Attachment Manager">Λ</button><div class="title">Attachment Manager <span style="color:#b39aca">(Extended)</span></div><span class="tag" style="margin-right:auto">EXTENDED HUD</span><span class="resize-controls" role="group" aria-label="Future HUD resizing controls"><button type="button" class="iconbtn resize-future" id="resizeSmaller" title="Decrease HUD size (coming later)" aria-label="Decrease HUD size (coming later)" disabled>−</button><button type="button" class="iconbtn resize-future" id="resizeLarger" title="Increase HUD size (coming later)" aria-label="Increase HUD size (coming later)" disabled>+</button></span><button type="button" class="iconbtn" id="refreshPage" aria-label="Refresh page" title="Refresh page">↻</button><button type="button" class="iconbtn" id="min" aria-label="Minimize (LSL control planned)" disabled>−</button></header>
 <div class="boot-screen" id="bootScreen" role="status" aria-label="Initializing Attachment Manager"><div class="boot-emblem">Λ</div><div class="boot-label" id="bootLabel">INITIALIZING...</div><div class="boot-track" aria-hidden="true"><span></span></div><div class="boot-caption" id="hudVersionBoot">ATTACHMENT MANAGER</div></div><div class="twitch-overlay" id="twitchOverlay" aria-hidden="true"><div class="twitch-top"><strong>AM CHAT // TAKEOVER</strong><span class="twitch-live">● LIVE</span></div><div class="twitch-feed" id="twitchFeed" aria-live="off"></div><div class="twitch-footer" id="twitchFooter">CHAT CONNECTED · DEFINITELY NOT A REAL STREAM</div><div class="twitch-finale" id="twitchFinale">OMEGALUL<br>YOU GOT CHATTED</div></div><div class="glitch-surface" id="glitchSurface" aria-hidden="true"><div class="glitch-tear"></div><div class="glitch-tear"></div><div class="glitch-code" id="glitchCode">SIGNAL LOST // 0xFF</div></div><div class="hacker-overlay" id="hackerOverlay" role="dialog" aria-label="Secret hacker mode" aria-hidden="true"><button class="hacker-close" id="hackerClose" type="button">EXIT ×</button><div class="hacker-title">[ AM // SHADOW CONSOLE ]</div><div class="hacker-progress"><span id="hackerProgress"></span></div><div class="hacker-log" id="hackerLog"><div id="hackerLines" aria-live="polite"></div></div></div><div class="body"><nav class="nav" id="nav"><button type="button" class="active" data-tab="Attachments">▦ &nbsp; Attachments</button><button type="button" data-tab="Profiles">◈ &nbsp; Profiles</button><button type="button" data-tab="Presets">▷ &nbsp; Presets</button><button type="button" data-tab="Settings">⚙ &nbsp; Settings</button><button type="button" data-tab="Customize">✧ &nbsp; Customize</button><div class="support-nav-group"><div class="support-nav-inner"><button type="button" data-tab="Contact">✉ &nbsp; Contact</button><button type="button" data-tab="Tutorial">◇ &nbsp; Tutorial</button></div></div><button type="button" class="rlv-nav" data-tab="RLV Status">◉ &nbsp; RLV Status</button><button type="button" class="changelog-nav" data-tab="Changelog"><span class="changelog-main"><span class="changelog-icon">▤</span><span class="changelog-text">Changelog</span></span><span id="changeBadge" class="change-badge hidden">NEW</span></button><div id="amBridgeStatus" style="font-size:10px;padding:4px 10px;opacity:.8">Browser storage</div><div class="version-label" id="hudVersionSidebar" aria-label="HUD version">Extended HUD</div></nav>
 <main class="main"><h1 class="heading" id="heading">Attachments</h1><p class="hint" id="hint">Manage your attachment slots and configure their appearance.</p>
@@ -540,16 +555,16 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
 <details class="custom-group" id="cloudStorage"><summary>☁ &nbsp; CLOUD</summary><div class="custom-group-content">
 <div class="cloud-stat" style="margin-bottom:10px">
 <div class="cloud-label">CLOUD STATUS</div>
-<div class="cloud-value" id="amCloudActual" aria-live="polite">Checking your Cloud connection...</div><div class="cloud-grid" style="margin-top:9px"><div class="cloud-stat"><div class="cloud-label">DATABASE REVISION</div><div class="cloud-value" id="amCloudRevision">—</div></div><div class="cloud-stat"><div class="cloud-label">RESTORE VERIFICATION</div><div class="cloud-value" id="amCloudVerification">Checking...</div></div></div>
+<div class="cloud-value" id="amCloudActual" aria-live="polite">Checking your Cloud connection...</div>
 <p class="setting-note" style="margin:7px 0 0">Your settings can be saved and restored automatically.</p>
 </div>
 <div class="cloud-actions" style="margin:0 0 10px">
 <button type="button" class="iconbtn am-cloud-toggle" id="amCloudToggle" data-am-cloud="upload_on" aria-pressed="false">Auto Upload: OFF</button>
 <button type="button" class="iconbtn" data-am-cloud="check">Check Cloud</button>
-<button type="button" class="iconbtn" data-am-cloud="restore">Restore from Cloud</button>
+<button type="button" class="iconbtn" data-am-cloud="restore">Restore Settings</button>
 <button type="button" class="primary" data-am-cloud="recover">Connect Cloud</button>
 </div>
-<p class="setting-note" id="amCloudMessage" aria-live="polite">Your HUD connects automatically. Restore from Cloud replaces unsynchronized local settings with the saved Database copy.</p>
+<p class="setting-note" id="amCloudMessage" aria-live="polite">Connect once to keep your settings available when you replace your HUD.</p>
 <div style="display:none" aria-hidden="true"><div class="cloud-grid">
 <div class="cloud-stat"><div class="cloud-label">Second Life bridge</div><div class="cloud-value" id="cloudBridgeState">Checking...</div></div>
 <div class="cloud-stat"><div class="cloud-label">Cloud authentication</div><div class="cloud-value">Not configured</div></div>
@@ -595,7 +610,7 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
 </div></details>
 <details class="custom-group"><summary>ADVANCED</summary><div class="custom-group-content">
 <div class="setting-line"><span>Cloud recovery key</span><button type="button" class="iconbtn" data-am-cloud="show_recovery_key">Show in Private Chat</button></div>
-<p class="setting-note">Your recovery key is sent only to your Second Life owner chat. Keep it private. Automatic keyless recovery is available in this development HUD. Keep recovery keys private.</p>
+<p class="setting-note">Your recovery key is sent only to your Second Life owner chat. Keep it private. Automatic recovery without a key requires verified account ownership and is not enabled yet.</p>
 
 <div class="setting-line"><label for="stDebug">Debug mode</label><input type="checkbox" id="stDebug"></div>
 <div class="setting-line"><label for="stPerformance">Performance mode (reduce animations)</label><input type="checkbox" id="stPerformance"></div>
@@ -1560,56 +1575,78 @@ async function amCheckRLV(){
  const label=document.getElementById('stRlvState');if(label)label.textContent=(d.state||'disconnected').toUpperCase();const detail=document.getElementById('stRlvDetail');if(detail)detail.textContent='RLV API '+(d.version||'unknown')+' (viewer response)';
  }catch(e){}
 }
-document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefreshRlv'))setTimeout(amCheckRLV,300);});setTimeout(amCheckRLV,3000);</script><script>  (function(){
-    const state=document.getElementById('amCloudActual');
-    const msg=document.getElementById('amCloudMessage');
-    const revisionEl=document.getElementById('amCloudRevision');
-    const verifyEl=document.getElementById('amCloudVerification');
-    const endpoint=new URLSearchParams(location.search).get('am_bridge');
-    const toggle=document.getElementById('amCloudToggle');
-    let serial=0,seenUpload=null,toastTimer=null,uploadEnabled=false;
-    let restoreRequested=false,restoreSawVerification=false;
-    function showCloudToast(){const el=document.getElementById('amCloudToast');if(!el)return;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200);}
-    function paintToggle(enabled){uploadEnabled=!!enabled;toggle.classList.toggle('am-cloud-enabled',uploadEnabled);toggle.setAttribute('aria-pressed',String(uploadEnabled));toggle.textContent='Auto Upload: '+(uploadEnabled?'ON':'OFF');toggle.setAttribute('data-am-cloud',uploadEnabled?'upload_off':'upload_on');}
-    paintToggle(false);
-    async function bridge(op,index,body){
-      if(!endpoint)throw Error('Open this HUD in Second Life to manage Cloud settings');
-      const u=new URL(endpoint);u.searchParams.set('op',op);u.searchParams.set('bank','B');u.searchParams.set('index',String(index));
-      const r=await fetch(u.toString(),{method:body===undefined?'GET':'POST',body,cache:'no-store'});
-      if(!r.ok)throw Error('HUD bridge HTTP '+r.status);return r.text();
-    }
-    async function refresh(){
-      try{
-        const s=JSON.parse(await bridge('read',99));
-        const connected=s.connected===true||s.connected===1;
-        const verifying=s.verifying===true||s.verifying===1;
-        const enabled=s.auto_upload===true||s.auto_upload===1;
-        paintToggle(enabled);
-        const stamp=Number(s.last_upload_success||0);
-        if(seenUpload!==null&&stamp>seenUpload&&stamp>0)showCloudToast();seenUpload=stamp;
-        state.textContent=(verifying?'Restoring settings...':connected?'Connected':'Not connected')+' · Auto Upload '+(enabled?'ON':'OFF');
-        const rev=Number(s.revision);revisionEl.textContent=Number.isInteger(rev)&&rev>=0?'Revision '+rev:'Not available';
-        verifyEl.textContent=verifying?'In progress':connected&&rev>=0?'Ready':'Idle';
-        if(restoreRequested){
-          if(verifying){restoreSawVerification=true;msg.textContent='Restoring from Database. Waiting for browser verification...';}
-          else if(restoreSawVerification&&connected&&enabled){restoreRequested=false;restoreSawVerification=false;msg.textContent='Restore verified. Your saved settings are ready.';}
-        }
-      }catch(e){state.textContent=endpoint?'Waiting for controller status...':'Available inside Second Life';revisionEl.textContent='—';verifyEl.textContent='Unknown';}
-    }
-    document.querySelectorAll('[data-am-cloud]').forEach(button=>button.addEventListener('click',async()=>{
-      const command=button.getAttribute('data-am-cloud');
-      if(command==='restore'){msg.textContent='Sending restore request to HUD controller...';}
-      button.disabled=true;
-      try{
-        await bridge('write',98,JSON.stringify({command,nonce:Date.now()+'-'+(++serial)}));
-        if(command==='restore'){restoreRequested=true;restoreSawVerification=false;msg.textContent='Restore requested. The HUD will download, apply, and verify your saved settings automatically.';}
-        else if(command==='recover')msg.textContent='Connection requested. Watch the status above; no recovery key is normally needed.';
-        else if(command==='check')msg.textContent='Checking the Database connection...';
-        else msg.textContent='Request sent to Cloud Controller. Status will update shortly.';
-        setTimeout(refresh,1500);setTimeout(refresh,6000);
-      }catch(e){msg.textContent=e.message;}finally{button.disabled=false;}
-    }));
-    refresh();setInterval(refresh,5000);
-  })();
+document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefreshRlv'))setTimeout(amCheckRLV,300);});setTimeout(amCheckRLV,3000);</script><script>
+(function(){
+  const state=document.getElementById('amCloudActual');
+  const msg=document.getElementById('amCloudMessage');
+  const params=new URLSearchParams(location.search);
+  const endpoint=params.get('am_bridge');
+  let serial=0;
+  let seenUpload=null;
+  let toastTimer=null;
+  function showCloudToast(){
+    const el=document.getElementById('amCloudToast');
+    if(!el)return;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>el.classList.remove('show'),3200);
+  }
+  let uploadEnabled=false;
+  const toggle=document.getElementById('amCloudToggle');
+  function paintToggle(enabled){
+    uploadEnabled=!!enabled;
+    toggle.classList.toggle('am-cloud-enabled',uploadEnabled);
+    toggle.setAttribute('aria-pressed',String(uploadEnabled));
+    toggle.textContent='Auto Upload: '+(uploadEnabled?'ON':'OFF');
+    toggle.setAttribute('data-am-cloud',uploadEnabled?'upload_off':'upload_on');
+  }
+  paintToggle(false);
+  async function bridge(op,index,body){
+    if(!endpoint)throw Error('Open this HUD in Second Life to manage cloud settings');
+    const u=new URL(endpoint);u.searchParams.set('op',op);
+    u.searchParams.set('bank','B');u.searchParams.set('index',String(index));
+    const r=await fetch(u.toString(),{method:body===undefined?'GET':'POST',body,cache:'no-store'});
+    if(!r.ok)throw Error('HUD bridge HTTP '+r.status);
+    return r.text();
+  }
+  async function refresh(){
+    try{
+      const s=JSON.parse(await bridge('read',99));
+      paintToggle(s.auto_upload);
+      const uploadStamp=Number(s.last_upload_success||0);
+      if(seenUpload!==null && uploadStamp>seenUpload && uploadStamp>0)showCloudToast();
+      seenUpload=uploadStamp;
+      state.textContent=(s.verifying?'Restoring settings...':(s.connected?'Connected':'Not connected'))+' · Auto Upload '+(s.auto_upload?'ON':'OFF');
+    }catch(e){state.textContent=endpoint?'Waiting for controller status...':'Available inside Second Life';}
+  }
+  document.querySelectorAll('[data-am-cloud]').forEach(button=>button.addEventListener('click',async()=>{
+    const command=button.getAttribute('data-am-cloud');
+    if(command==='restore'){msg.textContent='Sending restore request to HUD controller...';}
+    button.disabled=true;
+    try{
+      await bridge('write',98,JSON.stringify({command,nonce:Date.now()+'-'+(++serial)}));
+      msg.textContent=command==='recover'?'Enter your recovery code in the Second Life dialog.':'Request sent to Cloud Controller. Status will update shortly.';
+      setTimeout(refresh,6000);
+    }catch(e){msg.textContent=e.message;}
+    finally{button.disabled=false;}
+  }));
+  refresh();setInterval(refresh,10000);
+})();
 </script>
-<div id="amCloudToast" role="status" aria-live="polite"><span class="cloud-mark" aria-hidden="true">☁</span><span>Cloud sync successful</span></div></body></html>
+<div id="amCloudToast" role="status" aria-live="polite"><span class="cloud-mark" aria-hidden="true">☁</span><span>Cloud sync successful</span></div><div id="amOnboard" role="dialog" aria-modal="true" aria-label="First-time setup preview">
+  <div class="onboard-card">
+    <div class="onboard-eyebrow">Attachment Manager · v0.6 · Setup preview</div>
+    <div class="onboard-steps" aria-label="Setup progress"><span data-on-step="0" class="current">1 Welcome</span><span data-on-step="1">2 Cloud Setup</span><span data-on-step="2">3 Ready</span></div>
+    <section data-on-page="0"><h2>Welcome to Attachment Manager</h2><p>Let's get your Extended HUD ready. Keep your attachment slots, profiles, and preferences together, even when you replace your HUD.</p><p class="onboard-note">This is a design preview. No account will be created and no settings will be changed.</p><div class="onboard-actions"><button type="button" class="primary" data-on-action="next">Get Started</button><button type="button" class="iconbtn" data-on-action="close">Continue Without Cloud</button></div></section>
+    <section data-on-page="1" hidden><h2>Your personal Cloud storage</h2><p>Save your HUD configuration to your personal Database space and recover it on another HUD copy.</p><p>No email address or password needed in the proposed setup.</p><p class="onboard-note">Preview only: the create button does not contact the Database.</p><div class="onboard-actions"><button type="button" class="primary" data-on-action="next">Create My Cloud Storage</button><button type="button" class="iconbtn" data-on-action="back">Back</button><button type="button" class="iconbtn" data-on-action="close">Skip for Now</button></div></section>
+    <section data-on-page="2" hidden><h2>Setup preview complete</h2><p class="onboard-success">✓ This is how a successful setup could look.</p><p>Your Cloud storage would be ready, and automatic uploads would begin after verification.</p><p class="onboard-note">Demo only. No account, session, or Database record was created.</p><div class="onboard-actions"><button type="button" class="primary" data-on-action="close">Open My HUD</button><button type="button" class="iconbtn" data-on-action="back">Back</button></div></section>
+  </div>
+</div><script id="am-onboarding-script">
+(function(){
+  const overlay=document.getElementById('amOnboard');
+  let step=0;
+  function show(n){step=Math.max(0,Math.min(2,n));overlay.querySelectorAll('[data-on-page]').forEach(el=>el.hidden=Number(el.dataset.onPage)!==step);overlay.querySelectorAll('[data-on-step]').forEach(el=>el.classList.toggle('current',Number(el.dataset.onStep)===step));}
+  overlay.addEventListener('click',e=>{const button=e.target.closest('[data-on-action]');if(!button)return;const action=button.dataset.onAction;if(action==='next')show(step+1);else if(action==='back')show(step-1);else if(action==='close')overlay.hidden=true;});
+  show(0);
+})();
+</script></body></html>
