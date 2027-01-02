@@ -1651,20 +1651,78 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
   refresh();setInterval(refresh,10000);
 })();
 </script>
-<div id="amCloudToast" role="status" aria-live="polite"><span class="cloud-mark" aria-hidden="true">☁</span><span>Cloud sync successful</span></div><div id="amOnboard" role="dialog" aria-modal="true" aria-label="First-time setup preview">
+<div id="amCloudToast" role="status" aria-live="polite"><span class="cloud-mark" aria-hidden="true">☁</span><span>Cloud sync successful</span></div><div id="amOnboard" role="dialog" aria-modal="true" aria-label="Cloud setup">
   <div class="onboard-card">
-    <div class="onboard-brand" aria-hidden="true"><span class="onboard-orbit"><span class="onboard-emblem">Λ</span></span></div><div class="onboard-eyebrow">Attachment Manager · v0.6 · Setup preview</div>
+    <div class="onboard-brand" aria-hidden="true"><span class="onboard-orbit"><span class="onboard-emblem">Λ</span></span></div><div class="onboard-eyebrow">Attachment Manager · v0.6 · Cloud setup</div>
     <div class="onboard-steps" aria-label="Setup progress"><span data-on-step="0" class="current">1 Welcome</span><span data-on-step="1">2 Cloud Setup</span><span data-on-step="2">3 Ready</span></div>
     <section data-on-page="0"><h2>Welcome to Attachment Manager</h2><p>Let's get your Extended HUD ready. Keep your attachment slots, profiles, and preferences together, even when you replace your HUD.</p><div class="onboard-privacy"><strong>Privacy first</strong><p>The Database setup stores your Second Life avatar ID and HUD configurations, no passwords, payment details, or private messages. This preview does not store or send anything.</p></div><div class="onboard-cloud-warning" role="note"><strong>Cloud storage recommended</strong><br>Continuing without Cloud storage is not recommended. Your settings will not be backed up, and you will be unable to save your custom configurations. <strong>Your HUD will reset when reattached or replaced with a new copy.</strong></div><div class="onboard-actions"><button type="button" class="primary" data-on-action="next">Get Started</button><button type="button" class="iconbtn" data-on-action="close">Continue Without Cloud</button></div></section>
-    <section data-on-page="1" hidden><h2>Your personal Cloud storage</h2><p>Save your HUD configuration to your personal Database space and recover it on another HUD copy.</p><p>No email address or password needed in the proposed setup.</p><p class="onboard-note">Preview only: the create button does not contact the Database.</p><div class="onboard-cloud-warning" role="note"><strong>Cloud storage recommended</strong><br>Continuing without Cloud storage is not recommended. Your settings will not be backed up, and you will be unable to save your custom configurations. <strong>Your HUD will reset when reattached or replaced with a new copy.</strong></div><div class="onboard-actions"><button type="button" class="primary" data-on-action="next">Create My Cloud Storage</button><button type="button" class="iconbtn" data-on-action="back">Back</button><button type="button" class="iconbtn" data-on-action="close">Skip for Now</button></div></section>
-    <section data-on-page="2" hidden><h2>Setup preview complete</h2><p class="onboard-success">✓ This is how a successful setup could look.</p><p>Your Cloud storage would be ready, and automatic uploads would begin after verification.</p><p class="onboard-note">Demo only. No account, session, or Database record was created.</p><div class="onboard-actions"><button type="button" class="primary" data-on-action="close">Open My HUD</button><button type="button" class="iconbtn" data-on-action="back">Back</button></div></section>
+    <section data-on-page="1" hidden><h2>Your personal Cloud storage</h2><p>Save your HUD configuration to your personal Database space and recover it on another HUD copy.</p><p>No email address or password required.</p><p class="onboard-note">Registration creates a real Cloud account when used inside Second Life.</p><div class="onboard-cloud-warning" role="note"><strong>Cloud storage recommended</strong><br>Continuing without Cloud storage is not recommended. Your settings will not be backed up, and you will be unable to save your custom configurations. <strong>Your HUD will reset when reattached or replaced with a new copy.</strong></div><div class="onboard-actions"><button type="button" class="primary" data-on-action="register">Create My Cloud Storage</button><button type="button" class="iconbtn" data-on-action="back">Back</button><button type="button" class="iconbtn" data-on-action="close">Skip for Now</button></div></section>
+    <section data-on-page="2" hidden><h2>Your recovery key</h2><p class="onboard-success">✓ Your Cloud storage has been created.</p><p>Save this recovery key somewhere private. You may need it to recover your Cloud settings.</p><p class="onboard-note">Your key is shown here during setup. Copy it before continuing.</p><div class="onboard-key" id="onboardRecoveryKey" aria-label="Recovery key"></div><div class="onboard-actions"><button type="button" class="primary" data-on-action="copy">Copy Recovery Key</button><button type="button" class="iconbtn" data-on-action="ack">I've Saved My Key</button><button type="button" class="iconbtn" data-on-action="back">Back</button></div></section>
   </div>
-</div><script id="am-onboarding-script">
-(function(){
-  const overlay=document.getElementById('amOnboard');
-  let step=0;
-  function show(n){step=Math.max(0,Math.min(2,n));overlay.querySelectorAll('[data-on-page]').forEach(el=>el.hidden=Number(el.dataset.onPage)!==step);overlay.querySelectorAll('[data-on-step]').forEach(el=>el.classList.toggle('current',Number(el.dataset.onStep)===step));}
-  overlay.addEventListener('click',e=>{const button=e.target.closest('[data-on-action]');if(!button)return;const action=button.dataset.onAction;if(action==='next')show(step+1);else if(action==='back')show(step-1);else if(action==='close')overlay.hidden=true;});
-  show(0);
-})();
-</script></body></html>
+</div>  <script id="am-onboarding-script">
+  (function(){
+    const overlay=document.getElementById('amOnboard');
+    const endpoint=new URLSearchParams(location.search).get('am_bridge');
+    const commandIndex=97, resultIndex=96;
+    let step=0, busy=false, recoveryKey='', poll=null, serial=0;
+    const status=document.createElement('div');status.className='onboard-result';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+    overlay.querySelector('[data-on-page="1"]').append(status);
+    function show(n){step=n;overlay.querySelectorAll('[data-on-page]').forEach(el=>el.hidden=Number(el.dataset.onPage)!==step);overlay.querySelectorAll('[data-on-step]').forEach(el=>el.classList.toggle('current',Number(el.dataset.onStep)===step));}
+    async function bridge(op,index,body){
+      if(!endpoint)throw Error('Open this HUD in Second Life to register.');
+      const url=new URL(endpoint);url.searchParams.set('op',op);url.searchParams.set('bank','B');url.searchParams.set('index',String(index));
+      const r=await fetch(url,{method:body===undefined?'GET':'POST',body,cache:'no-store'});
+      if(!r.ok)throw Error('HUD bridge HTTP '+r.status);
+      return r.text();
+    }
+    function setStatus(text,error=false){status.textContent=text;status.classList.toggle('error',error);}
+    async function register(){
+      if(busy)return;
+      busy=true;recoveryKey='';setStatus('Requesting Cloud registration...');
+      const btn=overlay.querySelector('[data-on-action="register"]');btn.disabled=true;
+      try{
+        // The LSL registration script watches this reserved bridge slot.
+        // Only the HUD knows its secret; no credential is sent by this page.
+        const nonce=String(Date.now())+'-'+(++serial);
+        await bridge('write',commandIndex,JSON.stringify({command:'register',nonce}));
+        const started=Date.now();
+        if(poll)clearInterval(poll);
+        poll=setInterval(async()=>{
+          if(Date.now()-started>65000){clearInterval(poll);poll=null;busy=false;btn.disabled=false;setStatus('Registration timed out. Check Second Life chat and try again.',true);return;}
+          try{
+            const raw=await bridge('read',resultIndex);
+            const result=JSON.parse(raw);
+            if(result.nonce!==nonce)return;
+            if(result.status==='pending')return;
+            clearInterval(poll);poll=null;busy=false;btn.disabled=false;
+            if((result.success===true||result.success===1)&&/^[0-9a-f]{64}$/i.test(result.recovery_code||'')){
+              recoveryKey=result.recovery_code;
+              document.getElementById('onboardRecoveryKey').textContent=recoveryKey.match(/.{1,8}/g).join('-');
+              setStatus('Cloud account created. Save your recovery key.');show(2);
+            }else setStatus(result.message||'Registration failed.',true);
+          }catch(e){} // The registration script may not have written its result yet.
+        },1500);
+      }catch(e){busy=false;btn.disabled=false;setStatus(e.message,true);}
+    }
+    async function acknowledge(){
+      if(!recoveryKey)return;
+      try{await bridge('write',commandIndex,JSON.stringify({command:'acknowledge',nonce:String(Date.now())}));}catch(e){}
+      recoveryKey='';document.getElementById('onboardRecoveryKey').textContent='';
+      overlay.hidden=true;
+    }
+    overlay.addEventListener('click',async e=>{
+      const button=e.target.closest('[data-on-action]');if(!button)return;
+      const action=button.dataset.onAction;
+      if(action==='next')show(step+1);
+      else if(action==='back'&&!busy)show(Math.max(0,step-1));
+      else if(action==='register')register();
+      else if(action==='copy'&&recoveryKey){
+        try{await navigator.clipboard.writeText(recoveryKey);button.textContent='Copied!';}
+        catch(e){setStatus('Clipboard unavailable. Select the key above and copy it manually.',true);}
+      }
+      else if(action==='ack')acknowledge();
+      else if(action==='close'&&!busy)overlay.hidden=true;
+    });
+    show(0);
+  })();
+  </script></body></html>
