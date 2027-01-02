@@ -1793,7 +1793,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
           if(cloud.connected===true){overlay.hidden=true;return;}
           const gate=await bridge('read',93);
           if(gate.trim()==='registered'){overlay.hidden=true;return;}
-          if(gate.trim()==='unregistered' && !busy){show(0);overlay.hidden=false;return;}
+          if(gate.trim()==='unregistered' && !busy){if(overlay.hidden){show(0);overlay.hidden=false;}return;}
           overlay.hidden=true;
         }catch(e){overlay.hidden=true;}
         finally{checking=false;}
