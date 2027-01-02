@@ -549,7 +549,7 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
 <button type="button" class="iconbtn" data-am-cloud="restore">Restore from Cloud</button>
 <button type="button" class="primary" data-am-cloud="recover">Connect Cloud</button>
 </div>
-<p class="setting-note" id="amCloudMessage" aria-live="polite">Your HUD connects automatically. Restore replaces local settings with the saved Database copy.</p>
+<p class="setting-note" id="amCloudMessage" aria-live="polite">Your HUD connects automatically. Restore from Cloud replaces unsynchronized local settings with the saved Database copy.</p>
 <div style="display:none" aria-hidden="true"><div class="cloud-grid">
 <div class="cloud-stat"><div class="cloud-label">Second Life bridge</div><div class="cloud-value" id="cloudBridgeState">Checking...</div></div>
 <div class="cloud-stat"><div class="cloud-label">Cloud authentication</div><div class="cloud-value">Not configured</div></div>
@@ -1598,7 +1598,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
     }
     document.querySelectorAll('[data-am-cloud]').forEach(button=>button.addEventListener('click',async()=>{
       const command=button.getAttribute('data-am-cloud');
-      if(command==='restore'&&!confirm('Restore your saved Database settings now? This replaces any unsynchronized changes on this HUD.'))return;
+      if(command==='restore'){msg.textContent='Sending restore request to HUD controller...';}
       button.disabled=true;
       try{
         await bridge('write',98,JSON.stringify({command,nonce:Date.now()+'-'+(++serial)}));
