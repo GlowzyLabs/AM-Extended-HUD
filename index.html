@@ -774,7 +774,7 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
         } catch(_verificationNotPending) { /* normal on non-recovery startup */ }
         lastSaved=Object.keys(data).length?JSON.stringify(snapshot()):'';
         status('HUD storage connected');
-        if(fallbackStarted){location.reload();return;}
+        if(fallbackStarted){status('HUD storage recovered. Reload manually to apply saved settings.');return;}
         resolve();
         if(!lastSaved)window.amHudSaveNow();
       } catch(e) {
@@ -785,7 +785,7 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
         // and bridge saves remain blocked until a verified restore succeeds.
         if(!fallbackStarted){fallbackStarted=true;resolve();}
         // After repeated failures, reload to pick up the new URL installed by LSL.
-        if(restoreAttempt%4===0){setTimeout(()=>location.reload(),1000);return;}
+        // Never reload on a decoding failure: preserve the current page for diagnostics.
         // Retry continuously; reload after recovery to apply restored settings.
         setTimeout(restoreSafely,Math.min(30000,2000*Math.max(1,restoreAttempt)));
       }
@@ -1688,7 +1688,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
     const overlay=document.getElementById('amOnboard');
     const endpoint=new URLSearchParams(location.search).get('am_bridge');
     const commandIndex=97, resultIndex=96, cloudStatusIndex=99, cloudCommandIndex=98;
-    let step=0, busy=false, recoveryKey='', poll=null, serial=0;
+    let step=0, busy=false, recoveryKey='', poll=null, serial=0, registrationCompleted=false;
     const status=document.createElement('div');status.className='onboard-result';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
     overlay.querySelector('[data-on-page="1"]').append(status);
     function show(n){step=n;overlay.querySelectorAll('[data-on-page]').forEach(el=>el.hidden=Number(el.dataset.onPage)!==step);overlay.querySelectorAll('[data-on-step]').forEach(el=>el.classList.toggle('current',Number(el.dataset.onStep)===step));}
@@ -1703,6 +1703,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
       try{await bridge('write',cloudCommandIndex,JSON.stringify({command:'recover',nonce:String(Date.now())}));}catch(e){}
     }
     async function completeSetup(){
+      registrationCompleted=true;
       overlay.hidden=true;
       recoveryKey='';
       try{await bridge('write',commandIndex,JSON.stringify({command:'acknowledge',nonce:String(Date.now())}));}catch(e){}
@@ -1761,6 +1762,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
     }
     async function acknowledge(){
       if(!recoveryKey)return;
+      registrationCompleted=true;
       try{await bridge('write',commandIndex,JSON.stringify({command:'acknowledge',nonce:String(Date.now())}));}catch(e){}
       recoveryKey='';document.getElementById('onboardRecoveryKey').textContent='';
       overlay.hidden=true;
@@ -1787,6 +1789,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
       let checking=false;
       const inspect=async()=>{
         if(checking)return;
+        if(registrationCompleted){overlay.hidden=true;return;}
         checking=true;
         try{
           const cloud=JSON.parse(await bridge('read',cloudStatusIndex));
