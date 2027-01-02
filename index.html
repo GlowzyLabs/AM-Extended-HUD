@@ -758,6 +758,17 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
         if(!data || typeof data!=='object' || Array.isArray(data))throw Error('Invalid saved settings');
         // A cloud restore is a replacement, not a merge. Validate before touching local data.
         const entries=Object.entries(data);
+        const initialMeta=JSON.parse(await request('meta'));
+        if(initialMeta.mode==='empty' && entries.length===0){
+          const pending=await readOptionalChallenge();
+          if(/^[0-9a-f-]{36}$/i.test(pending)){
+            cloudVerifyGate=true;
+            status('Waiting for Cloud snapshot before initializing local settings...');
+            if(!fallbackStarted){fallbackStarted=true;resolve();}
+            setTimeout(restoreSafely,3000);
+            return;
+          }
+        }
         if(entries.some(([k,v])=>!relevant(k)||typeof v!=='string'))throw Error('Unexpected HUD storage entry');
         const existing=[];
         for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(relevant(k))existing.push(k);}
@@ -775,7 +786,7 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
         // The nonce is held in Linkset Data, never in public HTML.
         try {
           const nonce=(await request('read',{bank:'A',index:98})).trim();
-          if(/^[0-9a-f-]{36}$/i.test(nonce)) {
+          if(entries.length>0 && /^[0-9a-f-]{36}$/i.test(nonce)) {
             cloudVerifyGate=true;
             await request('write',{bank:'A',index:99},nonce);
           }
@@ -821,13 +832,32 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
           const keys=Object.keys(expected).sort();
           const actualKeys=Object.keys(actual).sort();
           if(keys.length!==actualKeys.length || keys.some((k,i)=>k!==actualKeys[i] || actual[k]!==expected[k])){
-            // Never approve a mismatched restore or overwrite local edits.
-            status('Cloud verification pending: browser settings differ from HUD snapshot');
-            return;
+              // A staged Cloud restore is authoritative, but only after all values validate.
+              // Apply it atomically to browser storage and re-check before acknowledging.
+              const entries=Object.entries(expected);
+              if(!entries.length || entries.some(([k,v])=>!relevant(k)||typeof v!=='string')){
+                status('Cloud verification paused: invalid or empty staged snapshot');return;
+              }
+              const previous=snapshot();
+              try{
+                for(const k of Object.keys(previous))nativeRemove.call(localStorage,k);
+                for(const [k,v] of entries)nativeSet.call(localStorage,k,v);
+                const applied=snapshot();
+                if(Object.keys(applied).length!==keys.length || keys.some(k=>applied[k]!==expected[k]))throw Error('Browser restore verification failed');
+                lastSaved=JSON.stringify(applied);
+                status('Cloud snapshot restored to browser; verifying...');
+              }catch(e){
+                for(const k of Object.keys(snapshot()))nativeRemove.call(localStorage,k);
+                for(const [k,v] of Object.entries(previous))nativeSet.call(localStorage,k,v);
+                status('Cloud restore paused: '+e.message);return;
+              }
           }
           if((await request('meta'))!==before)return;
           cloudVerifyGate=true;
           await request('write',{bank:'A',index:99},nonce);
+          if(lastSaved===JSON.stringify(snapshot()) && !reloadPending){
+            status('Cloud restore acknowledged. Reload HUD once to apply restored controls.');
+          }
         }catch(e){/* Bridge may be temporarily unavailable; retry later. */}
         finally{ackBusy=false;}
       }
