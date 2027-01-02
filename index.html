@@ -617,7 +617,7 @@ html.theme-bronze{--am-badge-color:#967653;--am-badge-glow:#96765388;--am-badge-
 <div class="setting-buttons" style="display:none"><button class="primary" id="stExport">Export All Settings</button><button class="iconbtn" id="stImport">Import Settings</button><input type="file" id="stImportFile" accept=".json,application/json" class="hidden"></div>
 <div class="setting-buttons"><button class="iconbtn" id="stResetSlots">Reset Attachment Slots</button><button class="iconbtn" id="stResetProfiles">Reset Profiles</button><button class="iconbtn" id="stResetAppearance">Reset Appearance</button></div>
 <div class="setting-buttons"><button class="iconbtn" id="stFactory">Factory Reset</button></div>
-<p class="setting-note setting-warning">Reset actions clear the selected saved HUD preferences. Factory Reset also clears the changelog read marker.</p>
+<p class="setting-note setting-warning">Reset actions clear the selected saved HUD preferences. Factory Reset clears all local HUD data, theme, button names, Cloud credentials and changelog read status. Cloud backups remain on the server.</p>
 </div></details>
 <details class="custom-group"><summary>UPDATES &amp; INFORMATION</summary><div class="custom-group-content">
 <div class="setting-line"><span>Installed HUD version</span><strong id="hudVersionSettings"></strong></div>
@@ -1354,7 +1354,30 @@ $('stImportFile').addEventListener('change',async e=>{const file=e.target.files[
  for(const [k,v] of items){if([SLOT_STORAGE_KEY,PROFILE_KEY,SETTINGS_KEY].includes(k))JSON.parse(v);}
  for(const [k,v] of items)localStorage.setItem(k,v);window.location.reload();
  }catch(err){window.alert('Import failed: '+err.message);}finally{e.target.value='';}});
-$('stFactory').addEventListener('click',()=>{if(window.confirm('Factory reset ALL Extended HUD settings, slots, profiles and changelog read status? This cannot be undone.'))resetAndReload(backupKeys.concat(['amExtendedProfilesV1']));});
+$('stFactory').addEventListener('click',async()=>{
+ const yes=window.confirm('FACTORY RESET\n\nThis clears ALL local HUD settings, button names, slots, profiles, themes, recovery keys and Cloud session data. The HUD will reload. Your Supabase Cloud backup is NOT deleted and may be restored automatically for this avatar. Continue?');
+ if(!yes)return;
+ const bridgeEndpoint=new URLSearchParams(location.search).get('am_bridge');
+ if(!bridgeEndpoint){window.alert('Factory Reset must be run inside Second Life. No data was cleared.');return;}
+ const button=$('stFactory');button.disabled=true;
+ const nonce=String(Date.now());
+ try{
+   const url=new URL(bridgeEndpoint);
+   url.searchParams.set('op','write');url.searchParams.set('bank','B');url.searchParams.set('index','95');
+   const response=await fetch(url,{method:'POST',body:JSON.stringify({command:'factory_reset',nonce}),cache:'no-store'});
+   if(!response.ok)throw Error('HUD reset coordinator unavailable (HTTP '+response.status+').');
+   // Clear only this app's browser keys. Defaults recreate original button names and theme.
+   const keys=[];
+   for(let i=0;i<localStorage.length;i++){
+     const k=localStorage.key(i);
+     if(k && (k.startsWith('amExtended') || k.startsWith('AM46:')))keys.push(k);
+   }
+   keys.forEach(k=>localStorage.removeItem(k));
+   backupKeys.forEach(k=>localStorage.removeItem(k));
+   // Coordinator clears Linkset Data and restarts the media bridge.
+   $('stSaveStatus').textContent='Factory reset requested. Waiting for HUD reload...';
+ }catch(error){button.disabled=false;window.alert('Factory Reset was not completed: '+error.message);}
+});
 function showRlvUnavailable(){const text='RLV connection unavailable. Check the viewer and bridge configuration.';$('stRlvState').textContent='NOT CONNECTED';$('stRlvDetail').textContent=text;logSettings(text);}
 $('stTestRlv').addEventListener('click',showRlvUnavailable);$('stRefreshRlv').addEventListener('click',showRlvUnavailable);
 $('stCheckUpdates').addEventListener('click',async()=>{await loadChangelog();$('stLatest').textContent=latestChangeId?String(changeEntries[0].version):'No published entries';logSettings('Checked changelog');});
