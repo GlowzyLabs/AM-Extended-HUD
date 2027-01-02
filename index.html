@@ -1651,7 +1651,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
   refresh();setInterval(refresh,10000);
 })();
 </script>
-<div id="amCloudToast" role="status" aria-live="polite"><span class="cloud-mark" aria-hidden="true">☁</span><span>Cloud sync successful</span></div><div id="amOnboard" role="dialog" aria-modal="true" aria-label="Cloud setup">
+<div id="amCloudToast" role="status" aria-live="polite"><span class="cloud-mark" aria-hidden="true">☁</span><span>Cloud sync successful</span></div><div id="amOnboard" hidden role="dialog" aria-modal="true" aria-label="Cloud setup">
   <div class="onboard-card">
     <div class="onboard-brand" aria-hidden="true"><span class="onboard-orbit"><span class="onboard-emblem">Λ</span></span></div><div class="onboard-eyebrow">Attachment Manager · v0.6 · Cloud setup</div>
     <div class="onboard-steps" aria-label="Setup progress"><span data-on-step="0" class="current">1 Welcome</span><span data-on-step="1">2 Cloud Setup</span><span data-on-step="2">3 Ready</span></div>
@@ -1663,7 +1663,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
   (function(){
     const overlay=document.getElementById('amOnboard');
     const endpoint=new URLSearchParams(location.search).get('am_bridge');
-    const commandIndex=97, resultIndex=96;
+    const commandIndex=97, resultIndex=96, cloudStatusIndex=99, cloudCommandIndex=98;
     let step=0, busy=false, recoveryKey='', poll=null, serial=0;
     const status=document.createElement('div');status.className='onboard-result';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
     overlay.querySelector('[data-on-page="1"]').append(status);
@@ -1674,6 +1674,15 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
       const r=await fetch(url,{method:body===undefined?'GET':'POST',body,cache:'no-store'});
       if(!r.ok)throw Error('HUD bridge HTTP '+r.status);
       return r.text();
+    }
+    async function connectCloud(){
+      try{await bridge('write',cloudCommandIndex,JSON.stringify({command:'recover',nonce:String(Date.now())}));}catch(e){}
+    }
+    async function completeSetup(){
+      overlay.hidden=true;
+      recoveryKey='';
+      try{await bridge('write',commandIndex,JSON.stringify({command:'acknowledge',nonce:String(Date.now())}));}catch(e){}
+      await connectCloud();
     }
     function setStatus(text,error=false){status.textContent=text;status.classList.toggle('error',error);}
     async function register(){
@@ -1698,7 +1707,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
             if((result.success===true||result.success===1)&&/^[0-9a-f]{64}$/i.test(result.recovery_code||'')){
               recoveryKey=result.recovery_code;
               document.getElementById('onboardRecoveryKey').textContent=recoveryKey.match(/.{1,8}/g).join('-');
-              setStatus('Cloud account created. Save your recovery key.');show(2);
+              completeSetup();
             }else setStatus(result.message||'Registration failed.',true);
           }catch(e){} // The registration script may not have written its result yet.
         },1500);
@@ -1720,7 +1729,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
             if((result.success===true||result.success===1)&&/^[0-9a-f]{64}$/i.test(result.recovery_code||'')){
               recoveryKey=result.recovery_code;
               document.getElementById('onboardRecoveryKey').textContent=recoveryKey.match(/.{1,8}/g).join('-');
-              show(2);
+              completeSetup();
             }else setStatus(result.message||'No recovery key found.',true);
           }catch(e){}
         },1000);
@@ -1746,23 +1755,31 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
       else if(action==='ack')acknowledge();
       else if(action==='close'&&!busy)overlay.hidden=true;
     });
-    // Recover a completed registration after the HUD browser reloads.
-    // The recovery key remains in the LSL result until acknowledged.
-    async function resumeRegistration(){
-      if(!endpoint)return;
-      try{
-        const raw=await bridge('read',resultIndex);
-        const saved=JSON.parse(raw);
-        if(saved.status==='registered' &&
-           (saved.success===true || saved.success===1) &&
-           /^[0-9a-f]{64}$/i.test(saved.recovery_code||'')){
-          recoveryKey=saved.recovery_code;
-          document.getElementById('onboardRecoveryKey').textContent=recoveryKey.match(/.{1,8}/g).join('-');
-          show(2);
-        }
-      }catch(e){}
+    // Onboarding only appears when no Cloud credential is present.
+    // A connection may still be renewing; do not mistake that for no account.
+    async function initializeSetup(){
+      if(!endpoint){show(0);return;}
+      overlay.hidden=true;
+      for(let attempt=0;attempt<8;attempt++){
+        try{
+          const cloud=JSON.parse(await bridge('read',cloudStatusIndex));
+          if(cloud.credential===true || cloud.credential===1 || cloud.credential==='true'){
+            overlay.hidden=true;
+            if(!cloud.connected)connectCloud();
+            return;
+          }
+          const reg=JSON.parse(await bridge('read',resultIndex));
+          if(reg.status==='registered' && (reg.success===true||reg.success===1)){
+            await completeSetup();
+            return;
+          }
+          if(cloud.connected===true){overlay.hidden=true;return;}
+        }catch(e){}
+        await new Promise(resolve=>setTimeout(resolve,750));
+      }
+      show(0);
+      overlay.hidden=false;
     }
-    show(0);
-    resumeRegistration();
+    initializeSetup();
   })();
   </script></body></html>
