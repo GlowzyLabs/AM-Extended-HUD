@@ -1723,6 +1723,23 @@ document.addEventListener('click',e=>{if(e.target.closest('#stTestRlv,#stRefresh
       else if(action==='ack')acknowledge();
       else if(action==='close'&&!busy)overlay.hidden=true;
     });
+    // Recover a completed registration after the HUD browser reloads.
+    // The recovery key remains in the LSL result until acknowledged.
+    async function resumeRegistration(){
+      if(!endpoint)return;
+      try{
+        const raw=await bridge('read',resultIndex);
+        const saved=JSON.parse(raw);
+        if(saved.status==='registered' &&
+           (saved.success===true || saved.success===1) &&
+           /^[0-9a-f]{64}$/i.test(saved.recovery_code||'')){
+          recoveryKey=saved.recovery_code;
+          document.getElementById('onboardRecoveryKey').textContent=recoveryKey.match(/.{1,8}/g).join('-');
+          show(2);
+        }
+      }catch(e){}
+    }
     show(0);
+    resumeRegistration();
   })();
   </script></body></html>
